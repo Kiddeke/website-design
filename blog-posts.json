@@ -2,6 +2,28 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "OneStream Lists on Treasury's FM QSMO Marketplace via DLT",
+      "date": "2026-11-12",
+      "page": "blogpost21",
+      "category": "Industry news",
+      "summary": "OneStream Digital Finance Cloud now appears in the U.S. Treasury FM QSMO Marketplace catalog through DLT Solutions, giving federal agencies a GSA-based buying path.",
+      "topics": [
+        "FM QSMO",
+        "Treasury",
+        "government",
+        "DLT Solutions",
+        "GSA",
+        "procurement",
+        "Executive Order 14249"
+      ],
+      "sources": [
+        "https://tfx.treasury.gov/fmqsmo/marketplace-catalog/commercial-vendors/dlt-solutions-llc",
+        "https://www.pilotia.com/en/onestream-reference-sur-le-marketplace-du-tresor-americain-onestream-digital-finance-cloud",
+        "https://fiscal.treasury.gov/financial-management-solutions/enterprise-communications-and-public-affairs-ecpa/financial",
+        "https://home.treasury.gov/services/government-shared-services"
+      ]
+    },
+    {
       "title": "OneStream Passes 600 EMEA Customers, Triples Finance AI Base",
       "date": "2026-11-06",
       "page": "blogpost20",
