@@ -3,24 +3,25 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost10" />
-    <meta name="description" content="A practical migration guide for moving from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream, covering timelines, data strategy, and common pitfalls.">
+    <meta name="description" content="How to migrate from Hyperion or SAP BPC to OneStream: inventory legacy artifacts, map dimensions, scope history, and run parallel close cycles.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="Migrating from Legacy EPM to OneStream: A Practical Guide | Full Clear">
-    <meta property="og:description" content="A practical migration guide for moving from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream, covering timelines, data strategy, and common pitfalls.">
+    <meta property="og:title" content="Migrating from legacy EPM to OneStream: a practical guide | Full Clear">
+    <meta property="og:description" content="Practical guide to migrating from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream: report rationalization, hierarchy mapping, and parallel closes.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost10">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="Migrating from Legacy EPM to OneStream: A Practical Guide | Full Clear">
-    <meta name="twitter:description" content="A practical migration guide for moving from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream, covering timelines, data strategy, and common pitfalls.">
+    <meta name="twitter:title" content="Migrating from legacy EPM to OneStream: a practical guide | Full Clear">
+    <meta name="twitter:description" content="Practical guide to migrating from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream: report rationalization, hierarchy mapping, and parallel closes.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>Migrating from Legacy EPM to OneStream: A Practical Guide</title>
+    <title>Migrating from legacy EPM to OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Migrating from Legacy EPM to OneStream: A Practical Guide",
+      "headline": "Migrating from legacy EPM to OneStream: a practical guide",
       "datePublished": "2026-02-10",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -40,52 +41,65 @@
 <body>
 <!-- include:navbar.html -->
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
       <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Migrating from Legacy EPM to OneStream: A Practical Guide</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2026-02-10">Feb 10, 2026</time></p>
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 6 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Migrating from legacy EPM to OneStream: a practical guide</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-02-10">Feb 10, 2026</time> &middot; Updated Nov 2026</p>
       </header>
 
-      <p class="lead">If your organization is still running Oracle Hyperion, SAP BPC, or IBM Cognos for financial consolidation and planning, you're likely feeling the pressure to migrate. With SAP BPC end of support set for 2030 and Oracle's Hyperion roadmap increasingly focused on Cloud EPM, the window for a well-planned migration is narrowing. Legacy EPM platforms served their purpose, but the cost of maintaining them, both in infrastructure overhead and in the fragmented workflows they impose on finance teams, is becoming harder to justify. This guide covers what we've learned helping organizations make the move to OneStream, from scoping and data strategy through go-live and adoption.</p>
+      <p class="lead">Moving off Oracle Hyperion (HFM, Planning, Essbase), SAP BPC, or IBM Cognos succeeds when you treat it as an inventory and reconciliation exercise first. On the nine-month Hyperion-to-OneStream migration I led across seven business areas at Capital One, the schedule lived or died on what we left behind and how cleanly the parallel closes tied.</p>
 
-      <h3>Why Organizations Are Moving Now</h3>
-      <p>The migration trend is not speculative. Over 70% of OneStream's 1,700+ customers replaced multiple legacy applications when they moved to the platform. The drivers behind these decisions are tangible: aging on-premises infrastructure that IT teams are increasingly reluctant to maintain, a lack of meaningful vendor investment in legacy product development, and fragmented toolsets that require manual data movement between planning, consolidation, and reporting systems. OneStream replaces all of it in a single unified platform: one data model, one security model, one set of business rules. Organizations that have made the switch report average improvements of 39% in financial close cycle times, 74% in reporting efficiency, and 32% in planning and budgeting processes. These aren't aspirational numbers; they reflect the operational gains of eliminating the integration tax that legacy EPM architectures impose.</p>
+      <h2>1. Inventory and retire before designing</h2>
+      <p>Any EPM platform that has been in production for a decade collects dead weight: data forms nobody opens, alternate rollups from two reorganizations ago, and calculation scripts whose original authors left years back. Copying all of it straight into OneStream wastes build budget and makes the new application hard to administer on Day 1.</p>
+      <p>Start by pulling report usage logs and interviewing the controllers and FP&amp;A leads who own each deliverable. Keep active statutory, management, and tax outputs; archive everything else in cold storage rather than rebuilding it.</p>
 
-      <h3>Scoping the Migration: What to Bring, What to Leave Behind</h3>
-      <p>The single biggest mistake we see is treating a migration as a lift-and-shift. Legacy EPM systems accumulate years of workarounds, unused reports, and redundant hierarchies. A Hyperion instance that has been in production for a decade will have dozens of data forms nobody opens, reporting trees that reflect organizational structures from three reorganizations ago, and calculation scripts with logic that no one on the current team fully understands. Start by defining what actually matters: which reports are actively used by finance leadership, which hierarchies reflect the current legal and management structure, and how much historical data you actually need for comparative reporting and statutory disclosure. Migrating less data with stronger intent consistently produces better outcomes than attempting to replicate everything. This is your opportunity to rationalize, not just relocate.</p>
+      <h2>2. Align dimensions and consolidation logic early</h2>
+      <p>Mapping legacy metadata into OneStream's dimensional model (Entity, Account, Flow, Intercompany, UD1&ndash;UD8) is the core technical workstream. Watch closely for three places where legacy platforms differ from OneStream:</p>
+      <ul>
+        <li><strong>Separate charts of accounts:</strong> if HFM and Hyperion Planning used slightly different account trees, resolve those differences into one extensible chart of accounts instead of maintaining duplicate cubes with manual bridges.</li>
+        <li><strong>Flow and movement tracking:</strong> cash flow, roll-forwards, and FX impact on balance sheet accounts rely on clean Flow dimension design rather than ad-hoc period-over-period scripts.</li>
+        <li><strong>Ownership and intercompany rules:</strong> confirm how minority interest, JV percentages, and intercompany matching are recorded today so OneStream's Consolidation dimension members replace spreadsheet plugs cleanly.</li>
+      </ul>
 
-      <h3>Dimension and Hierarchy Alignment</h3>
-      <p>Entity and dimensional hierarchy mapping between your legacy system and OneStream is the most critical technical workstream in the entire migration. This is where the structural differences between platforms become real. Intercompany elimination logic, currency translation rules, ownership structures, and metadata naming conventions all need careful validation against OneStream's dimensional model. Account hierarchies may need restructuring to take advantage of OneStream's unified chart of accounts approach. If your legacy system uses separate hierarchies for consolidation and planning, you'll need to reconcile those into a single structure. Getting this wrong creates downstream issues in elimination processing, currency translation, and report output that are expensive to fix after go-live. We recommend dedicating a focused workstream to dimension design with sign-off from both the technical team and the finance stakeholders who own each hierarchy.</p>
+      <h2>3. Scope historical data by audit and reporting need</h2>
+      <p>Loading ten years of monthly history rarely pays for the mapping effort it takes, because old periods contain retired accounts and dissolved entities that force messy exceptions into your transformation rules. Statutory comparative disclosure usually requires two to three years of reconciled history. Longer trend series can often stay in a reporting warehouse or be loaded at summary level if management needs five-year views.</p>
+      <p>Build validation checkpoints at every handoff: source extract hash or control total, transformation audit, Stage-to-Cube load verification, and automated tie-out against legacy closed balances.</p>
 
-      <h3>Data Migration Strategy</h3>
-      <p>Define your historical data scope by business use, not by completeness. The instinct to migrate everything is understandable but counterproductive. Statutory disclosure requirements typically require 2-3 years of comparative data. Management reporting may need more for trend analysis, but that data can often be served from a data warehouse rather than loaded into OneStream. Once you've defined the scope, build your migration pipeline with validation checkpoints at every stage: source extract verification, transformation audit, load confirmation, and reconciliation against the legacy system. Run parallel periods where both systems are active and producing output for the same reporting cycles. Parallel testing is non-negotiable: it is the only reliable way to confirm that the new system produces numbers your finance team can trust. Plan for at least two full close cycles in parallel before decommissioning the legacy platform.</p>
+      <h2>4. What actually drives the migration schedule</h2>
+      <p>Rather than assuming a fixed month count, size your timeline from four real inputs: how many source ERPs and currencies feed the close, how clean the legacy chart-of-accounts mapping is, how many business areas share the application, and how many full parallel close cycles your controller and auditors require before decommissioning the old system.</p>
+      <p>Phasing usually lowers risk: stabilize consolidation and statutory reporting in Phase 1, then layer budgeting, forecasting, and account reconciliations once finance teams trust the consolidated actuals.</p>
 
-      <h3>Timeline and Phasing</h3>
-      <p>A typical Hyperion or BPC to OneStream migration runs 4-6 months depending on complexity and organizational readiness. That timeline assumes a phased approach, which is what we recommend in nearly every engagement. Phase 1 covers financial consolidation and close, the core use case that most organizations need to get right first. Phase 2 adds planning and budgeting, extending the platform into forward-looking processes. Phase 3 brings in reporting, analytics, and any specialized solutions like account reconciliations or transaction matching. Trying to do everything at once increases risk across the board. A phased rollout lets you validate each capability with real users and real data before adding the next layer of complexity. It also gives your finance team time to build confidence in the platform incrementally rather than facing a wholesale process change on day one.</p>
+      <h2>5. Train users during UAT and protect parallel closes</h2>
+      <p>A two-hour walkthrough the week before go-live does not move a finance team off familiar Excel retrievals. Bring department power users into UAT so they run their own closes on live data, build one-page side-by-side reference sheets mapping legacy steps to OneStream workflows, and hold at least two full parallel close cycles before retiring the legacy environment. Document legacy calculation scripts before powering the old servers down so institutional logic is never lost.</p>
 
-      <h3>Change Management Is the Hard Part</h3>
-      <p>The technology migration is the straightforward part. The real challenge is getting 50-200 finance users to adopt new workflows, trust new numbers, and let go of the Excel-based workarounds they've relied on for years. This is not a training problem you solve with a two-hour webinar the week before go-live. Start user training early in the project, ideally during UAT when users can interact with their own data in the new system. Identify power users in each department and involve them in testing and validation. They become your change champions and the first line of support when their colleagues have questions. Build reference materials that map old workflows to new ones so users can see exactly how their daily tasks translate. Organizations that underinvest in change management consistently struggle with adoption even when the technical implementation is sound. A system that finance users don't trust or don't use delivers no value regardless of how well it was built.</p>
-
-      <h3>Common Pitfalls We See</h3>
-      <p>After supporting multiple legacy-to-OneStream migrations, certain patterns of failure repeat themselves. Underestimating data cleanup effort is the most common. Plan for data remediation to consume roughly 30% of your total project timeline. Skipping parallel testing periods is another frequent shortcut that leads to post-go-live reconciliation crises. We also see organizations try to replicate their legacy processes exactly instead of redesigning for OneStream's architecture, which defeats the purpose of moving to a unified platform. IT security teams need to be involved early in SaaS deployment planning, particularly around SSO configuration, network access, and data residency requirements. These conversations take longer than expected and can delay go-live if left until the end. Finally, document your business rules and calculation logic thoroughly before decommissioning the old system. Once that legacy platform is turned off, the institutional knowledge embedded in its configuration becomes inaccessible.</p>
-
-      <h3>Final Thoughts</h3>
-      <p>The migration window is real. SAP BPC's 2030 end-of-support date and Oracle's strategic pivot to Cloud EPM mean that organizations still running on-premises legacy EPM platforms will face increasing maintenance costs and decreasing vendor support. Organizations that start planning now have the advantage of choosing their own timeline instead of being forced into a rushed cutover driven by external deadlines. A well-executed migration to OneStream doesn't just replace your legacy EPM. It eliminates the fragmentation that has been slowing your finance team down for years, consolidates your technology footprint, and gives you a platform that can grow with the business. The organizations that treat this as a strategic initiative rather than a technical project are the ones that get the most out of it.</p>
-
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/financialclose">Five things that stall a OneStream go-live</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
     </article>
   </div>
-</main>
 
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Moving off Hyperion or SAP BPC?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We review your legacy hierarchies, report inventory, and parallel-close plan before you commit to a cutover date.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
 
 <!-- include:footer.html -->
 </body>

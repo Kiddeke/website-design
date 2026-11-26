@@ -3,131 +3,122 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost6" />
-    <meta name="description" content="UAT testing best practices for OneStream implementations to reduce go-live risk and improve user adoption outcomes.">
+    <meta name="description" content="Structure User Acceptance Testing (UAT) for OneStream: numerical exit criteria, workflow lock tests, production security checks, and sign-off.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="UAT Testing Best Practices for OneStream Implementations | Full Clear">
-    <meta property="og:description" content="UAT testing best practices for OneStream implementations to reduce go-live risk and improve user adoption outcomes.">
+    <meta property="og:title" content="UAT best practices for OneStream implementations | Full Clear">
+    <meta property="og:description" content="How to structure UAT for a OneStream implementation: reconciliation tolerances, workflow lock tests, security checks, and finance sign-off.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost6">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="UAT Testing Best Practices for OneStream Implementations | Full Clear">
-    <meta name="twitter:description" content="UAT testing best practices for OneStream implementations to reduce go-live risk and improve user adoption outcomes.">
+    <meta name="twitter:title" content="UAT best practices for OneStream implementations | Full Clear">
+    <meta name="twitter:description" content="How to structure UAT for a OneStream implementation: reconciliation tolerances, workflow lock tests, security checks, and finance sign-off.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>UAT Testing Best Practices for OneStream Implementations</title>
+    <title>UAT best practices for OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "UAT Testing Best Practices for OneStream Implementations",
+      "headline": "UAT best practices for OneStream implementations",
       "datePublished": "2023-06-04",
-      "author": {
-        "@type": "Person",
-        "name": "Grant Deker"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Full Clear",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png"
-        }
-      },
+      "dateModified": "2026-11-25",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
       "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost6"
     }
     </script>
 </head>
 <body>
-    <!-- include:navbar.html -->
+<!-- include:navbar.html -->
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
-            <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">UAT Testing Best Practices for OneStream Implementations</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2023-06-04">Jun 4, 2023</time></p>
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">UAT best practices for OneStream implementations</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2023-06-04">Jun 4, 2023</time> &middot; Updated Nov 2026</p>
       </header>
 
+      <p class="lead">UAT is the dry run where the people who close the books load real trial balances under their own logins and decide whether consolidated outputs are accurate enough to cut over.</p>
 
+      <h2>Define acceptance criteria in numbers, not adjectives</h2>
+      <p>Write exit criteria before UAT begins so nobody debates whether a discrepancy is "close enough" two days before go-live. A useful OneStream test case names six things: the test owner, the exact Entity/Scenario/Period intersection, the input file or journal, the expected balance (from your legacy system or signed-off statements), the allowable rounding tolerance, and who signs off.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sample UAT acceptance test cases">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Test case</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Verification check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FX translation (EUR &rarr; USD)</strong></td>
+              <td>Regional controller</td>
+              <td>Balance sheet at closing rate, YTD P&amp;L at average rate; CTA ties within $1 rounding tolerance</td>
+            </tr>
+            <tr>
+              <td><strong>Intercompany elimination</strong></td>
+              <td>Consolidation manager</td>
+              <td>Matched pairs post the expected offsetting entries at <code>Elimination</code> and net to $0 at the common parent's <code>Top</code>; mismatched pairs appear on the IC differences report</td>
+            </tr>
+            <tr>
+              <td><strong>Workflow lock enforcement</strong></td>
+              <td>Assistant controller</td>
+              <td>After certification, attempt to load a new TB or post a journal as a preparer; confirm write is rejected</td>
+            </tr>
+            <tr>
+              <td><strong>Entity security boundary</strong></td>
+              <td>IT / Security lead</td>
+              <td>Log in as a single-entity analyst; confirm peer entities do not appear in Cube Views or drill-down</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
+      <h2>Test with real users, real roles, and edge-case fixtures</h2>
+      <p>Developers almost always test under Administrator privileges, which hides broken security groups, missing workflow access, and slow Cube Views. Every UAT script should be executed by the actual preparer, reviewer, or FP&amp;A analyst using their production-equivalent security group.</p>
+      <p>Load two closed periods of historical trial balances alongside deliberate edge-case fixtures: an unmapped GL account, a malformed intercompany partner code, a negative revenue reclass, and a late post-close journal. Confirm each triggers the expected validation stop or exception report.</p>
 
+      <h2>Triage defects by close impact</h2>
+      <ul>
+        <li><strong>Severity 1 (go-live blocker):</strong> consolidated statement tie-out breaks, FX or elimination errors, security exposure across entities, or broken workflow locks.</li>
+        <li><strong>Severity 2 (fix before parallel cycle 2):</strong> slow Cube Views, missing drill-down paths, formatting errors on board reports, or manual workarounds needed during data load.</li>
+        <li><strong>Severity 3 (post-go-live backlog):</strong> cosmetic report tweaks, optional convenience views, or non-critical workflow labels.</li>
+      </ul>
+      <p>Track every configuration or rule change deployed into UAT with dated XML exports and a simple change log so you can trace what fixed a defect and promote the exact tested artifact to production.</p>
 
+      <h2>Run two cycles and verify peak-day timing</h2>
+      <p>Plan for at least two UAT cycles: Cycle 1 surfaces mapping, rule, and security defects; Cycle 2 re-runs the entire close end to end after fixes are locked. During Cycle 2, time the full Day 1 load and consolidation window with multiple users active simultaneously so performance surprises show up in UAT instead of on your first live close.</p>
 
-
-            <p class="lead">User Acceptance Testing (UAT) is a critical phase in the OneStream implementation lifecycle, ensuring that the system meets the needs of end-users and functions as intended in real-world scenarios. UAT testing provides stakeholders with the opportunity to identify potential issues, validate processes, and confirm that the solution aligns with business requirements before going live. This article will cover essential UAT testing best practices for OneStream to help you avoid common pitfalls and achieve a smooth deployment.</p>
-
-            <h3>The Importance of UAT Testing in OneStream</h3>
-            <p>UAT testing is the final validation step before your OneStream application goes live. It involves testing the solution from the perspective of the end-users who will be interacting with the system. Unlike other types of testing, UAT focuses on real-world scenarios to ensure that the workflows, calculations, and integrations perform as expected. UAT helps to build confidence among stakeholders that the solution meets their business needs and helps to catch any issues that may have been overlooked during earlier testing phases.</p>
-
-            <h3>Key Steps to a Successful UAT Process</h3>
-            <p>Ensuring a successful UAT process requires planning, clear communication, and collaboration between IT teams and end-users. Below are the key steps to implement during the UAT phase:</p>
-
-            <ul>
-              <li><strong>Define Clear Acceptance Criteria:</strong> The first step in UAT testing is to define clear acceptance criteria based on your business requirements. These criteria should outline what constitutes a successful test and ensure that all stakeholders agree on what "success" means for the project. The acceptance criteria should cover all critical business processes, integrations, and key reports within OneStream.</li>
-
-              <li><strong>Create Detailed Test Cases:</strong> Develop comprehensive test cases that cover all the key functions and processes within your OneStream application. Each test case should clearly describe the scenario, the expected outcome, and any specific inputs needed for testing. Ensure that test cases cover both typical business processes and edge cases to ensure full coverage.</li>
-
-              <li><strong>Involve End-Users Early:</strong> Engage end-users from the outset to provide input on test cases and acceptance criteria. Early involvement helps ensure that the UAT process is aligned with actual business needs and that all critical workflows are tested. Additionally, users are more likely to identify potential issues with usability or functionality that may not have been apparent to the development team.</li>
-
-              <li><strong>Use Real-World Data:</strong> Testing with real-world data is essential to identify any discrepancies between test environments and live operations. Using representative data ensures that the results of UAT testing will closely reflect how the system performs in production, helping to uncover issues that might not arise in a purely theoretical or synthetic data environment.</li>
-            </ul>
-
-            <h3>Best Practices for Managing UAT in OneStream</h3>
-            <p>To maximize the effectiveness of your UAT process, follow these best practices:</p>
-
-            <ul>
-              <li><strong>Plan for Sufficient Time:</strong> UAT is a comprehensive process that can take several weeks, depending on the complexity of your OneStream implementation. Ensure that sufficient time is allocated for users to thoroughly test all aspects of the solution. Rushed UAT can lead to incomplete testing, which increases the risk of post-go-live issues.</li>
-
-              <li><strong>Track and Prioritize Issues:</strong> Not every issue discovered during UAT will be equally critical. Implement a structured issue-tracking process to document bugs or discrepancies, categorize them by severity, and prioritize their resolution. Critical issues that impact key business processes should be addressed before go-live, while minor cosmetic issues may be deferred if necessary.</li>
-
-              <li><strong>Run Multiple Iterations:</strong> It's rare for a system to pass UAT testing without any issues. Expect to go through multiple iterations of testing, where defects are addressed, and new tests are conducted to confirm that the issues are resolved. Be prepared for at least two to three rounds of UAT to ensure that the system is fully ready for production.</li>
-
-              <li><strong>Automate Where Possible:</strong> OneStream offers automation capabilities that can streamline the testing process, particularly for repetitive tasks like validation of large data sets or recalculations. Automation tools can speed up the UAT process and reduce the potential for human error during testing.</li>
-            </ul>
-
-            <h3>Common Pitfalls to Avoid</h3>
-            <p>There are several common pitfalls that organizations face when conducting UAT for OneStream. By being aware of these issues, you can avoid costly mistakes:</p>
-
-            <ul>
-              <li><strong>Inadequate User Training:</strong> If users are not adequately trained on how to use OneStream, UAT testing may not be effective. Ensure that all participants have a clear understanding of how the system works and how to perform the test cases. Consider providing training sessions or documentation before the UAT process begins.</li>
-
-              <li><strong>Overlooking Edge Cases:</strong> It's essential to test both common use cases and edge cases that might occur infrequently but have a significant impact if not handled correctly. Failing to account for these scenarios can result in unexpected failures post-launch.</li>
-
-              <li><strong>Unclear Communication:</strong> Communication between the IT team and business users is critical for UAT success. Ensure that there is a clear channel for reporting issues and that users understand the importance of timely feedback. Regular meetings to review progress and address concerns can help keep everyone aligned.</li>
-
-              <li><strong>Failure to Simulate Peak Loads:</strong> UAT should include testing under conditions that simulate real-world peak loads, such as during end-of-month reporting periods or data-intensive processes. Failure to test performance under these conditions can lead to system slowdowns or failures after go-live.</li>
-            </ul>
-
-            <h3>UAT Testing Tools and Automation in OneStream</h3>
-            <p>OneStream provides several tools that can help streamline and automate parts of the UAT testing process:</p>
-
-            <ul>
-              <li><strong>Test Automation Framework:</strong> OneStream's test automation framework allows users to automate common tasks such as data validations, recalculations, and report generation. Automation can significantly reduce the time required for UAT, especially for large datasets or complex scenarios.</li>
-
-              <li><strong>Version Control and Audit Trail:</strong> Use OneStream's built-in version control and audit trail features to track changes during UAT testing. This ensures that any changes made to configurations, business rules, or workflows during testing are logged and can be easily reverted if necessary.</li>
-
-              <li><strong>Real-Time Dashboards for Tracking Progress:</strong> OneStream dashboards can provide real-time visibility into the progress of UAT testing. Use these dashboards to monitor the status of test cases, track defect resolution, and ensure that critical milestones are being met.</li>
-            </ul>
-
-            <h3>Case Study: Ensuring Successful UAT in a Global OneStream Deployment</h3>
-            <p>A global manufacturing company implemented OneStream for financial consolidations and reporting. Their UAT process revealed several issues related to multi-currency reporting, as well as performance bottlenecks during high-volume data imports. By following UAT best practices (such as defining clear acceptance criteria, involving end-users early, and using automation tools), they were able to resolve these issues before go-live, ensuring a smooth deployment and avoiding potential disruptions to their financial close process.</p>
-
-            <h3>Conclusion</h3>
-            <p>Effective UAT testing is essential for the successful deployment of OneStream solutions. By defining clear acceptance criteria, engaging end-users early, using real-world data, and following best practices for managing UAT, you can significantly reduce the risk of post-go-live issues. Automation tools, clear communication, and thorough testing of edge cases are all key components of a successful UAT strategy. Taking the time to conduct a thorough UAT will ensure that your OneStream implementation meets business requirements and performs as expected in production.</p>
-
-        </article>
-    </div>
-  </main>
-
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/financialclose">Five things that stall a OneStream go-live</a></li>
+            <li><a href="/blogpost10">Migrating from legacy EPM to OneStream: a practical guide</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
   </div>
-</section>
 
-  <!-- include:footer.html -->
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Heading into OneStream UAT or an upgrade cutover?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We help structure parallel close test scripts, security checks, and reconciliation sign-off before go-live.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer.html -->
 </body>
 </html>

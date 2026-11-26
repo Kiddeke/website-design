@@ -3,24 +3,25 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost5" />
-    <meta name="description" content="How to pull data from Azure Blob Storage into OneStream with reliable integration patterns and implementation guidance.">
+    <meta name="description" content="Patterns for pulling Azure Blob Storage trial balances into OneStream using Connector Business Rules, Smart Integration Connector, and SAS rotation.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="Nuances of Pulling Data from Azure Blobs into OneStream | Full Clear">
-    <meta property="og:description" content="How to pull data from Azure Blob Storage into OneStream with reliable integration patterns and implementation guidance.">
+    <meta property="og:title" content="Pulling data from Azure Blobs into OneStream | Full Clear">
+    <meta property="og:description" content="Practical architecture for loading trial balances from Azure Blob Storage into OneStream: Connector rules, auth, validation, and safe retries.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost5">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="Nuances of Pulling Data from Azure Blobs into OneStream | Full Clear">
-    <meta name="twitter:description" content="How to pull data from Azure Blob Storage into OneStream with reliable integration patterns and implementation guidance.">
+    <meta name="twitter:title" content="Pulling data from Azure Blobs into OneStream | Full Clear">
+    <meta name="twitter:description" content="Practical architecture for loading trial balances from Azure Blob Storage into OneStream: Connector rules, auth, validation, and safe retries.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>Nuances of Pulling Data from Azure Blobs into OneStream</title>
+    <title>Pulling data from Azure Blobs into OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Nuances of Pulling Data from Azure Blobs into OneStream",
+      "headline": "Pulling data from Azure Blobs into OneStream",
       "datePublished": "2023-10-18",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -38,87 +39,66 @@
     </script>
 </head>
 <body>
-    <!-- include:navbar.html -->
+<!-- include:navbar.html -->
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
-            <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Nuances of Pulling Data from Azure Blobs into OneStream</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2023-10-18">Oct 18, 2023</time></p>
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Pulling data from Azure Blobs into OneStream</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2023-10-18">Oct 18, 2023</time> &middot; Updated Nov 2026</p>
       </header>
 
-            <p class="lead">OneStream's integration capabilities with Azure Blob Storage allow organizations to pull vast amounts of data directly from cloud storage for processing and reporting. However, the process of connecting to Azure Blobs and importing data into OneStream requires careful configuration to ensure that data is pulled efficiently, accurately, and securely. In this article, we explore the nuances of pulling data from Azure Blobs into OneStream, including best practices for setup, troubleshooting, and optimization.</p>
+      <p class="lead">Loading ERP trial balances from Azure Blob Storage into OneStream runs through a Connector Business Rule or Smart Integration Connector (SIC), paired with scoped credentials, a strict file contract, and idempotent Stage retries.</p>
 
-            <h3>Understanding Azure Blob Storage</h3>
-            <p>Azure Blob Storage is Microsoft's object storage solution designed to store large amounts of unstructured data, such as images, videos, documents, and backups. It's a popular choice for organizations that need to store data in the cloud and access it from various systems, including OneStream. Blobs are stored in containers, which function as directories within Azure Storage accounts. To access data in OneStream, you need to establish a secure connection to the relevant containers and ensure that the correct permissions are in place.</p>
+      <h2>Choose the right ingestion path</h2>
+      <p>Before writing code, confirm where the storage account sits on the network. If the Azure Storage container is reachable over HTTPS from OneStream SaaS (or via an approved allowlist), a Connector or Extender Business Rule calling the Azure Storage REST API or SDK can stream the file straight into Stage. If the storage account sits behind a private VNet with no public endpoint, route the pull through Smart Integration Connector (SIC) or land transformed files into OneStream's file share via an Azure Data Factory pipeline.</p>
 
-            <h3>Setting Up OneStream to Connect to Azure Blob Storage</h3>
-            <p>Before pulling data from Azure Blobs into OneStream, there are several configuration steps you need to take to ensure a smooth data flow:</p>
-            <ul>
-              <li><strong>Azure Storage Account Setup:</strong> First, ensure that you have an active Azure Storage account and have created the appropriate containers to store your data. Each container can hold multiple blobs (files), and these should be organized in a way that simplifies data access and retrieval.</li>
+      <h2>Authentication and key rotation</h2>
+      <ul>
+        <li><strong>Avoid account-wide storage keys:</strong> a storage account key grants full read/write across every container. Use a container-scoped Shared Access Signature (SAS) token with read-only permissions (or read/list/move if archiving processed files), or Entra ID service principal OAuth tokens where supported.</li>
+        <li><strong>Plan for token expiration:</strong> SAS tokens expire. Store credentials in OneStream's encrypted configuration settings (never hardcoded in rule text) and set a calendar alert well ahead of expiry so Day 1 close loads do not fail on an expired signature.</li>
+      </ul>
 
-              <li><strong>Authentication and Permissions:</strong> OneStream requires the necessary permissions to access your Azure Blob Storage. You can authenticate access via Shared Access Signatures (SAS), managed identities, or account keys. Be sure to follow security best practices by granting the minimum necessary permissions, such as "Read" access for the specific container from which OneStream will pull data.</li>
+      <h2>Design the trial balance file contract</h2>
+      <p>Most Blob load failures are format failures, not network failures. Lock down a strict contract with the upstream ERP or data-engineering team before writing the parser:</p>
+      <ul>
+        <li><strong>File naming and period routing:</strong> include Entity (or Source System), Scenario, and Period in the blob path or filename (for example, <code>actuals/2026/M10/tb_us_corp.csv</code>) so a scheduled import pulls the intended period deterministically and never re-ingests last month's file.</li>
+        <li><strong>Encoding and delimiters:</strong> enforce UTF-8 without BOM, consistent line endings, and a delimiter that does not collide with account descriptions (pipe-delimited <code>|</code> or quoted CSV).</li>
+        <li><strong>Row-count and control totals:</strong> include a header or trailer control total (or verify that debits equal credits in Stage) before the workflow advances past Validate.</li>
+      </ul>
 
-              <li><strong>Data Source Configuration in OneStream:</strong> Configure the data source in OneStream by providing the connection details for your Azure Blob Storage account. This includes the endpoint URL, container name, and the method of authentication. Test the connection to ensure that OneStream can successfully access the blob data.</li>
-            </ul>
+      <h2>Handling rejected rows and safe retries</h2>
+      <p>A close load will eventually hit a newly added GL account that is missing from your Transformation Rules, or an upstream extract that finishes five minutes late. Design the load to be <strong>idempotent</strong>: re-running the workflow for Entity X and Period M10 should clear and replace Stage for that intersection rather than duplicating balances.</p>
+      <p>If your integration moves processed blobs into an <code>/archive</code> prefix, move the blob only <em>after</em> OneStream confirms the Stage load completed without fatal parse errors. Log the exact blob name, row count loaded, and rejected-row count so an analyst investigating a variance knows immediately which file produced the number.</p>
 
-            <h3>Best Practices for Pulling Data from Azure Blobs</h3>
-            <p>While setting up the connection is a critical first step, there are several best practices you should follow to ensure data is imported efficiently and accurately:</p>
-
-            <ul>
-              <li><strong>Data Format Considerations:</strong> Ensure that the data stored in Azure Blobs is in a format compatible with OneStream, such as CSV or XML. Properly structured data will help avoid errors during the import process. Additionally, be mindful of data encoding settings, as improper encoding (e.g., special characters or line breaks) can lead to data integrity issues.</li>
-
-              <li><strong>File Size and Chunking:</strong> Large files can be difficult to handle during the import process. If you're dealing with very large blobs, consider splitting them into smaller chunks before pulling the data into OneStream. Azure Blob Storage supports block blobs, which allow you to upload large files in segments, making it easier to manage large datasets.</li>
-
-              <li><strong>Handling Incremental Data Loads:</strong> When dealing with frequently updated data, incremental loading can be more efficient than reloading entire datasets. OneStream can pull only new or modified data from Azure Blobs, reducing the time and resources required for data integration.</li>
-
-              <li><strong>Automating Data Pulls:</strong> Automate the process of pulling data from Azure Blob Storage into OneStream using scheduled jobs or workflows. This ensures that your data is always up-to-date without requiring manual intervention, particularly when dealing with high-frequency data updates.</li>
-            </ul>
-
-            <h3>Troubleshooting Common Issues</h3>
-            <p>Pulling data from Azure Blobs into OneStream can occasionally present challenges. Here are some common issues and how to address them:</p>
-
-            <ul>
-              <li><strong>Connection Errors:</strong> If OneStream is unable to connect to Azure Blob Storage, double-check your authentication credentials and permissions. Ensure that the container URL is correct and that your OneStream account has the necessary access rights. Additionally, check network configurations to ensure no firewalls are blocking the connection.</li>
-
-              <li><strong>File Format Incompatibility:</strong> If you encounter errors during data import, verify that the file format in Azure Blob Storage matches OneStream's supported formats. If necessary, convert the file to a compatible format, such as CSV, before attempting to pull the data.</li>
-
-              <li><strong>Data Integrity Issues:</strong> Ensure that the data being pulled from Azure Blobs is complete and accurate. Implement checks within OneStream to validate the data during the import process. For instance, use data validation rules to identify discrepancies or missing records before they enter the system.</li>
-
-              <li><strong>Slow Data Transfer Speeds:</strong> Data transfer from Azure Blob Storage to OneStream may be slow due to network latency or large file sizes. To mitigate this, optimize your network configurations, reduce file sizes through compression or chunking, and consider scheduling data pulls during off-peak hours to avoid network congestion.</li>
-            </ul>
-
-            <h3>Optimizing Performance When Pulling Data from Azure Blobs</h3>
-            <p>For organizations dealing with large datasets or frequent data pulls, optimizing performance is critical. Here are some strategies to ensure efficient data integration:</p>
-
-            <ul>
-              <li><strong>Use Parallel Processing:</strong> OneStream allows for parallel data processing, which can significantly reduce the time required to pull large datasets from Azure Blobs. By dividing the dataset into smaller pieces and processing them simultaneously, you can improve overall performance.</li>
-
-              <li><strong>Leverage Azure's Built-In Features:</strong> Azure Blob Storage offers features such as lifecycle management, which can automatically archive older data or delete unused files. Implementing these features can reduce the volume of data OneStream needs to process, thereby improving performance.</li>
-
-              <li><strong>Compression and Encryption:</strong> Compressing large files before storing them in Azure Blobs can reduce the time it takes to pull the data into OneStream. Additionally, ensure that data is encrypted in transit to maintain security without compromising performance.</li>
-            </ul>
-
-            <h3>Case Study: Optimizing Financial Data Imports with Azure Blobs</h3>
-            <p>A financial services firm experienced challenges with importing large datasets from Azure Blob Storage into OneStream, particularly around data transfer speeds and format incompatibility. By implementing incremental data loading, optimizing file formats, and leveraging parallel processing in OneStream, they were able to reduce their import time by 50%, improving overall efficiency in their financial reporting processes.</p>
-
-            <h3>Conclusion</h3>
-            <p>Pulling data from Azure Blob Storage into OneStream offers significant advantages, especially for organizations managing large volumes of data. By understanding the nuances of authentication, data formats, and performance optimization, you can streamline the integration process and ensure reliable, timely data imports. Following these best practices will help you avoid common pitfalls and optimize your OneStream implementations for better performance and data accuracy.</p>
-
-        </article>
-    </div>
-  </main>
-
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost4">Business rule considerations for OneStream implementations</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/financialclose">Five things that stall a OneStream go-live</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
   </div>
-</section>
 
-  <!-- include:footer.html -->
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Automating ERP or cloud data loads into OneStream?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We design Connector rules, Smart Integration Connector pipelines, and validation checks that fail loudly and retry cleanly.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer.html -->
 </body>
 </html>

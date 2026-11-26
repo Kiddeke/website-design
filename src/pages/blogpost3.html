@@ -3,24 +3,25 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost3" />
-    <meta name="description" content="Formula pass prioritization best practices in OneStream to improve calculation order, accuracy, and performance.">
+    <meta name="description" content="How to sequence OneStream FormulaPass1 through FormulaPass16, handle allocation dependencies, and verify calculation order on a clean DataUnit.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="Formula Pass Prioritization in OneStream | Full Clear">
-    <meta property="og:description" content="Formula pass prioritization best practices in OneStream to improve calculation order, accuracy, and performance.">
+    <meta property="og:title" content="Formula pass prioritization in OneStream | Full Clear">
+    <meta property="og:description" content="How OneStream member formula passes sequence calculation dependencies, a worked ordering example, and how to test changes safely.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost3">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="Formula Pass Prioritization in OneStream | Full Clear">
-    <meta name="twitter:description" content="Formula pass prioritization best practices in OneStream to improve calculation order, accuracy, and performance.">
+    <meta name="twitter:title" content="Formula pass prioritization in OneStream | Full Clear">
+    <meta name="twitter:description" content="How OneStream member formula passes sequence calculation dependencies, a worked ordering example, and how to test changes safely.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>Formula Pass Prioritization in OneStream | Full Clear</title>
+    <title>Formula pass prioritization in OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Formula Pass Prioritization in OneStream",
+      "headline": "Formula pass prioritization in OneStream",
       "datePublished": "2024-05-21",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -40,64 +41,66 @@
 <body>
 <!-- include:navbar.html -->
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
       <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Formula Pass Prioritization in OneStream: Best Practices</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2024-05-21">May 21, 2024</time></p>
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Formula pass prioritization in OneStream</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2024-05-21">May 21, 2024</time> &middot; Updated Nov 2026</p>
       </header>
 
-      <p class="lead">OneStream's formula engine allows for highly flexible and powerful calculations, but ensuring that formulas are executed in the correct order is critical. Formula pass prioritization allows you to control the sequence in which calculations take place, avoiding potential data inaccuracies and performance issues. This article explores how you can leverage formula passes for optimized results in OneStream implementations.</p>
+      <p class="lead">When a stored member formula returns zero on the first consolidation and only populates after you run Calculate a second time, you have a formula pass ordering bug. Fixing it means making the dependency chain explicit across Formula Passes 1 through 16.</p>
 
-      <h3>What Are Formula Passes in OneStream?</h3>
-      <p>Formula passes in OneStream refer to the distinct stages in which calculations occur. Each formula pass is a cycle where the system evaluates and computes the calculations assigned to that pass. Multiple passes allow for the logical sequencing of calculations where one set of formulas may depend on the results of another. For instance, a calculation in pass 2 can use the results from pass 1. This sequencing helps manage dependencies and ensures that calculations follow the correct logical order.</p>
+      <h2>How OneStream evaluates formula passes</h2>
+      <p>OneStream's Finance engine runs stored member formulas in numbered passes, from <code>FormulaPass1</code> up to <code>FormulaPass16</code>. Within a DataUnit, every member assigned to Pass 1 finishes evaluating and aggregates before Pass 2 begins. Most accounts and ratios sit at Pass 1 by default; additional passes exist for stored calculations that read the output of an earlier stored calculation or parent rollup.</p>
+      <p>Keep in mind what does <em>not</em> belong in a stored formula pass: ratios like Gross Margin % or Days Sales Outstanding that break if aggregated up an entity tree should normally be Dynamic Calc formulas so they compute on the fly at every parent level without adding pass overhead.</p>
 
-      <h3>When to Use Multiple Formula Passes</h3>
-      <p>Using multiple formula passes is essential when dealing with complex financial models or calculations that have interdependencies. Examples include scenarios where a financial consolidation requires the results of certain calculations before others can be completed. In such cases, setting up multiple passes allows earlier calculations to resolve fully before the system attempts subsequent ones.</p>
+      <h2>A worked dependency example</h2>
+      <p>Suppose a planning cube calculates three stored lines for each entity in a single consolidation run:</p>
+      <ol>
+        <li><strong>Pass 1 &middot; Allocated Shared Services:</strong> pulls total corporate IT expense and allocates it across operating entities by headcount share.</li>
+        <li><strong>Pass 2 &middot; Fully Burdened Operating Income:</strong> sums direct operating profit (which already aggregated after Pass 1) and subtracts Allocated Shared Services.</li>
+        <li><strong>Pass 3 &middot; Bonus Pool Accrual:</strong> calculates 10% of Fully Burdened Operating Income when the entity clears its profit threshold.</li>
+      </ol>
+      <p>If someone leaves Bonus Pool Accrual on Pass 1 (the default), the engine evaluates it before Allocated Shared Services has posted into the entity's DataUnit. The accrual computes against unburdened profit on the first pass, looks plausible at a glance, and only shifts if an admin re-runs consolidation later.</p>
 
-      <h3>Best Practices for Formula Pass Prioritization</h3>
-      <p>When it comes to formula pass prioritization, follow these key best practices to ensure efficient and accurate results:</p>
+      <h2>How to assign passes cleanly</h2>
       <ul>
-        <li><strong>Identify Dependencies Early:</strong> Start by analyzing the dependencies among your calculations. Identify which calculations depend on the results of others and prioritize these accordingly across different formula passes.</li>
-        <li><strong>Minimize the Number of Passes:</strong> Although OneStream allows for multiple formula passes, try to keep the number of passes to a minimum. Having too many passes can increase processing time and complicate debugging when issues arise.</li>
-        <li><strong>Leverage Pass 0 for Initialization:</strong> Use pass 0 for initialization or baseline calculations that will be referenced by subsequent passes. This ensures that initial values are set before further processing occurs.</li>
-        <li><strong>Test Thoroughly Across Passes:</strong> Run comprehensive tests after assigning formula passes to ensure that the results are accurate across all scenarios. Testing helps catch issues related to unresolved dependencies or incorrect sequencing early in the process.</li>
+        <li><strong>Draw the dependency graph first:</strong> list every stored member formula and Finance Business Rule in the cube, what it reads, and what reads it. Assign a higher pass number only when a real read-after-write dependency exists.</li>
+        <li><strong>Use the minimum pass count:</strong> every extra active pass triggers another pass through the DataUnit and its rollups. Group independent formulas into the same pass rather than giving each workstream its own number.</li>
+        <li><strong>Separate Business Rules from Member Formulas cleanly:</strong> check your Finance Business Rule's <code>FinanceFunctionType.Calculate</code> logic alongside member formula passes so a business rule does not overwrite or lag behind a stored member formula.</li>
+        <li><strong>Avoid circular references across entities or time:</strong> if Pass 3 writes back to an account read in Pass 1, no pass ordering fixes it; the accounting model itself has to be broken into sequential steps or prior-period references.</li>
       </ul>
 
-      <h3>Common Pitfalls to Avoid</h3>
-      <p>While prioritizing formula passes can greatly enhance accuracy and performance, there are some common pitfalls to avoid:</p>
-      <ul>
-        <li><strong>Overcomplicating Pass Structure:</strong> Using too many passes or trying to over-segment calculations can lead to performance bottlenecks. Stick to the minimal number of passes needed to manage dependencies effectively.</li>
-        <li><strong>Ignoring Performance Impact:</strong> In certain complex models, the sequencing of formula passes can significantly affect performance. Test for efficiency, and consider optimization if processing time becomes too lengthy.</li>
-        <li><strong>Missing Critical Dependencies:</strong> Be careful not to overlook key dependencies when setting up formula passes. Even small misalignments in the order of calculations can lead to incorrect outputs.</li>
-      </ul>
+      <h2>How to verify after reassigning a pass</h2>
+      <p>Never test a formula pass fix against a DataUnit that already has calculated data from an earlier run, because stale values mask ordering bugs. Clear calculated data for one test entity and period, run a single Calculate or Consolidate, and inspect the result immediately. Then run Calculate a second time on the exact same intersection: if any balance changes between the first run and the second run, a hidden pass dependency is still present.</p>
 
-      <h3>Formula Pass Optimization Strategies</h3>
-      <p>For large and complex models, it's crucial to implement optimization strategies to ensure that the formula passes run efficiently. Here are a few techniques:</p>
-      <ul>
-        <li><strong>Pre-calculate Values Where Possible:</strong> If certain calculations can be simplified or pre-calculated outside of the formula passes, consider doing so to reduce the load on the engine during processing.</li>
-        <li><strong>Monitor Formula Performance:</strong> OneStream provides performance monitoring tools to track the time taken by each formula pass. Use this data to identify any slow passes and investigate potential optimizations.</li>
-        <li><strong>Use Custom Functions Sparingly:</strong> While custom functions can offer flexibility, overusing them in formula passes can slow down processing. Make use of OneStream's built-in functions whenever possible, as they are optimized for performance.</li>
-      </ul>
-
-      <h3>Case Study: Formula Pass Success in Financial Consolidation</h3>
-      <p>A global financial services firm recently implemented OneStream for their financial consolidation processes. Initially, they faced challenges with formula dependencies causing inaccurate results. By restructuring their calculations and applying formula pass prioritization, they were able to resolve all dependency issues and significantly improve the accuracy and speed of their consolidation process. Their final model only required three formula passes, compared to the original six, resulting in a 40% reduction in processing time.</p>
-
-      <h3>Final Thoughts</h3>
-      <p>Formula pass prioritization in OneStream is a powerful tool for managing calculation dependencies and optimizing performance. By understanding how to strategically prioritize passes, simplify dependencies, and avoid common pitfalls, you can ensure your OneStream applications run efficiently and produce accurate results. Implement these best practices for better data integrity and a smoother overall process.</p>
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost4">Business rule considerations for OneStream implementations</a></li>
+            <li><a href="/blogpost9">OneStream Platform 9.1: what is new and how to plan your upgrade</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
     </article>
   </div>
-</main>
 
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Consolidation runs needing a second pass to tie?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We trace your formula passes, Finance rules, and Profiler timings to isolate ordering bugs and slow rollups.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
 
 <!-- include:footer.html -->
 </body>

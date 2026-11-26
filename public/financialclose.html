@@ -3,34 +3,35 @@
 <head>
         <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=17">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/financialclose" />
-    <meta name="description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta name="description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each before cutover.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="OneStream Implementations: Roadblocks as Opportunities | Full Clear">
-    <meta property="og:description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta property="og:title" content="Five things that stall a OneStream go-live | Full Clear">
+    <meta property="og:description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/financialclose">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="OneStream Implementations: Roadblocks as Opportunities | Full Clear">
-    <meta name="twitter:description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta name="twitter:title" content="Five things that stall a OneStream go-live | Full Clear">
+    <meta name="twitter:description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>OneStream Implementations: Roadblocks as Opportunities</title>
+    <title>Five things that stall a OneStream go-live | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "OneStream Implementations: Roadblocks as Opportunities",
+      "headline": "Five things that stall a OneStream go-live",
       "datePublished": "2024-08-10",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -48,137 +49,150 @@
     </script>
 </head>
 <body>
-    <header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
   <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
-    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-        <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-        <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
       </svg>
       <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./onestream">OneStream</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./about">About</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./blog">Blog</a>
-      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="./contact">Book an assessment</a>
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-20 mt-3 flex w-56 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./consulting">Services</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./onestream">OneStream</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./ai">AI</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./basin">Basin</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./about">About</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./blog">Blog</a>
-        <a class="btn btn-primary mt-2 text-center" href="./contact">Book an assessment</a>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
       </nav>
     </details>
   </div>
 </header>
 
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
-            <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">OneStream Implementations: Roadblocks as Opportunities</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2024-08-10">Aug 10, 2024</time></p>
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Five things that stall a OneStream go-live</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2024-08-10">Aug 10, 2024</time> &middot; Updated Nov 2026</p>
       </header>
-            <p>In the world of software implementations, roadblocks often disguise themselves as opportunities. Embrace these challenges to drive innovation and unlock new pathways for success.</p>
 
+      <p class="lead">Pick one entity and one already-closed period. Load its trial balance, translate it, and reconcile the consolidated output to your published statements before anyone agrees on a go-live date. Most OneStream delays start when teams postpone that check until UAT.</p>
 
+      <p>Stalled implementations rarely fail because OneStream lacks a feature. They stall on five recurring delivery gaps that surface late when finance and IT assume the other side owns them.</p>
 
-<p>Implementing software solutions like OneStream can be a daunting yet transformative journey for organizations in the finance sector. While the process often comes with various challenges, these roadblocks can also serve as powerful catalysts for growth and innovation. This article explores common obstacles faced during OneStream implementations and highlights how organizations have turned these challenges into opportunities for success.</p>
+      <h2>1. Designing cubes before reconciling a real trial balance</h2>
+      <p>Workshops run smoothly on whiteboard diagrams and clean sample files. Then real ERP extracts arrive with inactive cost centers, blank intercompany partner codes, or sign conventions that invert liability accounts. If those extracts appear in week twelve instead of week two, transformation rules turn into a tangle of exception overrides.</p>
+      <p><strong>What to do instead:</strong> pull two closed periods of raw trial balances from your largest ERP in the first sprint. Map every account, log every unmapped or rejected row, and get the corporate controller to sign off on the tie-out before locking dimension design.</p>
 
-<h2>1. Change Management Challenges</h2>
+      <h2>2. Leaving dimension ownership unassigned</h2>
+      <p>Every new acquisition, reorganized cost center, or statutory disclosure request touches Entity, Account, or UD hierarchies. Without a named owner who approves member additions and naming conventions, regional teams submit conflicting spreadsheets and break cube views that rely on parent rollups.</p>
+      <p><strong>What to do instead:</strong> assign one metadata steward per dimension before UAT and document the exact request path (using Application Control Manager where licensed) so ad-hoc edits never bypass testing.</p>
 
-<p>One of the most significant roadblocks in any software implementation is resistance to change from employees. Organizations transitioning to OneStream often encounter team members who are accustomed to legacy systems and hesitant to embrace new technology.</p>
+      <h2>3. Rebuilding legacy workarounds instead of fixing the close step</h2>
+      <p>When teams move off Hyperion, SAP BPC, or spreadsheet packs, someone always asks to reproduce an old staging report or manual plug sheet "just for phase one." Those workarounds carry forward the same manual reconciliation burden that motivated the move to OneStream.</p>
+      <p><strong>What to do instead:</strong> separate statutory requirements from legacy habits during design. Keep what auditors and management need; retire intermediate Excel bridges where OneStream's Consolidation dimension and drill-down replace them.</p>
 
-<p>To overcome this challenge, companies can focus on change management strategies that promote engagement and involvement. This can include organizing workshops and hands-on training sessions where employees can express their concerns and provide feedback. By encouraging open dialogue and incorporating suggestions into the system, organizations can foster a sense of ownership and accountability among users. This approach not only alleviates fears but also leads to higher user adoption rates and satisfaction with the new platform.</p>
+      <h2>4. Treating IT security and SSO as a cutover task</h2>
+      <p>Azure AD integration, workflow-scoped security groups, Smart Integration Connector firewall rules, and service account approvals routinely take longer than building the cube views. Leaving them until the final month creates a hard stop right before UAT.</p>
+      <p><strong>What to do instead:</strong> bring identity and network administrators into the kickoff week. Provision non-production SSO and test restricted entity-level user logins during the first data-load cycle, not the week before go-live.</p>
 
-<h2>2. Data Integration Complexities</h2>
+      <h2>5. Compressing parallel close testing</h2>
+      <p>When timelines slip, leadership is tempted to cut a second parallel close cycle and go live after one dry run. A single parallel run catches gross mapping errors, but it rarely tests quarter-end journals, ownership changes, or peak-day concurrency when every entity loads on Day 1.</p>
+      <p><strong>What to do instead:</strong> protect at least two full parallel periods in the project plan, with written reconciliation tolerances agreed up front. Cut over only after finance owners sign off on the tie-out without manual adjustments outside OneStream.</p>
 
-<p>Another common hurdle during a OneStream implementation is the complexity of data integration. Organizations often have multiple data sources, such as spreadsheets, SQL databases, and other systems, making it challenging to consolidate data into a single, cohesive platform.</p>
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
 
-<p>Instead of seeing data integration as a setback, companies can use this challenge as an opportunity to improve data management practices. By standardizing data sources and establishing a centralized data governance strategy, organizations can streamline the integration process and enhance the quality and reliability of their financial reporting. This proactive approach ensures that data is not only accurate but also readily accessible for decision-making.</p>
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/blogpost10">Migrating from legacy EPM to OneStream: a practical guide</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
 
-<h2>3. Budget Constraints</h2>
-
-<p>Budget constraints can pose significant challenges during the implementation of OneStream. Organizations may initially underestimate the costs associated with training, ongoing support, and customization of the software.</p>
-
-<p>Facing these financial limitations can prompt organizations to reassess their budget priorities. Instead of solely allocating resources toward software licenses, they can invest in training and development for their teams. By empowering employees with the skills necessary to navigate and utilize OneStream effectively, organizations can enhance overall productivity and ensure a better return on their investment in the software.</p>
-
-<h2>4. Project Timeline Pressures</h2>
-
-<p>Project timeline pressures can create significant stress during a OneStream implementation. Organizations often set tight deadlines, and unforeseen challenges can lead to delays in the rollout.</p>
-
-<p>Rather than succumbing to the pressure, organizations can prioritize critical functionalities and adopt a phased implementation approach. Clear communication with stakeholders about the adjusted timeline and the reasons for the changes fosters trust and understanding. This strategy allows teams to focus on delivering essential features first, ensuring that the most important business needs are met while providing room for ongoing feedback and iterative improvements.</p>
-
-<h2>5. Cultural and Regional Differences</h2>
-
-<p>For organizations operating in multiple regions or countries, cultural differences can present unique challenges during a OneStream implementation. Diverse teams may have different processes, expectations, and levels of familiarity with technology, leading to confusion and resistance.</p>
-
-<p>Embracing this diversity can turn a potential obstacle into an opportunity for collaboration. Establishing cross-functional teams that include representatives from various regions can clarify the implementation process and promote a shared understanding of goals. This approach not only leads to a more adaptable system but also encourages knowledge sharing among teams, resulting in a solution that resonates with users across different backgrounds.</p>
-
-<h2>Conclusion</h2>
-
-<p>The journey of implementing OneStream is often fraught with challenges, but as demonstrated, these roadblocks can be transformed into opportunities for growth and innovation. By focusing on effective change management, improving data governance, prioritizing employee training, adopting phased implementations, and embracing cultural diversity, organizations can navigate obstacles and unlock the full potential of OneStream. In the dynamic landscape of finance, viewing roadblocks as opportunities is not merely a strategy; it is a pathway to success.</p>
-
-        </article>
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Implementation behind schedule or stuck in UAT?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We review the cube design, data loads, and reconciliation breaks in a working session and put a concrete fix sequence on paper.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
     </div>
+  </section>
 </main>
 
-<section class="border-t border-line py-16">
+<footer class="border-t border-line py-10">
   <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
-
-  <footer class="border-t border-line py-9">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-          <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-          <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
-        </svg>
-        <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em]" aria-label="Footer">
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./partners">For firms</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./dashboard">Dashboard demo</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./contact">Contact</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./privacy">Privacy</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
       </nav>
     </div>
-    <p class="mt-6 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
   </div>
 </footer>
-<script src="script.js?v=2" defer></script>
+<script src="/script.js?v=6" defer></script>
 
 </body>
 </html>

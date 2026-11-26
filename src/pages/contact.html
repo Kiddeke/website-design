@@ -3,15 +3,15 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/contact" />
-    <meta name="description" content="Book an assessment with Full Clear. Tell us about your OneStream initiative and get a response within one business day.">
+    <meta name="description" content="Book an assessment with Full Clear or send a C2C OneStream role. Direct response from Grant Deker within one business day.">
     <!-- seo:meta:start -->
     <meta property="og:title" content="Book an assessment | Full Clear">
-    <meta property="og:description" content="Tell us about your OneStream initiative and get a response within one business day.">
+    <meta property="og:description" content="Tell us about your OneStream initiative or C2C role and get a response within one business day.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/contact">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:title" content="Book an assessment | Full Clear">
-    <meta name="twitter:description" content="Tell us about your OneStream initiative and get a response within one business day.">
+    <meta name="twitter:description" content="Tell us about your OneStream initiative or C2C role and get a response within one business day.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
     <title>Book an assessment | Full Clear</title>
@@ -19,95 +19,122 @@
 <body>
 <!-- include:navbar.html -->
 
-<main>
-  <!-- Hero -->
-  <section class="border-b border-line py-14 lg:py-20">
+<main id="main">
+  <!-- Compact header so form appears above the fold on phones -->
+  <section class="border-b border-line py-10 lg:py-14">
     <div class="mx-auto max-w-[1120px] px-6">
-      <span class="eyebrow mb-5">Contact</span>
-      <h1 class="mb-[22px] max-w-[22ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Book an <em class="italic text-burgundy">assessment.</em></h1>
-      <p class="max-w-[56ch] text-[1.06rem] text-ink-soft">Tell us what you're working on and we'll respond within one business day. No pitch decks, no sales pressure. A straightforward conversation about what you need.</p>
-      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-2">
-        <span class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft"><span class="text-success">&#10003;</span> Response within 1 business day</span>
-        <span class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft"><span class="text-success">&#10003;</span> Projects or C2C roles</span>
-        <span class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft"><span class="text-success">&#10003;</span> Direct access to the architect who builds it</span>
-      </div>
+      <span id="contact-eyebrow" class="eyebrow mb-4">Contact</span>
+      <h1 id="contact-title" class="mb-3.5 max-w-[22ch] text-[clamp(2.2rem,4.2vw,3.2rem)] leading-[1.12] tracking-[-0.015em]">Book an <em class="italic text-burgundy">assessment.</em></h1>
+      <p id="contact-lead" class="max-w-[56ch] text-[1.02rem] text-ink-soft">Share what you are working on. Grant replies within one business day to schedule an introductory 45-minute working session.</p>
     </div>
   </section>
 
-  <!-- Form -->
-  <section class="py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="mx-auto max-w-3xl">
+  <!-- Form + direct contact ledger -->
+  <section class="py-14 lg:py-16">
+    <div class="mx-auto grid max-w-[1120px] gap-12 px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
+      <div>
         <form id="form" class="grid scroll-mt-24 gap-5 md:grid-cols-2" action="https://formspree.io/f/xgejqdlo" method="POST">
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input id="f-subject" type="hidden" name="_subject" value="Assessment inquiry from fullclearsolutions.com">
+
           <div>
-            <label class="field-label" for="f-name">Name</label>
+            <label class="field-label" for="f-name">Name <span class="text-burgundy" aria-hidden="true">*</span></label>
             <input class="field-input" id="f-name" type="text" name="name" autocomplete="name" required>
           </div>
           <div>
-            <label class="field-label" for="f-email">Email</label>
+            <label class="field-label" for="f-email">Work email <span class="text-burgundy" aria-hidden="true">*</span></label>
             <input class="field-input" id="f-email" type="email" name="email" autocomplete="email" required>
           </div>
           <div>
-            <label class="field-label" for="f-company">Company</label>
+            <label class="field-label" for="f-company">Company <span class="text-burgundy" aria-hidden="true">*</span></label>
             <input class="field-input" id="f-company" type="text" name="company" autocomplete="organization" required>
           </div>
           <div>
-            <label class="field-label" for="f-country">Country</label>
-            <input class="field-input" id="f-country" type="text" name="country" autocomplete="country-name" placeholder="United States" required>
+            <label class="field-label" for="f-country">Country <span class="normal-case tracking-normal text-ink-soft">(optional)</span></label>
+            <input class="field-input" id="f-country" type="text" name="country" autocomplete="country-name">
           </div>
           <div>
-            <label class="field-label" for="f-type">Engagement type</label>
-            <select class="field-input" id="f-type" name="project_type" required>
-              <option value="" disabled selected>Select one</option>
-              <option value="implement">Implement: new OneStream delivery</option>
-              <option value="optimize">Optimize: tune an existing platform</option>
-              <option value="rescue">Rescue: assess a stalled implementation</option>
-              <option value="c2c">Subcontract / C2C role: staff a OneStream seat</option>
-              <option value="other">Other</option>
-            </select>
+            <label class="field-label" for="f-type">Engagement type <span class="text-burgundy" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="f-type" name="project_type" required>
+                <option value="" disabled selected>Select engagement type</option>
+                <option value="implement">Implement (new delivery)</option>
+                <option value="optimize">Optimize (tune or upgrade)</option>
+                <option value="rescue">Rescue (assess stalled build)</option>
+                <option value="c2c">Subcontract / C2C role</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
           </div>
           <div>
-            <label class="field-label" for="f-budget">Budget range <span class="normal-case tracking-normal text-ink-soft/70">(optional, projects)</span></label>
-            <select class="field-input" id="f-budget" name="budget_range">
-              <option value="" disabled selected>Select budget range</option>
-              <option value="under_50k">Under $50,000</option>
-              <option value="50k_100k">$50,000 - $100,000</option>
-              <option value="100k_250k">$100,000 - $250,000</option>
-              <option value="250k_plus">$250,000+</option>
-            </select>
+            <label class="field-label" for="f-timeline">Timeline <span class="text-burgundy" aria-hidden="true">*</span></label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="f-timeline" name="timeline" required>
+                <option value="" disabled selected>Select timeline</option>
+                <option value="immediate">Immediate</option>
+                <option value="1_3_months">1&ndash;3 months</option>
+                <option value="3_6_months">3&ndash;6 months</option>
+                <option value="6_plus_months">6+ months</option>
+              </select>
+            </div>
+          </div>
+          <div id="f-budget-wrap">
+            <label class="field-label" for="f-budget">Budget range <span class="normal-case tracking-normal text-ink-soft">(optional)</span></label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="f-budget" name="budget_range">
+                <option value="">Not sure / not applicable</option>
+                <option value="under_50k">Under $50,000</option>
+                <option value="50k_100k">$50,000&ndash;$100,000</option>
+                <option value="100k_250k">$100,000&ndash;$250,000</option>
+                <option value="250k_plus">$250,000+</option>
+              </select>
+            </div>
           </div>
           <div>
-            <label class="field-label" for="f-timeline">Timeline</label>
-            <select class="field-input" id="f-timeline" name="timeline" required>
-              <option value="" disabled selected>Select timeline</option>
-              <option value="immediate">Immediate</option>
-              <option value="1_3_months">1-3 months</option>
-              <option value="3_6_months">3-6 months</option>
-              <option value="6_plus_months">6+ months</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-label" for="f-referral">How did you hear about us?</label>
-            <select class="field-input" id="f-referral" name="referral_source">
-              <option value="" disabled selected>Select one</option>
-              <option value="search">Search engine</option>
-              <option value="referral">Referral</option>
-              <option value="linkedin">LinkedIn</option>
-              <option value="other">Other</option>
-            </select>
+            <label class="field-label" for="f-referral">How did you find us? <span class="normal-case tracking-normal text-ink-soft">(optional)</span></label>
+            <div class="select-wrap">
+              <select class="field-input field-select" id="f-referral" name="referral_source">
+                <option value="">Not specified</option>
+                <option value="search">Search</option>
+                <option value="referral">Referral</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
           </div>
           <div class="md:col-span-2">
-            <label class="field-label" for="f-message">Message</label>
-            <textarea class="field-input h-32" id="f-message" name="message" placeholder="Tell us about your current platform, close process, and what you're trying to fix." required></textarea>
+            <label class="field-label" for="f-message">Project or role details <span class="text-burgundy" aria-hidden="true">*</span></label>
+            <textarea class="field-input h-32" id="f-message" name="message" placeholder="Share your current OneStream version, close calendar, and what you want to fix." required></textarea>
           </div>
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 md:col-span-2">
-            <button class="btn btn-primary" type="submit">Book an assessment</button>
-            <span class="font-mono text-[0.72rem] text-ink-soft">EMAIL: <a class="text-burgundy underline-offset-2 hover:underline" href="mailto:grantjosephdeker@gmail.com">GRANTJOSEPHDEKER@GMAIL.COM</a></span>
-            <span class="font-mono text-[0.72rem] text-ink-soft">PHONE: <a class="text-burgundy underline-offset-2 hover:underline" href="tel:+17034981007">(703)&nbsp;498-1007</a></span>
-            <a class="font-mono text-[0.72rem] text-burgundy underline-offset-2 hover:underline" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LINKEDIN&nbsp;&#8599;</a>
+          <div class="flex flex-wrap items-center justify-between gap-4 md:col-span-2">
+            <button id="f-submit" class="btn btn-primary max-sm:w-full max-sm:text-center" type="submit">Book an assessment</button>
+            <p class="font-mono text-[0.7rem] text-ink-soft"><span class="text-burgundy">*</span> Required fields &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="/privacy">Privacy policy</a></p>
           </div>
+          <div id="f-status" role="status" aria-live="polite" class="hidden md:col-span-2"></div>
         </form>
       </div>
+
+      <aside aria-label="Direct contact and response expectations">
+        <div class="ledger">
+          <div class="ledger-head">
+            <span class="ledger-title">Direct contact</span>
+            <span class="ledger-tag-neutral">1 BUSINESS DAY</span>
+          </div>
+          <table class="ledger-stack">
+            <tr><th scope="row" class="lbl">Principal</th><td>Grant Deker</td></tr>
+            <tr><th scope="row" class="lbl">Email</th><td><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="mailto:grantdeker@fullclearsolutions.com">grantdeker@fullclearsolutions.com</a></td></tr>
+            <tr><th scope="row" class="lbl">Phone</th><td><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="tel:+17034981007">(703)&nbsp;498-1007</a></td></tr>
+            <tr><th scope="row" class="lbl">LinkedIn</th><td><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">grant-deker&nbsp;&#8599;</a></td></tr>
+            <tr><th scope="row" class="lbl">Time zone</th><td>Central (US) &middot; remote</td></tr>
+          </table>
+          <div class="ledger-note">inquiries go straight to Grant</div>
+        </div>
+
+        <div class="mt-6 border-t border-line pt-5">
+          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink">Staffing a C2C or SOW role?</p>
+          <p class="mt-1.5 text-[0.9rem] text-ink-soft">Select &ldquo;Subcontract / C2C role&rdquo; above or review the <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="/partners">partner summary and PDF capability statement</a>.</p>
+        </div>
+      </aside>
     </div>
   </section>
 </main>

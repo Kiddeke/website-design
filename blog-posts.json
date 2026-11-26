@@ -2,11 +2,11 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
-      "title": "OneStream Lists on Treasury's FM QSMO Marketplace via DLT",
+      "title": "OneStream lists on Treasury's FM QSMO Marketplace via DLT",
       "date": "2026-11-12",
       "page": "blogpost21",
       "category": "Industry news",
-      "summary": "OneStream Digital Finance Cloud now appears in the U.S. Treasury FM QSMO Marketplace catalog through DLT Solutions, giving federal agencies a GSA-based buying path.",
+      "summary": "Appears in Treasury's FM QSMO catalog under DLT's GSA schedule (GS-35F-267DA), creating a federal procurement path.",
       "topics": [
         "FM QSMO",
         "Treasury",
@@ -24,11 +24,11 @@
       ]
     },
     {
-      "title": "OneStream Passes 600 EMEA Customers, Triples Finance AI Base",
+      "title": "OneStream passes 600 EMEA customers, triples Finance AI base",
       "date": "2026-11-06",
       "page": "blogpost20",
       "category": "Industry news",
-      "summary": "OneStream says it passed 600 EMEA customers and tripled its regional Finance AI customer base since the end of 2025, ahead of Web Summit in Lisbon.",
+      "summary": "Company-reported EMEA milestone ahead of Web Summit Lisbon; baseline AI customer denominator was not disclosed.",
       "topics": [
         "EMEA",
         "customer growth",
@@ -41,11 +41,11 @@
       ]
     },
     {
-      "title": "OneStream Ranked No. 1 in Three 2026 ISG Buyers Guides",
+      "title": "OneStream ranked No. 1 in three 2026 ISG Buyers Guides",
       "date": "2026-11-04",
       "page": "blogpost19",
       "category": "Industry news",
-      "summary": "ISG Research ranks OneStream first overall, with Exemplary ratings, across its Record to Report, Financial Close and Financial Consolidation guides.",
+      "summary": "Top placement across Record to Report, Financial Close, and Financial Consolidation; numeric scores remain in full ISG reports.",
       "topics": [
         "ISG Buyers Guides",
         "analyst recognition",
@@ -58,11 +58,11 @@
       ]
     },
     {
-      "title": "What Building a Consolidation Engine Taught Us About the Close",
+      "title": "What building a consolidation engine taught us about the close",
       "date": "2026-10-19",
       "page": "blogpost18",
       "category": "Technical",
-      "summary": "Lessons from building Basin from scratch (order of operations, traceability, intercompany, minority interest, and period locks) and what they change on a OneStream project.",
+      "summary": "Six engineering lessons from writing Basin's consolidation engine and how each applies to a OneStream design.",
       "topics": [
         "Basin",
         "consolidation",
@@ -78,11 +78,11 @@
       ]
     },
     {
-      "title": "OneStream's Forward Finance Index: AI Adoption Outpaces Enterprise Value",
+      "title": "OneStream's Forward Finance Index: AI adoption outpaces enterprise value",
       "date": "2026-10-13",
       "page": "blogpost17",
       "category": "Industry news",
-      "summary": "A survey of 1,300 CFOs finds 74% use AI to cut manual work, but only 14% report enterprise value and decision impact.",
+      "summary": "Vendor survey of 1,300 CFOs finds 74% use AI to cut manual tasks, while only 14% report enterprise decision impact.",
       "topics": [
         "Forward Finance Index",
         "Forward Finance Blueprint",
@@ -96,11 +96,11 @@
       ]
     },
     {
-      "title": "OneStream Named the Only Customers' Choice in Gartner Peer Insights",
+      "title": "OneStream named the only Customers' Choice in Gartner Peer Insights",
       "date": "2026-09-14",
       "page": "blogpost16",
       "category": "Industry news",
-      "summary": "OneStream earns the sole Customers' Choice distinction on a 4.8 rating from 171 verified reviews and 98% willingness to recommend.",
+      "summary": "4.8 rating and 98% willingness to recommend across 171 verified customer reviews, plus two questions to ask on reference calls.",
       "topics": [
         "Gartner Peer Insights",
         "Customers' Choice",
@@ -113,11 +113,11 @@
       ]
     },
     {
-      "title": "OneStream Adds SensibleAI Forecast and Studio to FedRAMP High",
+      "title": "OneStream adds SensibleAI Forecast and Studio to FedRAMP High",
       "date": "2026-09-02",
       "page": "blogpost15",
       "category": "Industry news",
-      "summary": "Federal agencies can now run SensibleAI Forecast and Studio on sensitive financial data inside the OneStream Government Community Cloud.",
+      "summary": "Extends FedRAMP High to Forecast and Studio for civilian agencies (DoD under review; Agents and Agentic Layer excluded).",
       "topics": [
         "FedRAMP High",
         "SensibleAI Forecast",
@@ -131,11 +131,11 @@
       ]
     },
     {
-      "title": "DHS Plans $100M+ Follow-On OneStream Systems Integrator BPA",
+      "title": "DHS plans $100M+ follow-on OneStream systems integrator BPA",
       "date": "2026-08-26",
       "page": "blogpost11",
       "category": "Industry news",
-      "summary": "DHS plans to compete a $100M+ follow-on BPA for a systems integrator to operate and maintain its OneStream platform, with solicitation expected Oct 20, 2026 and award in Q2 FY2027.",
+      "summary": "Procurement forecast for a multi-year systems integrator BPA covering DHS's OneStream PPBE operations through 2032.",
       "topics": [
         "DHS",
         "government",
@@ -149,11 +149,11 @@
       ]
     },
     {
-      "title": "Splash 2026: SensibleAI Agents Go GA and Finance Gets an Agentic Layer",
+      "title": "Splash 2026: SensibleAI Agents go GA and finance gets an Agentic Layer",
       "date": "2026-05-19",
       "page": "blogpost14",
       "category": "Industry news",
-      "summary": "At Splash 2026, OneStream announced GA of its four SensibleAI Agents (Search, Finance Analyst, Deep Analysis, Forecast) and a Finance Agentic Layer connecting Copilot, Claude, ChatGPT and Gemini to governed platform data.",
+      "summary": "Native agents reach GA (Forecast Agent still marked Beta in Xperiflow 4.4) alongside MCP connectivity for Copilot, Claude, ChatGPT, and Gemini.",
       "topics": [
         "Splash 2026",
         "SensibleAI Agents",
@@ -167,11 +167,11 @@
       ]
     },
     {
-      "title": "OneStream Completes Its $6.4B Acquisition by Hg",
+      "title": "Hg completes its $6.4B acquisition of OneStream",
       "date": "2026-04-01",
       "page": "blogpost13",
       "category": "Industry news",
-      "summary": "OneStream completed its all-cash go-private acquisition by Hg on April 1, 2026, valuing the company at about $6.4 billion; General Atlantic and Tidemark are minority investors and Tom Shea remains CEO.",
+      "summary": "Take-private transaction closes with Tom Shea remaining CEO; what losing quarterly public disclosures means for customers.",
       "topics": [
         "Hg",
         "acquisition",
@@ -184,29 +184,27 @@
       ]
     },
     {
-      "title": "OneStream Named a 4x Leader in the 2026 Gartner Magic Quadrant",
+      "title": "OneStream named a 4x Leader in the 2026 Gartner Magic Quadrant",
       "date": "2026-03-11",
       "page": "blogpost12",
       "category": "Industry news",
-      "summary": "OneStream was named a Leader for the fourth consecutive year in the 2026 Gartner Magic Quadrant for Financial Close and Consolidation Solutions, placed furthest in Completeness of Vision among 14 vendors; the same week it announced Splash 2026 (May 18-20, Orlando) and the OneStream World Tour.",
+      "summary": "Fourth consecutive Leader placement across 14 close and consolidation vendors, plus a concrete demo test to run during evaluation.",
       "topics": [
         "Gartner",
         "Magic Quadrant",
         "financial close",
-        "analyst recognition",
-        "Splash 2026 announcement"
+        "analyst recognition"
       ],
       "sources": [
-        "https://www.prnewswire.com/news-releases/onestream-named-a-4x-leader-and-placed-furthest-in-vision-in-the-2026-gartner-magic-quadrant-for-financial-close-and-consolidation-solutions-302710058.html",
-        "https://www.prnewswire.com/news-releases/onestream-announces-splash-2026-and-the-onestream-world-tour-to-help-finance-lead-in-a-time-of-rapid-change-302708594.html"
+        "https://www.prnewswire.com/news-releases/onestream-named-a-4x-leader-and-placed-furthest-in-vision-in-the-2026-gartner-magic-quadrant-for-financial-close-and-consolidation-solutions-302710058.html"
       ]
     },
     {
-      "title": "Migrating from Legacy EPM to OneStream: A Practical Guide",
+      "title": "Migrating from legacy EPM to OneStream: a practical guide",
       "date": "2026-02-10",
       "page": "blogpost10",
       "category": "Consulting",
-      "summary": "A practical migration guide for moving from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream.",
+      "summary": "How to inventory legacy Hyperion or SAP BPC artifacts, map dimensions, scope history, and protect parallel close cycles.",
       "topics": [
         "migration",
         "Hyperion",
@@ -216,11 +214,11 @@
       "sources": []
     },
     {
-      "title": "What OneStream's $6.4B Hg Acquisition Means for Your Implementation",
+      "title": "What Hg's $6.4B OneStream acquisition means for your implementation",
       "date": "2026-01-15",
       "page": "blogpost7",
       "category": "Industry news",
-      "summary": "What OneStream's $6.4 billion acquisition by Hg means for implementation timelines, product roadmap, and existing customers.",
+      "summary": "Summary of the January take-private agreement and three licensing and upgrade questions to raise before renewal.",
       "topics": [
         "Hg",
         "acquisition",
@@ -229,11 +227,11 @@
       "sources": []
     },
     {
-      "title": "SensibleAI and the Rise of Finance AI in OneStream",
-      "date": "2025-10-14",
+      "title": "SensibleAI and finance AI in OneStream",
+      "date": "2025-11-20",
       "page": "blogpost8",
       "category": "Technical",
-      "summary": "How OneStream SensibleAI is reshaping finance workflows with ML-driven forecasting, anomaly detection, and predictive analytics.",
+      "summary": "What sits inside OneStream's SensibleAI portfolio, what data hygiene it requires, and how to backtest forecast accuracy on held-out actuals.",
       "topics": [
         "SensibleAI",
         "AI",
@@ -242,11 +240,11 @@
       "sources": []
     },
     {
-      "title": "OneStream Platform 9.1: What's New and What It Means for Your Upgrade",
+      "title": "OneStream Platform 9.1: what is new and how to plan your upgrade",
       "date": "2025-06-18",
       "page": "blogpost9",
       "category": "Technical",
-      "summary": "A practical breakdown of OneStream Platform 9.1 features.",
+      "summary": "Sandbox checks for Cube View Designer, session Profiler, Allocations, dimension rename propagation, WAF, and the Power BI Connector.",
       "topics": [
         "platform release",
         "9.1",
@@ -255,34 +253,35 @@
       "sources": []
     },
     {
-      "title": "Business Rule Considerations for OneStream Implementations",
+      "title": "Business rule considerations for OneStream implementations",
       "date": "2024-08-12",
       "page": "blogpost4",
       "category": "Technical",
-      "summary": "Designing OneStream business rules with clear architecture and governance.",
+      "summary": "Early DataUnit gating, set-based DataBuffers over cell loops, shared assemblies, error logging, and pre/post timing checks.",
       "topics": [
         "business rules"
       ],
       "sources": []
     },
     {
-      "title": "OneStream Implementations: Roadblocks as Opportunities",
+      "title": "Five things that stall a OneStream go-live",
       "date": "2024-08-10",
       "page": "financialclose",
       "category": "Consulting",
-      "summary": "Converting implementation friction points into delivery and adoption wins.",
+      "summary": "Why OneStream timelines slip on late trial balance tie-outs, unassigned metadata stewards, and compressed parallel closes, and how to prevent each.",
       "topics": [
         "implementation",
-        "change management"
+        "change management",
+        "go-live"
       ],
       "sources": []
     },
     {
-      "title": "Formula Pass Prioritization in OneStream",
+      "title": "Formula pass prioritization in OneStream",
       "date": "2024-05-21",
       "page": "blogpost3",
       "category": "Technical",
-      "summary": "Best practices for reliable formula sequencing and performance.",
+      "summary": "Sequencing FormulaPass1 through FormulaPass16, a worked allocation dependency example, and how to verify pass ordering on a clean DataUnit.",
       "topics": [
         "formula passes",
         "performance"
@@ -290,11 +289,11 @@
       "sources": []
     },
     {
-      "title": "Nuances of Pulling Data from Azure Blobs into OneStream",
+      "title": "Pulling data from Azure Blobs into OneStream",
       "date": "2023-10-18",
       "page": "blogpost5",
       "category": "Technical",
-      "summary": "Integration patterns for connecting Azure Blob Storage to OneStream.",
+      "summary": "Connector Business Rules and Smart Integration Connector patterns for Azure Blob trial balances, SAS rotation, file contracts, and idempotent retries.",
       "topics": [
         "Azure",
         "data integration"
@@ -302,11 +301,11 @@
       "sources": []
     },
     {
-      "title": "UAT Testing Best Practices for OneStream Implementations",
+      "title": "UAT best practices for OneStream implementations",
       "date": "2023-06-04",
       "page": "blogpost6",
       "category": "Consulting",
-      "summary": "Acceptance criteria, early end-user involvement, and structured test cycles.",
+      "summary": "Writing numerical acceptance criteria, testing under production security roles, verifying workflow locks, and running two clean UAT cycles.",
       "topics": [
         "UAT",
         "testing"

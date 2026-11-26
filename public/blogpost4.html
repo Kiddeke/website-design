@@ -3,34 +3,35 @@
 <head>
         <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=17">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost4" />
-    <meta name="description" content="Business rule design considerations for OneStream implementations to improve maintainability, control, and automation.">
+    <meta name="description" content="Practical design standards for OneStream business rules: DataUnit scoping, api.Data.Calculate vs loops, shared assemblies, error logging, and profiling.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="Business Rule Considerations for OneStream Implementations | Full Clear">
-    <meta property="og:description" content="Business rule design considerations for OneStream implementations to improve maintainability, control, and automation.">
+    <meta property="og:title" content="Business rule considerations for OneStream implementations | Full Clear">
+    <meta property="og:description" content="Practical design standards for OneStream business rules: DataUnit scoping, api.Data.Calculate, shared logic, error handling, and profiling.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost4">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="Business Rule Considerations for OneStream Implementations | Full Clear">
-    <meta name="twitter:description" content="Business rule design considerations for OneStream implementations to improve maintainability, control, and automation.">
+    <meta name="twitter:title" content="Business rule considerations for OneStream implementations | Full Clear">
+    <meta name="twitter:description" content="Practical design standards for OneStream business rules: DataUnit scoping, api.Data.Calculate, shared logic, error handling, and profiling.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>Business Rule Considerations for OneStream Implementations</title>
+    <title>Business rule considerations for OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "Business Rule Considerations for OneStream Implementations",
+      "headline": "Business rule considerations for OneStream implementations",
       "datePublished": "2024-08-12",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -48,161 +49,147 @@
     </script>
 </head>
 <body>
-    <header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
   <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
-    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-        <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-        <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
       </svg>
       <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./onestream">OneStream</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./about">About</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./blog">Blog</a>
-      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="./contact">Book an assessment</a>
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-20 mt-3 flex w-56 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./consulting">Services</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./onestream">OneStream</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./ai">AI</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./basin">Basin</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./about">About</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./blog">Blog</a>
-        <a class="btn btn-primary mt-2 text-center" href="./contact">Book an assessment</a>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
       </nav>
     </details>
   </div>
 </header>
 
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
-            <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Business Rule Considerations for OneStream Implementations</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2024-08-12">Aug 12, 2024</time></p>
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Business rule considerations for OneStream implementations</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2024-08-12">Aug 12, 2024</time> &middot; Updated Nov 2026</p>
       </header>
 
-            <p class="lead"> Business rules are the backbone of automation in OneStream, allowing users to streamline processes, automate calculations, and ensure data integrity. Writing effective business rules requires careful planning to balance complexity, performance, and maintainability. This article delves into key considerations when designing business rules for your OneStream applications.</p>
+      <p class="lead">Most slow OneStream consolidations trace back to a handful of Finance Business Rules that scan more cells than they need, run on every scenario and consolidation member unconditionally, or copy-paste helper logic across six cubes.</p>
 
-            <h3>The Role of Business Rules in OneStream</h3>
-            <p>Business rules in OneStream serve various purposes, from performing financial calculations and data transformations to validating data before it enters the system. They allow users to define custom logic that automates tasks, reduces manual intervention, and increases accuracy. Whether used in reporting, consolidations, or data integration, business rules are essential for ensuring that the system behaves according to specific business requirements.</p>
+      <h2>Scope every Finance rule before it touches data</h2>
+      <p>The single highest-leverage habit in a Finance Business Rule is gating execution at the top of <code>Calculate</code>. Check the Scenario, Consolidation member (for example, <code>Local</code> vs <code>Elimination</code>), Entity type, and Time period before calling <code>api.Data.Calculate</code> or iterating a DataBuffer. Run the Session Profiler on an out-of-scope scenario (such as consolidating Actuals when the rule belongs to Budget) and confirm the guard returns before any DataBuffer fetch occurs.</p>
+      <pre><code>' Gate scope early so Actuals and parent consolidation members exit immediately
+If Not api.Pov.Scenario.Name.XFEqualsIgnoreCase("Budget") Then Return Nothing
+If api.Pov.Cons.MemberId &lt;&gt; DimConstants.Local Then Return Nothing</code></pre>
 
-            <h3>Key Considerations When Writing Business Rules</h3>
-            <p>Creating effective business rules involves more than just writing code. Here are some critical considerations to keep in mind:</p>
+      <h2>Prefer DataBuffers and set-based calculations over nested loops</h2>
+      <p>Nested loops that call <code>api.Data.GetDataCell</code> cell by cell across thousands of Account and UD intersections are the fastest way to drag a close from minutes to hours. Use <code>api.Data.Calculate</code> for straightforward set math, and use <code>GetDataBufferUsingFormula</code> when you need conditional logic in VB.NET or C# so you iterate only populated cells.</p>
+      <p>Pair that with explicit <code>FilterMembers</code> clauses on UD dimensions. Removing zero and irrelevant members before a calculation runs cuts memory pressure and keeps rule execution predictable as entity counts grow.</p>
 
-            <ul>
-              <li><strong>Simplicity is Key:</strong> Always aim for simplicity. Complex business rules may be difficult to maintain and debug over time. Where possible, break complex logic into smaller, manageable pieces or use functions to reduce redundancy and improve readability.</li>
+      <h2>Centralize shared logic instead of cloning rules</h2>
+      <p>When the same FX helper, entity-property lookup, or allocation routine is copied into four cube rules, someone will update one copy during close week and miss the other three. Put shared functions into a dedicated helper class or Workspace Assembly and call it from each cube rule. That gives you one place to fix bugs, one place to test upgrades, and cleaner diffs when reviewing changes.</p>
 
-              <li><strong>Reusability:</strong> Reuse business rules across different components of your OneStream application. This not only reduces duplication but also ensures consistency. For instance, if a certain validation rule applies to multiple data streams, writing it once and applying it everywhere ensures uniform enforcement.</li>
+      <h2>Log failures with context, not silent catches</h2>
+      <p>Swallowing exceptions inside an empty <code>Catch</code> block hides broken data loads and bad member lookups until a controller spots a missing balance on Day 3. Throw or log via <code>BRApi.ErrorLog.LogMessage</code> with the active Entity, Scenario, Time, and rule name so an administrator can reproduce the exact DataUnit in seconds.</p>
 
-              <li><strong>Use Built-In Functions:</strong> OneStream provides a rich library of built-in functions that are optimized for performance and designed to handle common tasks. Leverage these functions wherever possible to save time and improve performance.</li>
+      <h2>Benchmark before and after every change</h2>
+      <p>Keep a short regression checklist for each Finance rule: one representative Entity and Period, a baseline runtime captured with the OneStream Profiler (or timed task logs), and a saved Cube View snapshot of expected balances. After refactoring a rule, verify that the balances tie to the penny and record the new runtime before promoting the XML or assembly to production.</p>
 
-              <li><strong>Maintainability:</strong> Ensure that the business rules you create are easy to maintain. This includes using clear, descriptive names for your variables and rules, commenting your code, and organizing logic in a structured, modular way.</li>
-            </ul>
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
 
-            <h3>Performance Considerations</h3>
-            <p>Business rule performance can significantly impact the overall speed and efficiency of your OneStream application. Poorly written or overly complex rules can slow down the system and lead to bottlenecks. Consider these strategies for improving business rule performance:</p>
-
-            <ul>
-              <li><strong>Minimize Data Scope:</strong> Focus on processing only the necessary data within each business rule. Avoid rules that scan entire data sets unless absolutely necessary. The more specific you are with your data scope, the faster the system can process the rule.</li>
-
-              <li><strong>Batch Processing:</strong> For operations involving large volumes of data, consider batch processing. This reduces the strain on system resources by breaking down larger operations into smaller, manageable tasks that can be processed incrementally.</li>
-
-              <li><strong>Pre-Processing Data:</strong> Where possible, pre-process data before it reaches OneStream. For example, you can perform certain calculations or data validations upstream, which reduces the workload inside the OneStream application.</li>
-
-              <li><strong>Profiling and Benchmarking:</strong> Regularly profile your business rules using OneStream's performance monitoring tools. This helps identify bottlenecks and inefficiencies, allowing you to optimize the rules for better performance.</li>
-            </ul>
-
-            <h3>Common Pitfalls to Avoid</h3>
-            <p>While business rules are powerful, they can also introduce complexity and inefficiencies if not handled correctly. Avoid these common pitfalls when designing business rules:</p>
-
-            <ul>
-              <li><strong>Overcomplicating Logic:</strong> It's easy to fall into the trap of writing overly complex rules, especially when dealing with intricate financial models. Break down complex rules into smaller, manageable parts to keep them simple and easier to troubleshoot.</li>
-
-              <li><strong>Not Testing Adequately:</strong> Ensure that all business rules undergo thorough testing in various scenarios. Inadequately tested rules can introduce errors or lead to performance issues once deployed in a production environment.</li>
-
-              <li><strong>Overuse of Custom Functions:</strong> While custom functions offer flexibility, relying too heavily on them can degrade performance. Always explore whether a built-in OneStream function can achieve the same result more efficiently.</li>
-
-              <li><strong>Ignoring Error Handling:</strong> Make sure your business rules are equipped with proper error handling mechanisms. Without robust error management, a minor issue in the data can cause the entire rule to fail, leading to operational delays.</li>
-            </ul>
-
-            <h3>Best Practices for Business Rule Maintenance</h3>
-            <p>As your OneStream environment evolves, so will your business rules. Follow these best practices to ensure that your rules remain easy to manage and maintain over time:</p>
-
-            <ul>
-              <li><strong>Version Control:</strong> Implement a version control strategy for your business rules. Track changes, and document each version to maintain a clear history of updates. This is especially important in large, collaborative environments where multiple team members may be working on the same rules.</li>
-
-              <li><strong>Documentation:</strong> Clear and concise documentation is essential. Ensure that each business rule is documented, including its purpose, logic, and any dependencies. This simplifies troubleshooting and helps new team members understand the rules quickly.</li>
-
-              <li><strong>Regular Audits:</strong> Periodically audit your business rules to ensure they remain relevant and efficient. Over time, as your system grows, some rules may become obsolete or may need to be optimized for new business processes.</li>
-
-              <li><strong>Centralize Reusable Logic:</strong> Where possible, centralize reusable business logic into functions or shared libraries. This not only reduces redundancy but also ensures that updates can be made in a single location, affecting all dependent rules.</li>
-            </ul>
-
-            <h3>Case Study: Streamlining Financial Consolidations with Efficient Business Rules</h3>
-            <p>A large multinational corporation faced challenges in managing their financial consolidation processes within OneStream due to poorly structured business rules. By simplifying their business rules, centralizing reusable logic, and reducing data scope in each rule, they were able to reduce their consolidation processing time by 30%. Additionally, the use of OneStream's built-in functions helped them minimize errors and improve maintainability.</p>
-
-            <h3>Conclusion</h3>
-            <p>Effective business rule design is critical to optimizing OneStream implementations. By following these best practices (focusing on simplicity, reusability, and performance), you can ensure that your business rules not only meet your immediate needs but also scale effectively as your organization grows. Avoid common pitfalls and continuously review and optimize your rules to ensure they remain efficient and maintainable over time.</p>
-
-        </article>
-    </div>
-  </main>
-
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost3">Formula pass prioritization in OneStream</a></li>
+            <li><a href="/blogpost9">OneStream Platform 9.1: what is new and how to plan your upgrade</a></li>
+            <li><a href="/blogpost5">Pulling data from Azure Blobs into OneStream</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
   </div>
-</section>
 
-  <footer class="border-t border-line py-9">
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Business rules slowing down your close or blocking an upgrade?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We profile your active Finance rules, fix DataUnit scoping, and remediate deprecated API calls before cutover.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line py-10">
   <div class="mx-auto max-w-[1120px] px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-          <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-          <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
-        </svg>
-        <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em]" aria-label="Footer">
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./partners">For firms</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./dashboard">Dashboard demo</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./contact">Contact</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./privacy">Privacy</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
       </nav>
     </div>
-    <p class="mt-6 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
   </div>
 </footer>
-<script src="script.js?v=2" defer></script>
+<script src="/script.js?v=6" defer></script>
 
 </body>
 </html>

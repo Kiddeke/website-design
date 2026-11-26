@@ -15,9 +15,56 @@ function getPartial(name) {
   return partialCache[name];
 }
 
+function getNavTarget(fileName) {
+  if (fileName === 'blog.html') return { href: '/blog', exact: true };
+  if (/^blogpost\d+\.html$/.test(fileName) || fileName === 'financialclose.html') {
+    return { href: '/blog', exact: false };
+  }
+  const map = {
+    'consulting.html': '/consulting',
+    'onestream.html': '/onestream',
+    'ai.html': '/ai',
+    'basin.html': '/basin',
+    'about.html': '/about',
+    'contact.html': '/contact',
+    'partners.html': '/partners',
+    'dashboard.html': '/dashboard',
+    'privacy.html': '/privacy'
+  };
+  return map[fileName] ? { href: map[fileName], exact: true } : null;
+}
+
+function decorateNavbar(html, fileName) {
+  let out = html;
+  const target = getNavTarget(fileName);
+
+  if (target) {
+    const escapedHref = target.href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(<a\\s+[^>]*class=")([^"]*)("\\s+href="${escapedHref}")`, 'g');
+    out = out.replace(regex, (_, prefix, cls, suffix) => {
+      if (cls.includes('btn-primary')) return `${prefix}${cls}${suffix}`;
+      const activeAttr = target.exact ? ' aria-current="page"' : ' data-active-section="true"';
+      return `${prefix}${cls} is-active${suffix}${activeAttr}`;
+    });
+  }
+
+  // Carry /partners audience exception into the sticky header CTA (BRAND.md §7).
+  if (fileName === 'partners.html') {
+    out = out.replace(
+      /href="\/contact">Book an assessment<\/a>/g,
+      'href="/contact?type=c2c#form">Send a role</a>'
+    );
+  }
+
+  return out;
+}
+
 function buildPage(fileName) {
   let content = fs.readFileSync(path.join(PAGES_DIR, fileName), 'utf8');
-  content = content.replace(/<!-- include:(\S+) -->/g, (_, partialName) => getPartial(partialName));
+  content = content.replace(/<!-- include:(\S+) -->/g, (_, partialName) => {
+    const partial = getPartial(partialName);
+    return partialName === 'navbar.html' ? decorateNavbar(partial, fileName) : partial;
+  });
   fs.writeFileSync(path.join(OUTPUT_DIR, fileName), content, 'utf8');
   console.log(`  Built: ${fileName}`);
 }

@@ -3,329 +3,347 @@
 <head>
         <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=17">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/blog" />
-    <meta name="description" content="Practical OneStream implementation insights, technical best practices, and delivery guidance from Full Clear.">
+    <meta name="description" content="Field notes from OneStream builds: consolidation architecture, business rules, upgrades, UAT, and a chronological log of OneStream platform news.">
     <!-- seo:meta:start -->
     <meta property="og:title" content="Blog | Full Clear">
-    <meta property="og:description" content="Practical OneStream implementation insights, technical best practices, and delivery guidance from Full Clear.">
+    <meta property="og:description" content="Field notes from OneStream builds: consolidation architecture, business rules, upgrades, UAT, and OneStream platform news.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blog">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="website">
     <meta name="twitter:title" content="Blog | Full Clear">
-    <meta name="twitter:description" content="Practical OneStream implementation insights, technical best practices, and delivery guidance from Full Clear.">
+    <meta name="twitter:description" content="Field notes from OneStream builds: consolidation architecture, business rules, upgrades, UAT, and OneStream platform news.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
     <title>Blog | Full Clear</title>
 </head>
 <body>
-<header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
   <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
-    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-        <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-        <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
       </svg>
       <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./onestream">OneStream</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./about">About</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./blog">Blog</a>
-      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="./contact">Book an assessment</a>
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" aria-current="page">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-20 mt-3 flex w-56 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./consulting">Services</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./onestream">OneStream</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./ai">AI</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./basin">Basin</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./about">About</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./blog">Blog</a>
-        <a class="btn btn-primary mt-2 text-center" href="./contact">Book an assessment</a>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" aria-current="page">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
       </nav>
     </details>
   </div>
 </header>
 
 
-<main>
+<main id="main">
   <!-- Hero -->
   <section class="border-b border-line py-14 lg:py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <span class="eyebrow mb-5">Blog</span>
-      <h1 class="mb-[22px] max-w-[24ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Insights &amp; best practices.</h1>
-      <p class="max-w-[56ch] text-[1.06rem] text-ink-soft">Practical guidance on OneStream implementation, financial close optimization, and enterprise finance architecture, plus a running log of <a class="text-burgundy underline-offset-2 hover:underline" href="#news">OneStream news</a> and what it means for you.</p>
+      <h1 class="mb-5 max-w-[24ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Field notes from <em class="italic text-burgundy">OneStream builds.</em></h1>
+      <p class="max-w-[58ch] text-[1.06rem] text-ink-soft">Engineering notes on consolidation logic, business rules, migrations, and UAT, followed by a dated log of OneStream product and industry announcements.</p>
+      <div class="mt-7 flex flex-wrap gap-6 font-mono text-[0.72rem] uppercase tracking-[0.1em]">
+        <a class="text-burgundy no-underline hover:underline" href="#insights">Technical &amp; delivery guides &darr;</a>
+        <a class="text-burgundy no-underline hover:underline" href="#news">OneStream news log &darr;</a>
+        <a class="text-ink-soft no-underline hover:text-burgundy hover:underline" href="/ai">AI in OneStream guide &rarr;</a>
+      </div>
     </div>
   </section>
 
-  <!-- Insights: original articles. New original posts go at the TOP of #insights-list. -->
+  <!-- Featured Lead Article + Insights List. New original posts go at the TOP of #insights-list. -->
   <section id="insights" class="py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-10 max-w-[56ch]">
-        <span class="eyebrow mb-4">Insights</span>
-        <h2 class="mb-3 text-[clamp(1.7rem,3vw,2.3rem)]">Original guidance from the work.</h2>
-        <p class="text-ink-soft">Implementation lessons, technical deep-dives, and the patterns we see on OneStream projects.</p>
+        <span class="eyebrow mb-3.5">Technical &amp; delivery guides</span>
+        <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Notes from architecture, rules, and close work.</h2>
       </div>
+
+      <!-- Featured editorial lead -->
+      <article class="row-card mb-10 rounded-md border border-line bg-card p-7 transition-colors duration-150 hover:border-burgundy/60 lg:p-9">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">
+          <span class="text-burgundy">Featured &middot; Technical</span>
+          <span aria-hidden="true">&middot;</span>
+          <time datetime="2026-10-19">Oct 19, 2026</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>7 min read</span>
+        </div>
+        <h3 class="mt-3 max-w-[30ch] font-display text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-[1.18] text-ink">
+          <a class="row-card-link text-ink no-underline hover:text-burgundy" href="/blogpost18">What building a consolidation engine taught us about the close</a>
+        </h3>
+        <p class="mt-3 max-w-[64ch] text-[0.98rem] text-ink-soft">Six engineering lessons from writing Basin's consolidation engine (FX translation order, explicit intercompany differences, drill-down receipts, ownership chains, cash flow FX, and data-layer locks) and how each applies to a OneStream design.</p>
+        <p class="mt-5 font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy" aria-hidden="true">Read article &rarr;</p>
+      </article>
+
       <div id="insights-list" class="border-t border-line">
-
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Oct 19, 2026<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2026-02-10">Feb 10, 2026</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost18">What Building a Consolidation Engine Taught Us About the Close</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">Lessons from building Basin from scratch (order of operations, traceability, intercompany, minority interest, and period locks) and what they change on a OneStream project.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost10">Migrating from legacy EPM to OneStream: a practical guide</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">How to inventory legacy Hyperion or SAP BPC artifacts, map dimensions, scope history, and protect parallel close cycles.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost18">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Feb 10, 2026<br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2025-11-20">Nov 20, 2025</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost10">Migrating from Legacy EPM to OneStream: A Practical Guide</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">A practical migration guide for moving from Oracle Hyperion, SAP BPC, or IBM Cognos to OneStream, covering timelines, data strategy, and common pitfalls.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost8">SensibleAI and finance AI in OneStream</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">What sits inside OneStream's SensibleAI portfolio, what data hygiene it requires, and how to backtest forecast accuracy on held-out actuals.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost10">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Oct 14, 2025<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2025-06-18">Jun 18, 2025</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost8">SensibleAI and the Rise of Finance AI in OneStream</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">How OneStream SensibleAI is reshaping finance workflows with ML-driven forecasting, anomaly detection, and predictive analytics for the Office of the CFO.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost9">OneStream Platform 9.1: what is new and how to plan your upgrade</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Sandbox checks for Cube View Designer, session Profiler, Allocations, dimension rename propagation, WAF, and the Power BI Connector.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost8">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Jun 18, 2025<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2024-08-12">Aug 12, 2024</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost9">OneStream Platform 9.1: What's New and What It Means for Your Upgrade</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">A practical breakdown of OneStream Platform 9.1 features including Cube View Designer, Profiler, Allocations tool, and security enhancements.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost4">Business rule considerations for OneStream implementations</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Early DataUnit gating, set-based DataBuffers over cell loops, shared assemblies, error logging, and pre/post timing checks.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost9">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Aug 12, 2024<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2024-08-10">Aug 10, 2024</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost4">Business Rule Considerations for OneStream Implementations</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">Business rules in OneStream drive automation, validation, and reliable financial workflows when designed with clear architecture and governance.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/financialclose">Five things that stall a OneStream go-live</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Why OneStream timelines slip on late trial balance tie-outs, unassigned metadata stewards, and compressed parallel closes, and how to prevent each.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost4">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Aug 10, 2024<br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2024-05-21">May 21, 2024</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./financialclose">OneStream Implementations: Roadblocks as Opportunities</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">How to convert implementation friction points into delivery and adoption wins across change management, data integration, and timeline pressures.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost3">Formula pass prioritization in OneStream</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Sequencing FormulaPass1 through FormulaPass16, a worked allocation dependency example, and how to verify pass ordering on a clean DataUnit.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./financialclose">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">May 21, 2024<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2023-10-18">Oct 18, 2023</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost3">Formula Pass Prioritization in OneStream</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">Best practices for reliable formula sequencing and performance in enterprise models with complex calculation dependencies.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost5">Pulling data from Azure Blobs into OneStream</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Connector Business Rules and Smart Integration Connector patterns for Azure Blob trial balances, SAS rotation, file contracts, and idempotent retries.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost3">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Oct 18, 2023<br class="hidden md:block"><span class="text-burgundy">Technical</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-2 rounded-sm border-b border-line px-4 py-6 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[190px_1fr_auto] md:items-baseline md:gap-8">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft"><time datetime="2023-06-04">Jun 4, 2023</time><span class="mx-2 md:hidden" aria-hidden="true">&middot;</span><br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost5">Nuances of Pulling Data from Azure Blobs into OneStream</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">Reliable integration patterns for connecting Azure Blob Storage to OneStream with proper authentication, format handling, and performance optimization.</p>
+            <h3 class="font-display text-[1.22rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost6">UAT best practices for OneStream implementations</a></h3>
+            <p class="mt-1.5 max-w-[62ch] text-[0.94rem] text-ink-soft">Writing numerical acceptance criteria, testing under production security roles, verifying workflow locks, and running two clean UAT cycles.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost5">Read &rarr;</a>
+          <span class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy md:whitespace-nowrap" aria-hidden="true">&rarr;</span>
         </article>
-
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Jun 4, 2023<br class="hidden md:block"><span class="text-burgundy">Consulting</span></p>
-          <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost6">UAT Testing Best Practices for OneStream Implementations</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">How to define acceptance criteria, involve end-users early, and structure test cycles that reduce go-live risk.</p>
-          </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost6">Read &rarr;</a>
-        </article>
-
       </div>
     </div>
   </section>
 
-  <!-- OneStream news: the automated publisher adds entries at the TOP of #news-list. -->
+  <!-- OneStream news log: compact chronological register. Automated publisher adds entries at TOP of #news-list. -->
   <section id="news" class="border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
-      <div class="mb-10 max-w-[56ch]">
-        <span class="eyebrow mb-4">OneStream news</span>
-        <h2 class="mb-3 text-[clamp(1.7rem,3vw,2.3rem)]">What changed, and what it means for you.</h2>
-        <p class="text-ink-soft">Product releases, company news, and analyst recognition, each with our take on what it means for your platform.</p>
+      <div class="mb-10 max-w-[58ch]">
+        <span class="eyebrow mb-3.5">OneStream news log</span>
+        <h2 class="mb-3 text-[clamp(1.7rem,3vw,2.3rem)]">Platform releases, acquisitions, and federal updates.</h2>
+        <p class="text-ink-soft">Brief summaries of OneStream announcements with a practitioner read on what to verify before acting.</p>
       </div>
+
       <div id="news-list" class="border-t border-line">
-
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Nov 12, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-11-12">Nov 12, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost21">OneStream Lists on Treasury's FM QSMO Marketplace via DLT</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">OneStream Digital Finance Cloud now appears in the U.S. Treasury FM QSMO Marketplace catalog through DLT Solutions, giving federal agencies a GSA-based buying path.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost21">OneStream lists on Treasury's FM QSMO Marketplace via DLT</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Appears in Treasury's FM QSMO catalog under DLT's GSA schedule (GS-35F-267DA), creating a federal procurement path.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost21">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Nov 6, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-11-06">Nov 6, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost20">OneStream Passes 600 EMEA Customers, Triples Finance AI Base</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">OneStream says it passed 600 EMEA customers and tripled its regional Finance AI customer base since the end of 2025, ahead of Web Summit in Lisbon.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost20">OneStream passes 600 EMEA customers, triples Finance AI base</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Company-reported EMEA milestone ahead of Web Summit Lisbon; baseline AI customer denominator was not disclosed.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost20">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Nov 4, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-11-04">Nov 4, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost19">OneStream Ranked No. 1 in Three 2026 ISG Buyers Guides</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">ISG Research ranks OneStream first overall, with Exemplary ratings, across its Record to Report, Financial Close and Financial Consolidation guides.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost19">OneStream ranked No. 1 in three 2026 ISG Buyers Guides</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Top placement across Record to Report, Financial Close, and Financial Consolidation; numeric scores remain in full ISG reports.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost19">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Oct 13, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-10-13">Oct 13, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost17">OneStream's Forward Finance Index: AI Adoption Outpaces Enterprise Value</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">A survey of 1,300 CFOs finds 74% use AI to cut manual work, but only 14% report enterprise value and decision impact.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost17">OneStream's Forward Finance Index: AI adoption outpaces enterprise value</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Vendor survey of 1,300 CFOs finds 74% use AI to cut manual tasks, while only 14% report enterprise decision impact.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost17">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Sep 14, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-09-14">Sep 14, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost16">OneStream Named the Only Customers' Choice in Gartner Peer Insights</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">OneStream earns the sole Customers' Choice distinction on a 4.8 rating from 171 verified reviews and 98% willingness to recommend.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost16">OneStream named the only Customers' Choice in Gartner Peer Insights</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">4.8 rating and 98% willingness to recommend across 171 verified customer reviews, plus two questions to ask on reference calls.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost16">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Sep 2, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-09-02">Sep 2, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost15">OneStream Adds SensibleAI Forecast and Studio to FedRAMP High</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">Federal agencies can now run SensibleAI Forecast and Studio on sensitive financial data inside the OneStream Government Community Cloud.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost15">OneStream adds SensibleAI Forecast and Studio to FedRAMP High</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Extends FedRAMP High to Forecast and Studio for civilian agencies (DoD under review; Agents and Agentic Layer excluded).</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost15">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Aug 26, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-08-26">Aug 26, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost11">DHS Plans $100M+ Follow-On OneStream Systems Integrator BPA</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">DHS plans to compete a $100M+ follow-on BPA for a systems integrator to run its OneStream platform, a long-term vote of confidence in OneStream for department-wide planning and budgeting.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost11">DHS plans $100M+ follow-on OneStream systems integrator BPA</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Procurement forecast for a multi-year systems integrator BPA covering DHS's OneStream PPBE operations through 2032.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost11">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">May 19, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-05-19">May 19, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost14">Splash 2026: SensibleAI Agents Go GA and Finance Gets an Agentic Layer</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">OneStream ships four native AI agents and a governed Finance Agentic Layer connecting Copilot, Claude, ChatGPT and Gemini to platform data, with identity and role-based security enforced end to end.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost14">Splash 2026: SensibleAI Agents go GA and finance gets an Agentic Layer</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Native agents reach GA (Forecast Agent still marked Beta in Xperiflow 4.4) alongside MCP connectivity for Copilot, Claude, ChatGPT, and Gemini.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost14">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Apr 1, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-04-01">Apr 1, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost13">OneStream Completes Its $6.4B Acquisition by Hg</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">The go-private deal closes with Tom Shea staying on as CEO and leadership unchanged: what the new ownership structure means for customers and roadmap investment.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost13">Hg completes its $6.4B acquisition of OneStream</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Take-private transaction closes with Tom Shea remaining CEO; what losing quarterly public disclosures means for customers.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost13">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Mar 11, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-03-11">Mar 11, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost12">OneStream Named a 4x Leader in the 2026 Gartner Magic Quadrant</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">A fourth consecutive year in the Leaders' quadrant for Financial Close and Consolidation, placed furthest of all 14 evaluated vendors in Completeness of Vision.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost12">OneStream named a 4x Leader in the 2026 Gartner Magic Quadrant</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Fourth consecutive Leader placement across 14 close and consolidation vendors, plus a concrete demo test to run during evaluation.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost12">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
 
-        <article class="grid grid-cols-1 gap-2.5 border-b border-line py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Jan 15, 2026<br class="hidden md:block"><span class="text-burgundy">Industry news</span></p>
+        <article class="row-card group -mx-4 grid grid-cols-1 gap-1.5 rounded-sm border-b border-line px-4 py-4.5 transition-colors duration-150 hover:bg-card/70 md:grid-cols-[120px_1fr_auto] md:items-baseline md:gap-8">
+          <time class="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-soft" datetime="2026-01-15">Jan 15, 2026</time>
           <div>
-            <h3 class="font-display text-[1.25rem] font-semibold"><a class="no-underline hover:text-burgundy" href="./blogpost7">What OneStream's $6.4B Hg Acquisition Means for Your Implementation</a></h3>
-            <p class="mt-1.5 max-w-[62ch] text-[0.95rem] text-ink-soft">What OneStream's $6.4 billion acquisition by Hg means for implementation timelines, product roadmap, and existing customers.</p>
+            <h3 class="font-display text-[1.08rem] font-semibold"><a class="row-card-link text-ink no-underline group-hover:text-burgundy" href="/blogpost7">What Hg's $6.4B OneStream acquisition means for your implementation</a></h3>
+            <p class="mt-1 max-w-[66ch] text-[0.88rem] text-ink-soft">Summary of the January take-private agreement and three licensing and upgrade questions to raise before renewal.</p>
           </div>
-          <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="./blogpost7">Read &rarr;</a>
+          <span class="font-mono text-[0.72rem] text-burgundy" aria-hidden="true">&rarr;</span>
         </article>
-
       </div>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="border-t border-line py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Have a question about OneStream?</h2>
-      <p class="mb-7 max-w-[52ch] text-ink-soft">We're happy to talk through implementation challenges. No commitment required.</p>
-      <a class="btn btn-primary" href="./contact">Book an assessment</a>
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Working through a specific OneStream problem?</h2>
+        <p class="max-w-[52ch] text-ink-soft">Bring a slow rule, a broken reconciliation, or an upcoming upgrade to a working session.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
     </div>
   </section>
 </main>
 
-<footer class="border-t border-line py-9">
+<footer class="border-t border-line py-10">
   <div class="mx-auto max-w-[1120px] px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-          <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-          <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
-        </svg>
-        <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em]" aria-label="Footer">
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./partners">For firms</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./dashboard">Dashboard demo</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./contact">Contact</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./privacy">Privacy</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
       </nav>
     </div>
-    <p class="mt-6 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
   </div>
 </footer>
-<script src="script.js?v=2" defer></script>
+<script src="/script.js?v=6" defer></script>
 
 </body>
 </html>

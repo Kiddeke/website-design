@@ -3,24 +3,25 @@
 <head>
     <!-- include:head.html -->
     <link rel="canonical" href="https://www.fullclearsolutions.com/financialclose" />
-    <meta name="description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta name="description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each before cutover.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="OneStream Implementations: Roadblocks as Opportunities | Full Clear">
-    <meta property="og:description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta property="og:title" content="Five things that stall a OneStream go-live | Full Clear">
+    <meta property="og:description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/financialclose">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="OneStream Implementations: Roadblocks as Opportunities | Full Clear">
-    <meta name="twitter:description" content="Turning OneStream implementation roadblocks into opportunities for stronger financial close processes and adoption success.">
+    <meta name="twitter:title" content="Five things that stall a OneStream go-live | Full Clear">
+    <meta name="twitter:description" content="Five specific breakdown points that stall a OneStream go-live, from unmapped trial balances to skipped parallel closes, and how to resolve each.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>OneStream Implementations: Roadblocks as Opportunities</title>
+    <title>Five things that stall a OneStream go-live | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "OneStream Implementations: Roadblocks as Opportunities",
+      "headline": "Five things that stall a OneStream go-live",
       "datePublished": "2024-08-10",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -38,68 +39,67 @@
     </script>
 </head>
 <body>
-    <!-- include:navbar.html -->
+<!-- include:navbar.html -->
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
-            <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">OneStream Implementations: Roadblocks as Opportunities</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2024-08-10">Aug 10, 2024</time></p>
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Five things that stall a OneStream go-live</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2024-08-10">Aug 10, 2024</time> &middot; Updated Nov 2026</p>
       </header>
-            <p>In the world of software implementations, roadblocks often disguise themselves as opportunities. Embrace these challenges to drive innovation and unlock new pathways for success.</p>
 
+      <p class="lead">Pick one entity and one already-closed period. Load its trial balance, translate it, and reconcile the consolidated output to your published statements before anyone agrees on a go-live date. Most OneStream delays start when teams postpone that check until UAT.</p>
 
+      <p>Stalled implementations rarely fail because OneStream lacks a feature. They stall on five recurring delivery gaps that surface late when finance and IT assume the other side owns them.</p>
 
-<p>Implementing software solutions like OneStream can be a daunting yet transformative journey for organizations in the finance sector. While the process often comes with various challenges, these roadblocks can also serve as powerful catalysts for growth and innovation. This article explores common obstacles faced during OneStream implementations and highlights how organizations have turned these challenges into opportunities for success.</p>
+      <h2>1. Designing cubes before reconciling a real trial balance</h2>
+      <p>Workshops run smoothly on whiteboard diagrams and clean sample files. Then real ERP extracts arrive with inactive cost centers, blank intercompany partner codes, or sign conventions that invert liability accounts. If those extracts appear in week twelve instead of week two, transformation rules turn into a tangle of exception overrides.</p>
+      <p><strong>What to do instead:</strong> pull two closed periods of raw trial balances from your largest ERP in the first sprint. Map every account, log every unmapped or rejected row, and get the corporate controller to sign off on the tie-out before locking dimension design.</p>
 
-<h2>1. Change Management Challenges</h2>
+      <h2>2. Leaving dimension ownership unassigned</h2>
+      <p>Every new acquisition, reorganized cost center, or statutory disclosure request touches Entity, Account, or UD hierarchies. Without a named owner who approves member additions and naming conventions, regional teams submit conflicting spreadsheets and break cube views that rely on parent rollups.</p>
+      <p><strong>What to do instead:</strong> assign one metadata steward per dimension before UAT and document the exact request path (using Application Control Manager where licensed) so ad-hoc edits never bypass testing.</p>
 
-<p>One of the most significant roadblocks in any software implementation is resistance to change from employees. Organizations transitioning to OneStream often encounter team members who are accustomed to legacy systems and hesitant to embrace new technology.</p>
+      <h2>3. Rebuilding legacy workarounds instead of fixing the close step</h2>
+      <p>When teams move off Hyperion, SAP BPC, or spreadsheet packs, someone always asks to reproduce an old staging report or manual plug sheet "just for phase one." Those workarounds carry forward the same manual reconciliation burden that motivated the move to OneStream.</p>
+      <p><strong>What to do instead:</strong> separate statutory requirements from legacy habits during design. Keep what auditors and management need; retire intermediate Excel bridges where OneStream's Consolidation dimension and drill-down replace them.</p>
 
-<p>To overcome this challenge, companies can focus on change management strategies that promote engagement and involvement. This can include organizing workshops and hands-on training sessions where employees can express their concerns and provide feedback. By encouraging open dialogue and incorporating suggestions into the system, organizations can foster a sense of ownership and accountability among users. This approach not only alleviates fears but also leads to higher user adoption rates and satisfaction with the new platform.</p>
+      <h2>4. Treating IT security and SSO as a cutover task</h2>
+      <p>Azure AD integration, workflow-scoped security groups, Smart Integration Connector firewall rules, and service account approvals routinely take longer than building the cube views. Leaving them until the final month creates a hard stop right before UAT.</p>
+      <p><strong>What to do instead:</strong> bring identity and network administrators into the kickoff week. Provision non-production SSO and test restricted entity-level user logins during the first data-load cycle, not the week before go-live.</p>
 
-<h2>2. Data Integration Complexities</h2>
+      <h2>5. Compressing parallel close testing</h2>
+      <p>When timelines slip, leadership is tempted to cut a second parallel close cycle and go live after one dry run. A single parallel run catches gross mapping errors, but it rarely tests quarter-end journals, ownership changes, or peak-day concurrency when every entity loads on Day 1.</p>
+      <p><strong>What to do instead:</strong> protect at least two full parallel periods in the project plan, with written reconciliation tolerances agreed up front. Cut over only after finance owners sign off on the tie-out without manual adjustments outside OneStream.</p>
 
-<p>Another common hurdle during a OneStream implementation is the complexity of data integration. Organizations often have multiple data sources, such as spreadsheets, SQL databases, and other systems, making it challenging to consolidate data into a single, cohesive platform.</p>
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/blogpost10">Migrating from legacy EPM to OneStream: a practical guide</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
 
-<p>Instead of seeing data integration as a setback, companies can use this challenge as an opportunity to improve data management practices. By standardizing data sources and establishing a centralized data governance strategy, organizations can streamline the integration process and enhance the quality and reliability of their financial reporting. This proactive approach ensures that data is not only accurate but also readily accessible for decision-making.</p>
-
-<h2>3. Budget Constraints</h2>
-
-<p>Budget constraints can pose significant challenges during the implementation of OneStream. Organizations may initially underestimate the costs associated with training, ongoing support, and customization of the software.</p>
-
-<p>Facing these financial limitations can prompt organizations to reassess their budget priorities. Instead of solely allocating resources toward software licenses, they can invest in training and development for their teams. By empowering employees with the skills necessary to navigate and utilize OneStream effectively, organizations can enhance overall productivity and ensure a better return on their investment in the software.</p>
-
-<h2>4. Project Timeline Pressures</h2>
-
-<p>Project timeline pressures can create significant stress during a OneStream implementation. Organizations often set tight deadlines, and unforeseen challenges can lead to delays in the rollout.</p>
-
-<p>Rather than succumbing to the pressure, organizations can prioritize critical functionalities and adopt a phased implementation approach. Clear communication with stakeholders about the adjusted timeline and the reasons for the changes fosters trust and understanding. This strategy allows teams to focus on delivering essential features first, ensuring that the most important business needs are met while providing room for ongoing feedback and iterative improvements.</p>
-
-<h2>5. Cultural and Regional Differences</h2>
-
-<p>For organizations operating in multiple regions or countries, cultural differences can present unique challenges during a OneStream implementation. Diverse teams may have different processes, expectations, and levels of familiarity with technology, leading to confusion and resistance.</p>
-
-<p>Embracing this diversity can turn a potential obstacle into an opportunity for collaboration. Establishing cross-functional teams that include representatives from various regions can clarify the implementation process and promote a shared understanding of goals. This approach not only leads to a more adaptable system but also encourages knowledge sharing among teams, resulting in a solution that resonates with users across different backgrounds.</p>
-
-<h2>Conclusion</h2>
-
-<p>The journey of implementing OneStream is often fraught with challenges, but as demonstrated, these roadblocks can be transformed into opportunities for growth and innovation. By focusing on effective change management, improving data governance, prioritizing employee training, adopting phased implementations, and embracing cultural diversity, organizations can navigate obstacles and unlock the full potential of OneStream. In the dynamic landscape of finance, viewing roadblocks as opportunities is not merely a strategy; it is a pathway to success.</p>
-
-        </article>
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Implementation behind schedule or stuck in UAT?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We review the cube design, data loads, and reconciliation breaks in a working session and put a concrete fix sequence on paper.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
     </div>
+  </section>
 </main>
 
-<section class="border-t border-line py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
-
-  <!-- include:footer.html -->
+<!-- include:footer.html -->
 </body>
 </html>

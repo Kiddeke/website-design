@@ -19,89 +19,144 @@
 <body>
 <!-- include:navbar.html -->
 
-<main>
+<main id="main">
   <!-- Hero -->
   <section class="border-b border-line py-14 lg:py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <span class="eyebrow mb-5">Services</span>
-      <h1 class="mb-[22px] max-w-[24ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Implement. Optimize. <em class="italic text-burgundy">Rescue.</em></h1>
-      <p class="max-w-[56ch] text-[1.06rem] text-ink-soft">Three engagements, one standard: a OneStream platform your finance team runs without us. Every engagement is scoped to your close calendar and your org, not pulled from a playbook.</p>
+      <h1 class="mb-5 max-w-[24ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Implement. Optimize. <em class="italic text-burgundy">Rescue.</em></h1>
+      <p class="max-w-[58ch] text-[1.06rem] text-ink-soft">Three engagements with one exit condition: a OneStream application your finance and systems team can run, audit, and maintain without permanent outside support.</p>
+      <div class="mt-7 flex flex-wrap gap-6 font-mono text-[0.72rem] uppercase tracking-[0.1em]">
+        <a class="text-burgundy no-underline hover:underline" href="#implement">01 Implement &darr;</a>
+        <a class="text-burgundy no-underline hover:underline" href="#optimize">02 Optimize &darr;</a>
+        <a class="text-burgundy no-underline hover:underline" href="#rescue">03 Rescue &darr;</a>
+      </div>
     </div>
   </section>
 
-  <!-- Implement -->
+  <!-- 01 Implement -->
   <section id="implement" class="border-b border-line py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-16">
-        <div>
-          <span class="eyebrow mb-3">01</span>
-          <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Implement</h2>
+    <div class="mx-auto grid max-w-[1120px] gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+      <div>
+        <span class="eyebrow mb-3">01 &middot; Implement</span>
+        <h2 class="mb-4 text-[clamp(1.7rem,3vw,2.3rem)]">Build around your close calendar.</h2>
+        <p class="mb-6 max-w-[56ch] text-ink-soft">Full-cycle OneStream delivery for consolidation, planning, and reporting, including migrations off Hyperion or SAP BPC. We design dimensions, drill paths, and workflow locks before writing business rules.</p>
+
+        <h3 class="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink">When to call</h3>
+        <ul class="rule-list mb-7 max-w-[58ch]">
+          <li>Leaving Hyperion, SAP BPC, or spreadsheet consolidations for a unified platform</li>
+          <li>Standing up a new consolidation, FP&amp;A, or account reconciliation application</li>
+          <li>Expanding an existing OneStream footprint to newly acquired entities or planning</li>
+        </ul>
+
+        <h3 class="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink">What you receive</h3>
+        <ul class="rule-list max-w-[58ch]">
+          <li>Dimensional and cube architecture documented with sign-off from accounting and FP&amp;A</li>
+          <li>Data integration connectors, transformation rules, and trial balance validation checks</li>
+          <li>Workflows, security groups scoped by entity and profile, and management cube views</li>
+          <li>Parallel close testing against prior-period actuals, UAT sign-off, and post-go-live hypercare</li>
+        </ul>
+        <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="/onestream">Platform capabilities &rarr;</a>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-head">
+          <span class="ledger-title">Implementation sequence</span>
+          <span class="ledger-tag-neutral">TYPICAL PHASES</span>
         </div>
-        <div>
-          <p class="mb-8 max-w-[58ch] text-ink-soft">Full-cycle OneStream delivery, from application design through go-live, for financial consolidation, close, planning, and reporting. Built around your close calendar, not a generic template.</p>
-          <ul class="max-w-[64ch]">
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Application design: dimensions, cube architecture, and business rule development</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Workflows and cube views shaped around how your team actually closes</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Data integration, connector setup, and ETL pipeline configuration</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Parallel close testing, UAT, and production deployment with hypercare</li>
-          </ul>
-          <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="./onestream">Platform capabilities &rarr;</a>
-        </div>
+        <table class="ledger-stack">
+          <tr><th scope="row" class="lbl">Phase 1</th><td>Design workshop, dimensions, cube &amp; security</td></tr>
+          <tr><th scope="row" class="lbl">Phase 2</th><td>Data loads, transformations &amp; consolidation rules</td></tr>
+          <tr><th scope="row" class="lbl">Phase 3</th><td>Cube views, reports &amp; workflow configuration</td></tr>
+          <tr><th scope="row" class="lbl">Phase 4</th><td>Parallel close UAT, cutover &amp; admin handoff</td></tr>
+        </table>
+        <div class="ledger-note">typical phasing, scoped to your org</div>
       </div>
     </div>
   </section>
 
-  <!-- Optimize -->
-  <section id="optimize" class="border-b border-line py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-16">
-        <div>
-          <span class="eyebrow mb-3">02</span>
-          <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Optimize</h2>
+  <!-- 02 Optimize -->
+  <section id="optimize" class="py-20">
+    <div class="mx-auto grid max-w-[1120px] gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+      <div>
+        <span class="eyebrow mb-3">02 &middot; Optimize</span>
+        <h2 class="mb-4 text-[clamp(1.7rem,3vw,2.3rem)]">Make a working platform fast and maintainable.</h2>
+        <p class="mb-6 max-w-[56ch] text-ink-soft">For live OneStream environments that produce numbers on close day, but take too long to consolidate, require manual workarounds, or sit behind an overdue platform upgrade.</p>
+
+        <h3 class="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink">When to call</h3>
+        <ul class="rule-list mb-7 max-w-[58ch]">
+          <li>Consolidation or data load runs are creeping into close deadlines</li>
+          <li>Analysts still export to Excel because cube views or variance reports miss what leadership asks</li>
+          <li>Deprecated business rules or custom scripts are blocking an 8.x to 9.x platform upgrade</li>
+        </ul>
+
+        <h3 class="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink">What you receive</h3>
+        <ul class="rule-list max-w-[58ch]">
+          <li>Rule profiling, DataUnit scoping fixes, and formula pass cleanup</li>
+          <li>Version upgrade preparation, deprecated API remediation, and regression testing</li>
+          <li>Driver-based budget and forecast models built on the same chart of accounts as actuals</li>
+          <li>Automated import/export schedules, Parcel Service distribution, and security cleanup</li>
+        </ul>
+        <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="/dashboard">See a sample reporting layout &rarr;</a>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-head">
+          <span class="ledger-title">Optimization checkpoints</span>
+          <span class="ledger-tag-neutral">TYPICAL DELIVERABLES</span>
         </div>
-        <div>
-          <p class="mb-8 max-w-[58ch] text-ink-soft">For teams whose platform works, but slower and messier than it should. We tune performance, clean up consolidation rules, and redesign planning and reporting so the platform earns your team's trust back.</p>
-          <ul class="max-w-[64ch]">
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Performance tuning and consolidation rule cleanup</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Budget and forecast model design with driver-based planning</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Reporting and variance analysis redesign for close and FP&amp;A</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Workflow automation to replace manual handoffs and reconciliation</li>
-          </ul>
-          <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="./dashboard">See a reporting demo &rarr;</a>
-        </div>
+        <table class="ledger-stack">
+          <tr><th scope="row" class="lbl">Baseline</th><td>Session profiler timing &amp; rule inventory</td></tr>
+          <tr><th scope="row" class="lbl">Refactor</th><td>Scoped calc rules &amp; simplified passes</td></tr>
+          <tr><th scope="row" class="lbl">Reporting</th><td>Rebuilt cube views with entity drill-down</td></tr>
+          <tr><th scope="row" class="lbl">Verify</th><td>Side-by-side tie-out on a closed period</td></tr>
+        </table>
+        <div class="ledger-note">typical scope, not a fixed quote</div>
       </div>
     </div>
   </section>
 
-  <!-- Rescue -->
-  <section id="rescue" class="py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-16">
-        <div>
-          <span class="eyebrow mb-3">03</span>
-          <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Rescue</h2>
-        </div>
-        <div>
-          <p class="mb-8 max-w-[58ch] text-ink-soft">Independent assessment and remediation for stalled or failed implementations. You get an honest read on what's broken (design, data, rules, or delivery) and a concrete plan to fix it. No discovery theater, no 40-slide deck.</p>
-          <ul class="max-w-[64ch]">
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Current-state assessment: application design, data quality, and process mapping</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Prioritized remediation plan with measurable milestones and a clear definition of done</li>
-            <li class="relative border-b border-line py-3.5 pl-6 text-[0.95rem] text-ink-soft before:absolute before:left-0 before:text-burgundy before:content-['–']">Hands-on remediation and re-launch, or handoff documentation your team can execute</li>
-          </ul>
-          <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="./contact">Start with an assessment &rarr;</a>
+  <!-- 03 Rescue (single dark band on page) -->
+  <section id="rescue" class="on-dark bg-ink py-20 text-paper">
+    <div class="mx-auto grid max-w-[1120px] gap-12 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
+      <div>
+        <span class="mb-3 block font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ondark-muted">03 &middot; Rescue</span>
+        <h2 class="mb-4 text-[clamp(1.7rem,3vw,2.3rem)] text-ondark">Unstick a stalled or broken build.</h2>
+        <p class="mb-7 max-w-[56ch] text-ondark-muted">Independent review and hands-on remediation when an implementation has missed cutover dates, fails parallel reconciliation, or cannot be trusted by controllers.</p>
+
+        <h3 class="mb-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ondark">What we examine first</h3>
+        <ul class="rule-list mb-8 max-w-[58ch]">
+          <li>Where consolidated balances diverge across Local, Translated, Elimination, and Top</li>
+          <li>Intercompany mismatches, FX plugs, and unmapped source trial balance accounts</li>
+          <li>Workflow lock behavior, security exposure, and rule execution order</li>
+          <li>Whether to remediate in place or rebuild the broken cube cleanly</li>
+        </ul>
+        <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+      </div>
+
+      <div class="space-y-8">
+        <figure class="quote">
+          <blockquote>No discovery theater and no 40-slide deck. You get an honest technical read on what is broken, what can stay, and the sequence to fix it.</blockquote>
+          <figcaption>GRANT DEKER &middot; FOUNDER, FULL CLEAR</figcaption>
+        </figure>
+        <div class="border-t border-ondark-muted/25 pt-6">
+          <p class="mb-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ondark-muted">After the diagnostic</p>
+          <p class="text-[0.94rem] text-ondark-muted">Either we execute the remediation and carry the build through parallel UAT, or we hand your internal team a prioritized engineering plan they can run on their own.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="border-t border-line py-20">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Not sure which engagement fits?</h2>
-      <p class="mb-7 max-w-[52ch] text-ink-soft">Start with a working session on your current close and planning process. We'll tell you plainly what we'd change, and whether you need us at all.</p>
+  <section class="py-20">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Not sure which engagement fits?</h2>
+        <p class="max-w-[52ch] text-ink-soft">Bring one close or reporting bottleneck to an introductory 45-minute working session. We will tell you plainly what we would change, and whether you need outside help at all.</p>
+      </div>
       <div class="flex flex-wrap gap-3.5">
-        <a class="btn btn-primary" href="./contact">Book an assessment</a>
-        <a class="btn btn-ghost" href="./onestream">See capabilities</a>
+        <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+        <a class="btn btn-ghost max-sm:w-full max-sm:text-center" href="/onestream">See capabilities</a>
       </div>
     </div>
   </section>

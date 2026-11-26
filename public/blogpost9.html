@@ -3,169 +3,221 @@
 <head>
         <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=17">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost9" />
-    <meta name="description" content="A practical breakdown of OneStream Platform 9.1 features including Cube View Designer, Profiler, Allocations tool, and security enhancements.">
+    <meta name="description" content="Practical upgrade checklist for OneStream Platform 9.1: Cube View Designer, Profiler, Allocations, dimension renames, WAF, and Power BI Connector.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="OneStream Platform 9.1: What's New and What It Means for Your Upgrade | Full Clear">
-    <meta property="og:description" content="A practical breakdown of OneStream Platform 9.1 features including Cube View Designer, Profiler, Allocations tool, and security enhancements.">
+    <meta property="og:title" content="OneStream Platform 9.1: what is new and how to plan your upgrade | Full Clear">
+    <meta property="og:description" content="Practical upgrade breakdown of OneStream Platform 9.1: browser Cube View Designer, Profiler, Allocations, dimension renaming, WAF, and Power BI Connector.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost9">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="OneStream Platform 9.1: What's New and What It Means for Your Upgrade | Full Clear">
-    <meta name="twitter:description" content="A practical breakdown of OneStream Platform 9.1 features including Cube View Designer, Profiler, Allocations tool, and security enhancements.">
+    <meta name="twitter:title" content="OneStream Platform 9.1: what is new and how to plan your upgrade | Full Clear">
+    <meta name="twitter:description" content="Practical upgrade breakdown of OneStream Platform 9.1: browser Cube View Designer, Profiler, Allocations, dimension renaming, WAF, and Power BI Connector.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>OneStream 9.1: What's New and What It Means for Your Upgrade</title>
+    <title>OneStream Platform 9.1: upgrade checklist | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "OneStream Platform 9.1: What's New and What It Means for Your Upgrade",
+      "headline": "OneStream Platform 9.1: what is new and how to plan your upgrade",
       "datePublished": "2025-06-18",
-      "author": {
-        "@type": "Person",
-        "name": "Grant Deker"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Full Clear",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png"
-        }
-      },
+      "dateModified": "2026-11-25",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
       "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost9"
     }
     </script>
 </head>
 <body>
-<header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
   <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
-    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-        <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-        <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
       </svg>
       <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./onestream">OneStream</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./about">About</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./blog">Blog</a>
-      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="./contact">Book an assessment</a>
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-20 mt-3 flex w-56 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./consulting">Services</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./onestream">OneStream</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./ai">AI</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./basin">Basin</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./about">About</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./blog">Blog</a>
-        <a class="btn btn-primary mt-2 text-center" href="./contact">Book an assessment</a>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
       </nav>
     </details>
   </div>
 </header>
 
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
       <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">OneStream Platform 9.1: What's New and What It Means for Your Upgrade</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2025-06-18">Jun 18, 2025</time></p>
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">OneStream Platform 9.1: what is new and how to plan your upgrade</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2025-06-18">Jun 18, 2025</time> &middot; Updated Nov 2026</p>
       </header>
 
-      <p class="lead">OneStream Platform 9.1, announced at Splash 2025, is a meaningful release that brings new productivity tools, a modernized browser experience, and infrastructure improvements that matter for both administrators and end users. Rather than incremental polish, 9.1 delivers capabilities that directly address long-standing pain points around performance diagnostics, allocation modeling, and browser-based administration. Here is what you need to know and how to plan your upgrade.</p>
+      <p class="lead">OneStream Platform 9.1 brings browser-based Cube View editing, a session-level Profiler, native Allocations, automatic reference updates on dimension renames, platform WAF protection, and a certified Power BI Connector. Here is what each affects and what to test in your sandbox before upgrading.</p>
 
-      <h3>Modern Browser Experience Improvements</h3>
-      <p>The Modern Browser Experience receives significant enhancements in 9.1, and the headline addition is the Cube View Designer, now available directly in OnePlace. Permitted users can view and edit Cube View configurations without leaving the browser, eliminating the need to switch to the Windows client for what has historically been one of the most common administrative tasks. Beyond the Cube View Designer, OneStream has delivered performance and accessibility improvements across the board, including faster load times for dashboards and improved keyboard navigation. For organizations still maintaining the Windows client in their deployment, this release is OneStream's clearest signal yet that the desktop application's days are numbered. If you haven't started migrating your power users to the browser experience, 9.1 makes that transition considerably easier to justify.</p>
+      <h2>What changed and who it affects</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="OneStream 9.1 capabilities and sandbox checks">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Capability</th>
+              <th scope="col">Primary user</th>
+              <th scope="col">Sandbox check before cutover</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Browser Cube View Designer</strong></td>
+              <td>Report builders &amp; admins</td>
+              <td>Open your five heaviest Cube Views in OnePlace browser and verify formatting, parameters, and save permissions</td>
+            </tr>
+            <tr>
+              <td><strong>Session Profiler</strong></td>
+              <td>Developers &amp; admins</td>
+              <td>Run one full consolidation session and confirm Business Rules, member formulas, and Workspace Assemblies report timings cleanly</td>
+            </tr>
+            <tr>
+              <td><strong>Allocations, Analytic Drill-Down, Admin Assist</strong></td>
+              <td>FP&amp;A &amp; admins</td>
+              <td>Inventory custom allocation rules and admin scripts to see which can stay as-is vs retire in a later phase</td>
+            </tr>
+            <tr>
+              <td><strong>Dimension rename propagation</strong></td>
+              <td>Metadata stewards</td>
+              <td>Rename one test member in Dev and verify Cube Integration and Transformation Rule Group references update; still check custom Business Rule string literals manually</td>
+            </tr>
+            <tr>
+              <td><strong>Platform WAF (9.0+ SaaS)</strong></td>
+              <td>Security &amp; audit</td>
+              <td>Verify automated API integrations and custom connectors are not tripped by WAF rules; update audit documentation</td>
+            </tr>
+            <tr>
+              <td><strong>Certified Power BI Connector</strong></td>
+              <td>BI &amp; FP&amp;A teams</td>
+              <td>Benchmark scheduled refresh duration into the Power BI model and reconcile control totals directly against OneStream Cube Views before retiring flat-file extracts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <h3>Profiler for Performance Troubleshooting</h3>
-      <p>The new Profiler tool is arguably the most impactful feature in 9.1 for implementation teams. It captures every event in a user session (Business Rules, Formulas, Workspace Assemblies) and lets you inspect the input and output of each method or function. If you have ever spent hours adding debug logging to a complex consolidation rule trying to figure out why a particular step takes longer than expected, you understand the value here. The Profiler gives you a structured, session-level view of execution flow, making it straightforward to diagnose performance bottlenecks and validate that calculations execute in the expected order. For complex implementations with layered business rules, this tool fundamentally changes how you approach troubleshooting and optimization.</p>
+      <h2>Why the Profiler matters for maintenance</h2>
+      <p>Troubleshooting slow consolidations used to mean scattering <code>BRApi.ErrorLog.LogMessage</code> timestamps through Business Rules, re-running, and stitching logs together by hand. The 9.1 Profiler captures events across a user session (Business Rules, formulas, and Workspace Assemblies) with inputs, outputs, and execution durations in one trace. That makes it straightforward to spot a rule looping across empty UD intersections or firing on the wrong consolidation member.</p>
 
-      <h3>New Productivity Tools</h3>
-      <p>Three major productivity additions arrive in 9.1: Allocations, Analytic Drill-Down, and Admin Assist. The Allocations tool provides no-code allocation model management, allowing finance teams to define and maintain allocation logic without writing custom business rules. Analytic Drill-Down enables multi-dimensional variance analysis directly within the platform, giving users the ability to decompose variances across dimensions without building custom dashboards. Admin Assist bundles over 35 utilities for simplified administration, covering tasks that previously required navigating multiple screens or writing scripts. The common thread across all three is reducing the need for custom development in scenarios that nearly every implementation encounters. That translates to faster implementations, lower maintenance burden, and fewer places where custom code can introduce bugs during upgrades.</p>
+      <h2>Before you upgrade: capture your old baseline first</h2>
+      <p>Do not wait until after the upgrade to measure performance. Before upgrading your Dev or Test environment from 7.x or 8.x to 9.x:</p>
+      <ol>
+        <li><strong>Record pre-upgrade timings and tie-out balances:</strong> time your core Stage loads, consolidation run, and top ten Cube Views on the old version, and export a reference trial balance and P&amp;L snapshot from a closed period.</li>
+        <li><strong>Scan for deprecated API calls:</strong> jumping from 7.x or early 8.x to 9.x often surfaces deprecated VB.NET/C# methods in custom rules and Solution Exchange tools. Compile every rule in the upgraded sandbox and fix warnings before UAT.</li>
+        <li><strong>Test browser parity for power users:</strong> verify whether report authors still rely on any Windows-client-only screens before planning a broader move to the Modern Browser Experience.</li>
+        <li><strong>Re-run your benchmark after upgrading:</strong> compare post-upgrade consolidation timings and tie-out balances against the baseline you captured in step 1, then use the Profiler to investigate any regressions.</li>
+      </ol>
 
-      <h3>Dimension Renaming and Metadata Management</h3>
-      <p>OneStream now handles dimension renaming more gracefully, automatically updating references in Cube Integration settings and Transformation Rule Groups when a dimension member is renamed. This may sound like a minor quality-of-life improvement, but anyone who has had to manually chase down broken references after a rename (across data integrations, business rules, and reporting configurations) knows how much time and risk this eliminates. In large implementations with hundreds of dimension members, a single rename could previously trigger hours of manual reference hunting and testing. The automatic propagation in 9.1 makes metadata management significantly less error-prone and removes a common source of post-change defects.</p>
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
 
-      <h3>Security: Web Application Firewall</h3>
-      <p>SaaS customers on Platform 9.0 and above automatically receive OneStream's Web Application Firewall (WAF) protection, which covers the OWASP Top 10 attack types including SQL injection, cross-site scripting, and broken authentication. This is especially relevant for organizations in regulated industries (financial services, healthcare, insurance) where security posture documentation matters for SOX compliance, SOC audits, and regulatory reviews. The WAF operates at the platform level, meaning individual customers do not need to configure or maintain it. For teams that have been fielding questions from internal security or audit about application-layer protections, this is a straightforward answer that requires no additional effort on your part.</p>
-
-      <h3>Certified Power BI Connector</h3>
-      <p>The certified Power BI Connector provides native integration with Microsoft Fabric and Power BI, allowing finance teams to pull OneStream data directly into Power BI dashboards without relying on custom connectors, flat-file exports, or workaround integrations. For organizations operating in Microsoft-centric environments (which describes the majority of OneStream's customer base), this is a practical improvement that removes friction from a common reporting workflow. The connector supports DirectQuery and Import modes, giving teams flexibility in how they balance data freshness against performance. If your organization has been building and maintaining custom data extraction pipelines to feed Power BI, this connector should simplify that architecture considerably.</p>
-
-      <h3>Planning Your Upgrade</h3>
-      <p>Start by testing in a sandbox environment. This applies to every upgrade, but it is especially important with 9.1 given the breadth of new features. Pay close attention to any custom business rules that overlap with the new productivity tools. If you have built custom allocation logic or admin utilities, evaluate whether the native tools can replace them and plan the transition accordingly. The Profiler should be your first stop after upgrading: use it to benchmark your current performance baseline so you have a clear before-and-after comparison. Plan for user training on the Modern Browser Experience changes, particularly if your organization has power users who are still defaulting to the Windows client. Finally, review your security documentation to incorporate the WAF protections, especially if you have an upcoming audit cycle.</p>
-
-      <h3>Final Thoughts</h3>
-      <p>Platform 9.1 is a solid release that addresses real pain points rather than just adding surface-level features. The Profiler alone justifies the upgrade for any complex implementation where performance tuning has been a manual, time-consuming process. The productivity tools reduce custom development overhead in areas where nearly every implementation ends up writing similar code. And the browser experience improvements continue to close the gap between OnePlace and the Windows client. If you are still on 8.x, this is a good time to plan your path forward: the cumulative improvements across 9.0 and 9.1 represent a meaningful step up in platform capability, and staying current ensures you benefit from ongoing security and performance enhancements.</p>
-
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost4">Business rule considerations for OneStream implementations</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/ai">AI in OneStream: plans, security &amp; setup</a></li>
+          </ul>
+        </div>
+      </footer>
     </article>
   </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Upgrading OneStream from 7.x or 8.x to 9.x?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We audit deprecated rules, capture baseline timings, and run parallel regression tests outside close week.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
 </main>
 
-<section class="border-t border-line py-16">
+<footer class="border-t border-line py-10">
   <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
-
-<footer class="border-t border-line py-9">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-          <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-          <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
-        </svg>
-        <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em]" aria-label="Footer">
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./partners">For firms</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./dashboard">Dashboard demo</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./contact">Contact</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./privacy">Privacy</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
       </nav>
     </div>
-    <p class="mt-6 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
   </div>
 </footer>
-<script src="script.js?v=2" defer></script>
+<script src="/script.js?v=6" defer></script>
 
 </body>
 </html>

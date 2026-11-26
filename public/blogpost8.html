@@ -3,34 +3,35 @@
 <head>
         <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./style.css?v=14">
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=17">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost8" />
-    <meta name="description" content="How OneStream SensibleAI is reshaping finance workflows with ML-driven forecasting, anomaly detection, and predictive analytics for the Office of the CFO.">
+    <meta name="description" content="How OneStream SensibleAI Forecast, Studio, and Agents fit finance workflows, what data hygiene they need, and how to backtest forecast accuracy.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="SensibleAI and the Rise of Finance AI in OneStream | Full Clear">
-    <meta property="og:description" content="How OneStream SensibleAI is reshaping finance workflows with ML-driven forecasting, anomaly detection, and predictive analytics for the Office of the CFO.">
+    <meta property="og:title" content="SensibleAI and finance AI in OneStream | Full Clear">
+    <meta property="og:description" content="How OneStream SensibleAI Forecast, Studio, and Agents fit into finance workflows, what data hygiene they require, and how to test accuracy.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost8">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="SensibleAI and the Rise of Finance AI in OneStream | Full Clear">
-    <meta name="twitter:description" content="How OneStream SensibleAI is reshaping finance workflows with ML-driven forecasting, anomaly detection, and predictive analytics for the Office of the CFO.">
+    <meta name="twitter:title" content="SensibleAI and finance AI in OneStream | Full Clear">
+    <meta name="twitter:description" content="How OneStream SensibleAI Forecast, Studio, and Agents fit into finance workflows, what data hygiene they require, and how to test accuracy.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>SensibleAI and the Rise of Finance AI in OneStream</title>
+    <title>SensibleAI and finance AI in OneStream | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "SensibleAI and the Rise of Finance AI in OneStream",
-      "datePublished": "2025-10-14",
+      "headline": "SensibleAI and finance AI in OneStream",
+      "datePublished": "2025-11-20",
+      "dateModified": "2026-11-25",
       "author": {
         "@type": "Person",
         "name": "Grant Deker"
@@ -48,121 +49,151 @@
     </script>
 </head>
 <body>
-<header class="sticky top-0 z-10 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
   <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
-    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-        <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-        <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-        <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
       </svg>
       <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./onestream">OneStream</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./about">About</a>
-      <a class="text-[0.9rem] font-medium text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./blog">Blog</a>
-      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="./contact">Book an assessment</a>
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
     </nav>
 
-    <details class="relative md:hidden">
-      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Open navigation menu">
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-20 mt-3 flex w-56 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./consulting">Services</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./onestream">OneStream</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./ai">AI</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./basin">Basin</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./about">About</a>
-        <a class="rounded-sm px-3 py-2 text-[0.9rem] font-medium text-ink-soft no-underline hover:bg-paper hover:text-burgundy" href="./blog">Blog</a>
-        <a class="btn btn-primary mt-2 text-center" href="./contact">Book an assessment</a>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
       </nav>
     </details>
   </div>
 </header>
 
 
-<main class="py-12 lg:py-16">
+<main id="main" class="py-12 lg:py-16">
   <div class="mx-auto max-w-[1120px] px-6">
     <article class="article mx-auto max-w-[720px]">
       <header class="mb-10 border-b border-line pb-8">
-        <a href="./blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <h1 class="mt-6 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">SensibleAI and the Rise of Finance AI in OneStream</h1>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="./about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; OneStream Solution Architect &middot; <time datetime="2025-10-14">Oct 14, 2025</time></p>
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 5 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">SensibleAI and finance AI in OneStream</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2025-11-20">Nov 20, 2025</time> &middot; Updated Nov 2026</p>
       </header>
 
-      <p class="lead">AI in enterprise finance has moved from buzzword to production reality. For years, CFOs heard promises about machine learning transforming their operations, but the tooling never quite matched the ambition: it was too generic, too disconnected from financial data models, and too dependent on data science teams that finance organizations didn't have. That has changed. OneStream's SensibleAI portfolio represents the most significant capability expansion in the platform's history: purpose-built ML and generative AI designed specifically for the Office of the CFO. If you're running OneStream today or evaluating it for the future, SensibleAI is the capability set you need to understand.</p>
+      <p class="lead">OneStream's SensibleAI portfolio bundles machine-learning forecasting, custom model hosting, and finance agents directly against your OneStream data model. Whether it saves hours or creates noise depends far more on your historical data hygiene than on the algorithm count.</p>
 
-      <h3>What Is SensibleAI?</h3>
-      <p>SensibleAI is OneStream's umbrella brand for its AI and machine learning capabilities. It is not a single feature. It is a portfolio. The core components include SensibleAI Forecast, which provides AutoML-powered predictive forecasting that runs 25+ algorithms in parallel with a no-code interface; SensibleAI Agents, which automate routine finance tasks through intelligent task orchestration; and SensibleAI Studio, which gives organizations the ability to build custom AI models tailored to their specific financial processes. What separates SensibleAI from the wave of generic AI tools flooding the market is that it is embedded directly in the OneStream platform. It works with your existing financial data model, your dimension hierarchies, and your business rules. This is not a third-party AI engine bolted onto a finance system. It is native to the platform and purpose-built for financial workflows.</p>
+      <blockquote><strong>Note (October 2026):</strong> OneStream expanded this portfolio significantly at Splash 2026 with general availability of SensibleAI Agents and the Finance Agentic Layer. For current architecture, pricing, security controls, and assistant comparisons, see our <a href="/ai">AI in OneStream guide</a>.</blockquote>
 
-      <h3>SensibleAI Forecast in Practice</h3>
-      <p>SensibleAI Forecast is the most mature and immediately impactful component of the portfolio. The numbers speak for themselves: organizations are seeing forecast accuracy improvements of 25% or more on average, with cycle time reductions exceeding 85%. One customer reduced their forecast error from 6% down to 2%, translating to approximately $40M in improved decision-making value. The critical design decision that makes this accessible is the no-code interface. Finance users, not data scientists, can configure forecast models, select dimensions, define training windows, and run predictions directly within the OneStream environment they already know. The platform evaluates 25+ statistical and machine learning algorithms in parallel, automatically selects the best-performing model for each node in your hierarchy, and delivers results back into your planning cubes. This eliminates the traditional bottleneck where finance teams had to wait weeks for a data science team to build, validate, and deploy models.</p>
+      <h2>What sits inside the SensibleAI portfolio</h2>
+      <ul>
+        <li><strong>SensibleAI Forecast:</strong> statistical and machine-learning time-series forecasting configured inside OneStream without standing up an external data-science stack. It writes predictions back into your existing planning cubes and hierarchies.</li>
+        <li><strong>SensibleAI Studio:</strong> tooling for teams that need custom models or specialized AI routines hosted on OneStream's Xperiflow engine.</li>
+        <li><strong>SensibleAI Agents:</strong> conversational and analytical agents (Finance Analyst, Search, Deep Analysis, and a Forecast Agent) running inside OneStream and Microsoft 365 (Excel and Teams), governed by OneStream's role-based permissions.</li>
+      </ul>
 
-      <h3>SensibleAI Agents</h3>
-      <p>SensibleAI Agents represent the next frontier: intelligent automation of routine finance tasks. Think account reconciliations, variance analysis, data validation, and intercompany matching: the repetitive, high-volume work that consumes analyst time every close cycle. These agents function as digital assistants embedded in your financial workflows. They can flag anomalies in reconciliation data, auto-classify variance explanations, and validate data integrity before it reaches consolidation. The value proposition is straightforward: free your finance analysts from the mechanical work so they can focus on the insights and strategic analysis that actually drive business decisions. For organizations struggling with headcount constraints or trying to accelerate their close timeline, agents offer a path to doing more with the same team.</p>
+      <h2>Why data hygiene decides model quality</h2>
+      <p>Statistical and ML models learn directly from historical actuals. If your prior-year cube contains unnormalized reclassifications, mid-year chart-of-accounts changes, acquired entities added partway through a fiscal year, or manual topside adjustments sitting on a parent entity rather than leaf level, the model treats those structural breaks as real seasonality.</p>
+      <p>Before running a SensibleAI Forecast pilot, audit three things in your historical cube: consistent entity and product hierarchy history, clean separation of one-time adjustments from recurring revenue or volume, and enough monthly or weekly history to capture full seasonal cycles.</p>
 
-      <h3>Microsoft Integration and the Finance Analyst Experience</h3>
-      <p>In November 2025, OneStream deepened its strategic alliance with Microsoft in a move that signals where enterprise finance AI is headed. SensibleAI Finance Analyst extensions now work inside Excel and Microsoft 365, bringing predictive analytics, anomaly detection, and intelligent forecasting directly into the tools that finance teams use every day. This matters because adoption is the single biggest risk in any AI initiative. Finance professionals live in Excel. They build analyses in Excel. They present to leadership from Excel. By meeting users where they already work, OneStream removes the friction that kills AI adoption in most organizations. Instead of asking analysts to log into a separate system to access ML-driven insights, those insights surface naturally in their existing workflow.</p>
+      <h2>How to test a pilot honestly</h2>
+      <p>Do not evaluate SensibleAI against vendor benchmark averages. Pick one well-understood business unit or product line and run a backtest on held-out periods:</p>
+      <ol>
+        <li>Freeze actuals up to six months ago as the training window.</li>
+        <li>Generate the SensibleAI Forecast for those six held-out months without peeking at the outcomes.</li>
+        <li>Compare its mean absolute percentage error (MAPE) and bias side by side against the manual forecast your FP&amp;A team actually submitted for the same six months.</li>
+        <li>Review the outliers with the business-unit finance lead to confirm whether the model missed a known commercial event or caught a pattern humans missed.</li>
+      </ol>
+      <p>If the model beats your current baseline on held-out actuals and the finance team understands why, widen the scope. If it does not, you have saved a multi-quarter rollout and pinpointed the exact data gaps to clean up first.</p>
 
-      <h3>What This Means for Implementation Teams</h3>
-      <p>SensibleAI introduces new considerations for every phase of a OneStream implementation. During discovery, teams now need to conduct AI readiness assessments, evaluating data quality, historical data depth, and organizational appetite for ML-driven outputs. Data quality requirements are materially higher when AI is in the picture; inconsistent dimension mappings, gaps in historical data, or poorly maintained hierarchies will degrade model accuracy. Change management takes on additional complexity because you're asking finance users to trust algorithmic outputs alongside their own judgment, which requires thoughtful training on when to rely on ML predictions versus when to apply professional skepticism. For implementation partners and internal project teams, SensibleAI also reshapes the business case conversation. The ROI models for OneStream implementations can now include quantifiable benefits around forecast accuracy, cycle time reduction, and analyst productivity, benefits that are increasingly well-documented across the customer base.</p>
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
 
-      <h3>Getting Started with SensibleAI</h3>
-      <p>The most effective adoption path for SensibleAI is to start narrow and prove value before expanding. Begin with SensibleAI Forecast on a single planning dimension: revenue forecasting for a specific business unit, or demand planning for a product line. This gives you a controlled environment to validate data readiness, calibrate model accuracy, and build organizational confidence in ML-driven outputs. Before you run your first forecast, invest in data hygiene. AI amplifies data quality issues: if your historical actuals contain reclassifications, restatements, or structural changes that haven't been properly normalized, the models will learn from that noise. Work with your implementation partner to establish clean baselines and define appropriate training windows. Once you've demonstrated value in one area, the expansion path becomes much easier, both technically and politically.</p>
-
-      <h3>The Trajectory Ahead</h3>
-      <p>OneStream's 60% year-over-year growth in AI bookings tells you everything you need to know about market direction. This is not experimental technology being tested in innovation labs. It is production-grade capability being deployed by finance organizations that need better forecasts, faster closes, and more scalable operations. The organizations that begin adopting SensibleAI now will compound their advantage over time as models train on more data, users build fluency with ML-driven workflows, and the platform continues to expand its AI capabilities. For CFOs and finance leaders evaluating their technology roadmap, the question is no longer whether AI belongs in the Office of Finance. It is how quickly you can build the foundation to use it effectively.</p>
-
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/ai">AI in OneStream: plans, security &amp; setup</a></li>
+            <li><a href="/blogpost14">Splash 2026: SensibleAI Agents go GA and finance gets an Agentic Layer</a></li>
+            <li><a href="/blogpost17">OneStream's Forward Finance Index: AI adoption outpaces enterprise value</a></li>
+          </ul>
+        </div>
+      </footer>
     </article>
   </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need to check whether your OneStream data is ready for AI?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We review your cube history, security groups, and licensing options before you commit to an AI Services contract.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
 </main>
 
-<section class="border-t border-line py-16">
+<footer class="border-t border-line py-10">
   <div class="mx-auto max-w-[1120px] px-6">
-    <h2 class="mb-3.5 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Need help with your OneStream implementation?</h2>
-    <p class="mb-7 max-w-[52ch] text-ink-soft">We'll talk through your challenges and what we'd change. No commitment required.</p>
-    <a class="btn btn-primary" href="./contact">Book an assessment</a>
-  </div>
-</section>
-
-<footer class="border-t border-line py-9">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2.5 text-ink no-underline" href="./" aria-label="Full Clear home">
-        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-          <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
-          <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-          <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
-        </svg>
-        <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
-      </a>
-      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em]" aria-label="Footer">
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./consulting">Services</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./ai">AI</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./basin">Basin</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./partners">For firms</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./dashboard">Dashboard demo</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./contact">Contact</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="./privacy">Privacy</a>
-        <a class="text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/in/grant-deker-774b872aa/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
       </nav>
     </div>
-    <p class="mt-6 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
   </div>
 </footer>
-<script src="script.js?v=2" defer></script>
+<script src="/script.js?v=6" defer></script>
 
 </body>
 </html>

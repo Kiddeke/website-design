@@ -7,19 +7,22 @@ post means these steps, all of which must stay in sync:
    (check `src/pages/` and `blog-posts.json`). Copy the structure of the most recent
    `src/pages/blogpostN.html` exactly: `<!-- include:head.html -->`, canonical URL
    `https://www.fullclearsolutions.com/blogpostN`, the seo:meta block, JSON-LD Article with
-   author Grant Deker and the correct `datePublished`, `<!-- include:navbar.html -->`, the
-   `<article class="article">` body (a `.lead` opening paragraph, then `<h3>` sections, ending
-   with an "Our Take" section), the "Book an assessment" CTA section, and
+   author Grant Deker and the correct `datePublished`, `<!-- include:navbar.html -->`,
+   `<main id="main">` containing `<article class="article">` (a `.lead` opening paragraph,
+   then **`<h2>` section headings** — never `<h3>` directly under `<h1>` — ending with a
+   practical section answering what a buyer or admin should verify, plus the author footer),
+   the topic-relevant "Book an assessment" CTA `<section>` inside `<main>`, and
    `<!-- include:footer.html -->`. Source links go inline in the article text as
-   `<a href="..." rel="noopener" target="_blank">` — every fact must trace to a linked source.
-2. **Add an article entry to `src/pages/blog.html`**, copying an existing `<article>` block
-   exactly (date + category, linked `<h3>` title, one-sentence summary, `Read →` link, all
-   pointing at `./blogpostN`). The page has two lists:
-   - **News posts** (category `Industry news`) go at the TOP of `<div id="news-list">`.
+   `<a href="..." rel="noopener noreferrer" target="_blank">` — every fact must trace to a
+   linked source.
+2. **Add an article entry to `src/pages/blog.html`**, copying an existing `<article class="row-card ...">`
+   block exactly (single descriptive link using `.row-card-link`, no duplicate "Read →" link,
+   pointing at `/blogpostN`). The page has two lists:
+   - **News posts** (category `Industry news`) go at the TOP of `<div id="news-list">` (compact date + linked title + one-sentence summary).
    - **Original articles** (category `Technical` or `Consulting`) go at the TOP of
      `<div id="insights-list">`. The automated news publisher never writes here.
 3. **Prepend an entry to `blog-posts.json`** (title, date, page, category, summary, topics,
-   sources). Validate: `python3 -c "import json; json.load(open('blog-posts.json'))"`.
+   sources). Validate: `node -e "JSON.parse(require('fs').readFileSync('blog-posts.json','utf8'))"`.
 4. **Add the post to `public/sitemap.xml`**: insert a `<url>` entry for
    `https://www.fullclearsolutions.com/blogpostN` above the previous newest post, with
    `<lastmod>` set to the post date (`YYYY-MM-DDT00:00:00+00:00`) and `<priority>0.64</priority>`.
@@ -42,12 +45,15 @@ post means these steps, all of which must stay in sync:
   URLs already in `blog-posts.json`. A story already covered (even under a different
   headline) must be skipped.
 - **Never fabricate.** Every fact must come from a real source found via web search and be
-  linked inline in the article. If details can't be verified, leave them out.
-- **SEO lengths**: keep the `<title>` at 60 characters or fewer (drop the " — Full Clear"
-  suffix if needed, and shorten the headline for the title tag if it's still too long) and the
-  meta/og/twitter descriptions at 160 characters or fewer, or Google truncates them.
-- **No em dashes**: never write `—`, `&mdash;`, or ` -- ` in a post, its title, meta descriptions or `blog-posts.json`. Use a comma, colon, parentheses or a period. Title tags end with ` | Full Clear` if a suffix is used.
-- Tone: professional, concise, practical — written for finance/EPM leaders, matching the
-  existing posts. 300–600 words. End with an "Our Take" `<h3>` section that connects the news
-  to practical implications for OneStream customers. No prices, promises, or invented claims
-  about Full Clear beyond what the site itself says.
+  linked inline in the article. If details can't be verified, leave them out. Never include
+  invented case studies or unattributed vendor benchmarks.
+- **SEO lengths, sentence case & titles**: use **sentence case** for headlines, H1s, and `blog.html` / `blog-posts.json` titles (per BRAND.md §7). Keep every `<title>` at 60 characters or fewer AND always end with ` | Full Clear` (shorten the headline portion before ` | Full Clear` rather than dropping the brand suffix). Keep meta/og/twitter descriptions at 160 characters or fewer.
+- **Author bio**: include `<!-- include:author-bio.html -->` in the article footer instead of duplicating bio copy.
+- **No em dashes**: never write `—`, `&mdash;`, or ` -- ` in a post, its title, meta
+  descriptions, or `blog-posts.json`. Use a comma, colon, parentheses, or a period. En dashes
+  (`&ndash;` / `–`) are for numeric/date ranges only.
+- **Tone & closing**: direct, candid, practical — written for enterprise finance and EPM
+  leaders, 250–500 words. End with a specific `<h2>` heading describing what a buyer or
+  OneStream administrator should check or verify (avoid repeating a generic "Our Take"
+  heading or "No commitment required" CTA). No prices, promises, or invented claims about
+  Full Clear beyond what the site itself says.

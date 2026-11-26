@@ -5,12 +5,12 @@
 <title>Full Clear | Capability Statement</title>
 <!--
   Source for public/files/full-clear-capability-statement.pdf (one US Letter page).
-  Regenerate after editing:  node brand/build-capability-statement.js
+  Regenerate after editing:  node brand/build-capability-statement.js (or Chrome headless --print-to-pdf)
   Colors and fonts mirror the @theme tokens in src/style.css (BRAND.md §2–3).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FAF8F5; --card: #FFFFFF; --ink: #1C171A; --ink-soft: #4E4549;
@@ -38,15 +38,16 @@
   dl > :nth-last-child(-n+2) { border-bottom: none; }
   dt { font-family: var(--mono); font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding: 3pt 10pt 3pt 0; border-bottom: 1px solid var(--line); }
   dd { padding: 2.4pt 0; border-bottom: 1px solid var(--line); }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8pt 10pt; margin-bottom: 8pt; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 7pt 10pt 8pt; margin-bottom: 8pt; }
+  .box h2 { margin-top: 0; }
+  .box a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 2px; }
   .exp { margin-top: 8pt; }
   .exp table { width: 100%; border-collapse: collapse; }
   .exp td { padding: 3pt 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .exp td.org { width: 1.55in; font-family: var(--display); font-weight: 600; font-size: 10pt; }
   .exp td.org span { display: block; font-family: var(--mono); font-weight: 400; font-size: 7pt; letter-spacing: 0.08em; color: var(--ink-soft); }
-  .exp td.what b { font-weight: 600; }
+  .exp td.what b { font-weight: 600; color: var(--ink); }
   .exp td.what { color: var(--ink-soft); }
-  .exp td.what b { color: var(--ink); }
   footer { margin-top: auto; padding-top: 10pt; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 7.2pt; letter-spacing: 0.06em; color: var(--ink-soft); }
   a { color: inherit; text-decoration: none; }
 </style>
@@ -69,7 +70,7 @@
 
   <h1>Grant Deker, <em>OneStream Solution Architect</em></h1>
   <p class="role">Founder, Full Clear &middot; available for C2C and fixed-scope engagements</p>
-  <p class="summary">10+ years in enterprise finance systems across banking, government contracting, retail, and transportation. Has led OneStream implementations, Hyperion-to-OneStream migrations, and version upgrades from application design, business rules, and data integration through UAT, go-live, and ongoing administration. A finance background paired with hands-on development and team leadership.</p>
+  <p class="summary">Enterprise finance systems specialist since 2017, with hands-on OneStream delivery since 2019 across banking, government contracting, retail, and transportation. Delivered OneStream implementations, Hyperion-to-OneStream migrations, and version upgrades from application design, business rules, and data integration through UAT, go-live, and ongoing administration.</p>
 
   <div class="cols">
     <div>
@@ -79,8 +80,8 @@
         <li>Business rules, member formulas, and API-driven calculations; remediation of deprecated rules</li>
         <li>Data integration: import/export automation, transformation rules, Smart Integration Connector</li>
         <li>Version upgrades (7.3 to 8.2, 7.4 to 9.4) and Hyperion-to-OneStream migration with parallel runs</li>
-        <li>Security design: workflow-scoped groups, Azure AD, provisioning from HR and accounting data</li>
-        <li>Consolidations, Parcel Services, account reconciliations, allocations, and TB validation</li>
+        <li>Security design: workflow-scoped groups, Microsoft Entra ID (Azure AD), HR and accounting provisioning</li>
+        <li>Consolidations, Parcel Service, account reconciliations, allocations, and TB validation</li>
         <li>Cube views, dashboards, and financial statement reporting</li>
         <li>UAT, user training, and leading developer and analyst teams</li>
       </ul>
@@ -89,7 +90,7 @@
       <div class="box">
         <h2>Credentials</h2>
         <dl>
-          <dt>OneStream</dt><dd>Application Build for Administrators</dd>
+          <dt>Training</dt><dd>OneStream Application Build for Administrators</dd>
           <dt>AWS</dt><dd>Solutions Architect &ndash; Associate</dd>
           <dt>Clearance</dt><dd>Secret (previously held, inactive)</dd>
           <dt>Education</dt><dd>B.B.A., Business Finance, James Madison University</dd>
@@ -101,7 +102,7 @@
           <dt>Models</dt><dd>Corp-to-corp (C2C) contract &middot; fixed-scope SOW</dd>
           <dt>Roles</dt><dd>Solution architect &middot; lead developer &middot; upgrade/migration lead</dd>
           <dt>Based</dt><dd>Maryville, MO &middot; Central time &middot; remote</dd>
-          <dt>Contact</dt><dd>(703) 498-1007<br>fullclearsolutions.com/partners<br>linkedin.com/in/grant-deker-774b872aa</dd>
+          <dt>Contact</dt><dd><a href="mailto:grantdeker@fullclearsolutions.com">grantdeker@fullclearsolutions.com</a><br><a href="tel:+17034981007">(703) 498-1007</a><br><a href="https://www.fullclearsolutions.com/partners">fullclearsolutions.com/partners</a><br><a href="https://www.linkedin.com/in/grant-deker-774b872aa/">linkedin.com/in/grant-deker-774b872aa</a></dd>
         </dl>
       </div>
     </div>
@@ -110,12 +111,12 @@
   <div class="exp">
     <h2>Experience</h2>
     <table>
-      <tr><td class="org">Penske<span>2024 &ndash; PRESENT</span></td><td class="what"><b>Lead OneStream Developer, Sr. Manager.</b> Leads a team of developers and analysts; automated imports and exports across 50+ workflows; HR- and accounting-integrated security; financial statement dashboards; upgrade 7.4 to 9.4.</td></tr>
       <tr><td class="org">Full Clear<span>2023 &ndash; PRESENT</span></td><td class="what"><b>Founder &amp; Principal.</b> Independent OneStream consultancy; designed and built Basin, a consolidation and month-end close platform (basin.finance).</td></tr>
-      <tr><td class="org">Mattress Firm<span>2023 &ndash; 2024</span></td><td class="what"><b>Sr. OneStream Developer.</b> 25+ custom financial models deployed and tested through UAT; rules, hierarchy, security, Parcel Services; upgrade 7.3 to 8.2; Smart Integration Connector and Azure AD.</td></tr>
-      <tr><td class="org">GDIT<span>2021 &ndash; 2023</span></td><td class="what"><b>Senior Business Analyst.</b> Led the end-to-end OneStream implementation for consolidation, reporting, and planning; data integration, security, UAT, and training.</td></tr>
-      <tr><td class="org">Capital One<span>2019 &ndash; 2020</span></td><td class="what"><b>Senior Financial Analyst.</b> Led the OneStream implementation across seven business areas, including a nine-month Hyperion migration with parallel runs.</td></tr>
-      <tr><td class="org">Lockheed Martin<span>2017 &ndash; 2019</span></td><td class="what"><b>Financial Analyst, QSACK &amp; Associates.</b> Navy ISIS Systems contract: earned value management, Hyperion and SAP S/4HANA reporting, DCMA/DCAA/DoD compliance.</td></tr>
+      <tr><td class="org">Penske<span>2024 &ndash; PRESENT</span></td><td class="what"><b>Lead OneStream Developer, Sr. Manager.</b> Leads developers and analysts; automated imports and exports across 50+ workflows; HR- and accounting-integrated security; financial statement dashboards; upgrade 7.4 to 9.4.</td></tr>
+      <tr><td class="org">Mattress Firm<span>2023 &ndash; 2024</span></td><td class="what"><b>Sr. OneStream Developer.</b> 25+ custom financial models deployed and tested through UAT; rules, hierarchy, security, Parcel Service; upgrade 7.3 to 8.2; Smart Integration Connector and Microsoft Entra ID (Azure AD).</td></tr>
+      <tr><td class="org">GDIT<span>2021 &ndash; 2023</span></td><td class="what"><b>Senior Business Analyst.</b> Delivered the end-to-end OneStream implementation for consolidation, reporting, and planning; data integration, security, UAT, and training.</td></tr>
+      <tr><td class="org">Capital One<span>2019 &ndash; 2020</span></td><td class="what"><b>Senior Financial Analyst.</b> Delivered the OneStream build across seven business areas on a nine-month Hyperion migration with parallel runs.</td></tr>
+      <tr><td class="org">QSACK &amp; Associates<span>2017 &ndash; 2019</span></td><td class="what"><b>Financial Analyst (Lockheed Martin / U.S. Navy contract).</b> Earned value management, Hyperion and SAP S/4HANA reporting, DCMA/DCAA/DoD compliance.</td></tr>
     </table>
   </div>
 
