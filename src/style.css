@@ -37,6 +37,31 @@
   --color-basin-teal: #0A766D;
 }
 
+/* Named-offer schemes: BRAND.md §2.2. Each offer page (inside <main>) runs in
+   its own paper / ink / accent / lift scheme. Never used outside an offer's own
+   page, except the accent in an offer's small mark in an offer list. */
+@theme static {
+  --color-sounding-paper: #E6F5F4;
+  --color-sounding-ink: #0D3037;
+  --color-sounding-teal: #075B62;
+  --color-sounding-lift: #A6E7E1;
+  --color-rulewright-paper: #F1EDF9;
+  --color-rulewright-ink: #281541;
+  --color-rulewright-violet: #563288;
+  --color-rulewright-lift: #DCC1FF;
+  --color-taper-paper: #F4F1FF;
+  --color-taper-ink: #211C34;
+  --color-taper-plum: #483C73;
+  --color-taper-lime: #D6F879;
+  --color-camber-paper: #F4F2ED;
+  --color-camber-ink: #181A1B;
+  --color-camber-bronze: #9E5A1E;
+  --color-camber-lift: #D98B43;
+  --color-chair-paper: #FBF7EC;
+  --color-chair-ink: #1A1512;
+  --color-chair-gold: #F2C230;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -194,6 +219,45 @@
   .on-dark .btn-ghost:hover {
     background: var(--color-ondark);
     color: var(--color-ink);
+  }
+
+  /* ---- Named-offer schemes (BRAND.md §2.2) ----
+     An offer page remaps the core tokens inside <main>, so every existing
+     component picks up the offer's scheme. Header and footer stay Full Clear. */
+  .offer-sounding-line { --offer-paper: var(--color-sounding-paper); --offer-ink: var(--color-sounding-ink); --offer-accent: var(--color-sounding-teal); --offer-lift: var(--color-sounding-lift); }
+  .offer-rulewright { --offer-paper: var(--color-rulewright-paper); --offer-ink: var(--color-rulewright-ink); --offer-accent: var(--color-rulewright-violet); --offer-lift: var(--color-rulewright-lift); }
+  .offer-taper { --offer-paper: var(--color-taper-paper); --offer-ink: var(--color-taper-ink); --offer-accent: var(--color-taper-plum); --offer-lift: var(--color-taper-lime); }
+  .offer-camber { --offer-paper: var(--color-camber-paper); --offer-ink: var(--color-camber-ink); --offer-accent: var(--color-camber-bronze); --offer-lift: var(--color-camber-lift); }
+  .offer-first-chair { --offer-paper: var(--color-chair-paper); --offer-ink: var(--color-chair-ink); --offer-accent: var(--color-chair-ink); --offer-lift: var(--color-chair-gold); }
+  .offer-theme {
+    --color-paper: var(--offer-paper);
+    --color-ink: var(--offer-ink);
+    --color-ink-soft: color-mix(in srgb, var(--offer-ink) 78%, var(--offer-paper));
+    --color-burgundy: var(--offer-accent);
+    --color-burgundy-deep: color-mix(in srgb, var(--offer-accent) 76%, var(--offer-ink));
+    --color-line: color-mix(in srgb, var(--offer-ink) 15%, var(--offer-paper));
+    --color-ondark: var(--offer-paper);
+    --color-ondark-muted: color-mix(in srgb, var(--offer-paper) 76%, var(--offer-ink));
+    --color-burgundy-lift: var(--offer-lift);
+    color: var(--color-ink);
+  }
+  .offer-theme .on-dark {
+    --color-burgundy: var(--offer-lift);
+  }
+  .offer-theme .on-dark .btn-primary {
+    color: var(--offer-ink);
+  }
+  .offer-theme .on-dark .btn-primary:hover {
+    background: var(--offer-paper);
+  }
+  /* First Chair: ink does the accent work and the hero sits on gold. */
+  .offer-first-chair {
+    --color-burgundy-deep: color-mix(in srgb, var(--offer-ink) 78%, var(--offer-paper));
+  }
+  .offer-first-chair > section:first-of-type {
+    background: var(--color-chair-gold);
+    --color-ink-soft: color-mix(in srgb, var(--offer-ink) 90%, var(--color-chair-gold));
+    --color-line: color-mix(in srgb, var(--offer-ink) 28%, var(--color-chair-gold));
   }
 
   /* ---- Eyebrow labels (BRAND.md §6) ---- */

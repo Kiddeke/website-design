@@ -36,6 +36,29 @@ Basin is Full Clear's own close platform, with its own identity (light by defaul
 
 Never use Basin teal for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
 
+### 2.2 Named offers
+
+Full Clear sells a small set of named, fixed-scope offers. Each is a page of its own, sits inside one service line, and has its own mark and its own color scheme. They are services, not software: describe them as "a Full Clear offer" (or "diagnostic"), never as a product or platform.
+
+| Offer | Page | Service line | Paper | Ink | Accent | Lift (on dark) |
+|---|---|---|---|---|---|---|
+| Sounding Line | `/sounding-line` | Rescue | `#E6F5F4` | `#0D3037` | `#075B62` teal | `#A6E7E1` |
+| Rulewright | `/rulewright` | Optimize | `#F1EDF9` | `#281541` | `#563288` violet | `#DCC1FF` |
+| Taper | `/taper` | Optimize | `#F4F1FF` | `#211C34` | `#483C73` plum | `#D6F879` lime |
+| Camber | `/camber` | Optimize | `#F4F2ED` | `#181A1B` | `#9E5A1E` bronze | `#D98B43` |
+| First Chair | `/first-chair` | For firms | `#FBF7EC` | `#1A1512` | ink | `#F2C230` gold |
+
+The values live as tokens in `src/style.css` (`--color-<offer>-paper`, `-ink`, accent, lift).
+
+Rules:
+
+- The scheme applies inside `<main>` of that offer's own page, through the `offer-theme offer-<slug>` classes, which remap the core tokens (paper, ink, burgundy, line, on-dark). Components are unchanged: use the normal classes and they take the scheme. The header and footer stay Full Clear.
+- The accent takes burgundy's role on the page (buttons, eyebrows, links, the italic hero phrase). The lift color is for the dark band only, where it replaces the accent.
+- First Chair has no accent of its own: ink does that job, the hero sits on gold, and gold is the lift on the dark band.
+- Outside its own page, an offer's color appears only in its small mark in an offer list.
+- Type, layout, the ledger card and the one dark band are standard Full Clear on every offer page.
+- Offer pages carry no prices, durations, or client results until the owner supplies real ones.
+
 ### Tailwind v4 theme block
 
 ```css
@@ -119,7 +142,7 @@ Quality floor: responsive to 360px, visible keyboard focus everywhere, reduced m
 - Candid-advisor tone: "no discovery theater, no 40-slide deck." Confidence through specificity (close days, cycle times), never through superlatives ("world-class," "leading," "cutting-edge" are banned).
 - Finance vocabulary, used correctly: close, consolidation, intercompany eliminations, FX translation, cube views, workflows, planning, reporting.
 - The three services are always named **Implement / Optimize / Rescue**, in that order.
-- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities." Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)."
+- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities." Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)." `/first-chair` speaks to the same audience and uses the same pair.
 - Placeholder stats and quotes in mockups (e.g., "8 days → 3 days") must be replaced with real client numbers before launch — never ship invented results.
 
 ## 8. Stack recommendation

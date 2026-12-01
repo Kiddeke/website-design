@@ -3,7 +3,7 @@
 ## Brand
 - **`/brand/BRAND.md` is the single source of truth** for colors, typography, logo, components, motion, and copy voice. Read it before styling anything.
 - Display name is **"Full Clear"** — "Full Clear Solutions" (legal name) appears only in the footer copyright line, the privacy page, and JSON-LD `legalName`.
-- CTAs site-wide: primary **"Book an assessment"**, secondary **"See capabilities"**. No "Get Started" / "Learn More". One audience-specific exception: `/partners` (for SIs, consulting firms and staffing partners) uses **"Send a role"** → `./contact#form`, with **"Capability statement (PDF)"** as its secondary.
+- CTAs site-wide: primary **"Book an assessment"**, secondary **"See capabilities"**. No "Get Started" / "Learn More". One audience-specific exception: `/partners` and `/first-chair` (for SIs, consulting firms and staffing partners) use **"Send a role"** → `./contact#form`, with **"Capability statement (PDF)"** as its secondary.
 - Services are always **Implement / Optimize / Rescue**, in that order.
 - **No em dashes** anywhere on the site (no `—`, `&mdash;`, or ` -- `): use a comma, colon, parentheses or a period. Page titles use `Page | Full Clear`. En dashes only for list markers and ranges (`2024 &ndash; present`).
 - The site contains **no client stats or testimonials** — never add invented results or quotes. Illustrative visuals (e.g. the hero ledger) must be labeled as such ("not client data").
@@ -23,7 +23,8 @@
 
 ## Stack
 - **Tailwind CSS v4** (via `@tailwindcss/postcss`). No DaisyUI, no component libraries.
-- Design tokens live in the `@theme` block in `src/style.css` (copied exactly from BRAND.md §2). **Never hardcode hex values, font families, or radii** — any value outside the tokens is a bug. The one sanctioned extra token is `--color-basin-teal` (Basin's mark on `/basin` only — see BRAND.md §2.1).
+- Design tokens live in the `@theme` block in `src/style.css` (copied exactly from BRAND.md §2). **Never hardcode hex values, font families, or radii** — any value outside the tokens is a bug. The sanctioned extra tokens are `--color-basin-teal` (Basin's mark on `/basin` only, see BRAND.md §2.1) and the named-offer scheme tokens (`--color-sounding-*`, `--color-rulewright-*`, `--color-taper-*`, `--color-camber-*`, `--color-chair-*`), which apply only inside `<main class="offer-theme offer-<slug>">` on that offer's page and in its small mark in an offer list (see BRAND.md §2.2). The offer theme remaps the core tokens, so offer pages still use the normal classes (`text-burgundy`, `bg-ink`, `.btn-primary`).
+- **Named offers** (`/sounding-line`, `/rulewright`, `/taper`, `/camber`, `/first-chair`) are fixed-scope services, not software. They are listed on `/consulting#offers` and carry no prices, durations, or client results.
 - Fonts: Spectral (headings), Public Sans (body), IBM Plex Mono (eyebrows/data) via Google Fonts with `display=swap` + preconnect (in `src/partials/head.html`).
 - Signature component classes (defined in `src/style.css`): `.btn/.btn-primary/.btn-ghost`, `.eyebrow`, `.focus-frame`, `.ledger*`, `.resolve`, `.quote`, `.field-*`, `.article`, `.on-dark`.
 - Motion: hero `.resolve` blur-in only, hover transitions <=150ms. Everything wrapped in `prefers-reduced-motion`. No scroll reveals, no counters.

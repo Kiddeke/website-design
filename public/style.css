@@ -45,6 +45,25 @@
     --color-burgundy-lift: #8E2A3E;
     --color-success-tint: #E8F2EC;
     --color-basin-teal: #0A766D;
+    --color-sounding-paper: #E6F5F4;
+    --color-sounding-ink: #0D3037;
+    --color-sounding-teal: #075B62;
+    --color-sounding-lift: #A6E7E1;
+    --color-rulewright-paper: #F1EDF9;
+    --color-rulewright-ink: #281541;
+    --color-rulewright-violet: #563288;
+    --color-rulewright-lift: #DCC1FF;
+    --color-taper-paper: #F4F1FF;
+    --color-taper-ink: #211C34;
+    --color-taper-plum: #483C73;
+    --color-taper-lime: #D6F879;
+    --color-camber-paper: #F4F2ED;
+    --color-camber-ink: #181A1B;
+    --color-camber-bronze: #9E5A1E;
+    --color-camber-lift: #D98B43;
+    --color-chair-paper: #FBF7EC;
+    --color-chair-ink: #1A1512;
+    --color-chair-gold: #F2C230;
   }
 }
 @layer base {
@@ -399,6 +418,9 @@
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
   .h-11 {
     height: calc(var(--spacing) * 11);
   }
@@ -425,6 +447,9 @@
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
   }
   .w-11 {
     width: calc(var(--spacing) * 11);
@@ -557,6 +582,9 @@
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
   }
   .cursor-pointer {
     cursor: pointer;
@@ -699,6 +727,9 @@
   .gap-y-8 {
     row-gap: calc(var(--spacing) * 8);
   }
+  .gap-y-10 {
+    row-gap: calc(var(--spacing) * 10);
+  }
   .gap-y-12 {
     row-gap: calc(var(--spacing) * 12);
   }
@@ -731,6 +762,10 @@
   .border-t-2 {
     border-top-style: var(--tw-border-style);
     border-top-width: 2px;
+  }
+  .border-t-\[3px\] {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 3px;
   }
   .border-b {
     border-bottom-style: var(--tw-border-style);
@@ -795,6 +830,9 @@
       border-color: color-mix(in oklab, var(--color-success) 40%, transparent);
     }
   }
+  .border-t-burgundy {
+    border-top-color: var(--color-burgundy);
+  }
   .bg-burgundy {
     background-color: var(--color-burgundy);
   }
@@ -843,11 +881,26 @@
   .fill-burgundy {
     fill: var(--color-burgundy);
   }
+  .fill-camber-bronze {
+    fill: var(--color-camber-bronze);
+  }
   .fill-ink {
     fill: var(--color-ink);
   }
+  .fill-rulewright-violet {
+    fill: var(--color-rulewright-violet);
+  }
+  .fill-sounding-teal {
+    fill: var(--color-sounding-teal);
+  }
+  .fill-taper-lime {
+    fill: var(--color-taper-lime);
+  }
   .stroke-burgundy {
     stroke: var(--color-burgundy);
+  }
+  .stroke-ink {
+    stroke: var(--color-ink);
   }
   .stroke-ink-soft {
     stroke: var(--color-ink-soft);
@@ -1116,6 +1169,9 @@
   }
   .text-\[1\.02rem\] {
     font-size: 1.02rem;
+  }
+  .text-\[1\.2rem\] {
+    font-size: 1.2rem;
   }
   .text-\[1\.3rem\] {
     font-size: 1.3rem;
@@ -1540,6 +1596,9 @@
     .lg\:mt-14 {
       margin-top: calc(var(--spacing) * 14);
     }
+    .lg\:mt-\[88px\] {
+      margin-top: 88px;
+    }
     .lg\:hidden {
       display: none;
     }
@@ -1596,6 +1655,9 @@
     }
     .lg\:grid-cols-\[260px_1fr\] {
       grid-template-columns: 260px 1fr;
+    }
+    .lg\:grid-cols-\[300px_1fr\] {
+      grid-template-columns: 300px 1fr;
     }
     .lg\:items-center {
       align-items: center;
@@ -1824,6 +1886,86 @@
   .on-dark .btn-ghost:hover {
     background: var(--color-ondark);
     color: var(--color-ink);
+  }
+  .offer-sounding-line {
+    --offer-paper: var(--color-sounding-paper);
+    --offer-ink: var(--color-sounding-ink);
+    --offer-accent: var(--color-sounding-teal);
+    --offer-lift: var(--color-sounding-lift);
+  }
+  .offer-rulewright {
+    --offer-paper: var(--color-rulewright-paper);
+    --offer-ink: var(--color-rulewright-ink);
+    --offer-accent: var(--color-rulewright-violet);
+    --offer-lift: var(--color-rulewright-lift);
+  }
+  .offer-taper {
+    --offer-paper: var(--color-taper-paper);
+    --offer-ink: var(--color-taper-ink);
+    --offer-accent: var(--color-taper-plum);
+    --offer-lift: var(--color-taper-lime);
+  }
+  .offer-camber {
+    --offer-paper: var(--color-camber-paper);
+    --offer-ink: var(--color-camber-ink);
+    --offer-accent: var(--color-camber-bronze);
+    --offer-lift: var(--color-camber-lift);
+  }
+  .offer-first-chair {
+    --offer-paper: var(--color-chair-paper);
+    --offer-ink: var(--color-chair-ink);
+    --offer-accent: var(--color-chair-ink);
+    --offer-lift: var(--color-chair-gold);
+  }
+  .offer-theme {
+    --color-paper: var(--offer-paper);
+    --color-ink: var(--offer-ink);
+    --color-ink-soft: var(--offer-ink);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-ink-soft: color-mix(in srgb, var(--offer-ink) 78%, var(--offer-paper));
+    }
+    --color-burgundy: var(--offer-accent);
+    --color-burgundy-deep: var(--offer-accent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-burgundy-deep: color-mix(in srgb, var(--offer-accent) 76%, var(--offer-ink));
+    }
+    --color-line: var(--offer-ink);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-line: color-mix(in srgb, var(--offer-ink) 15%, var(--offer-paper));
+    }
+    --color-ondark: var(--offer-paper);
+    --color-ondark-muted: var(--offer-paper);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-ondark-muted: color-mix(in srgb, var(--offer-paper) 76%, var(--offer-ink));
+    }
+    --color-burgundy-lift: var(--offer-lift);
+    color: var(--color-ink);
+  }
+  .offer-theme .on-dark {
+    --color-burgundy: var(--offer-lift);
+  }
+  .offer-theme .on-dark .btn-primary {
+    color: var(--offer-ink);
+  }
+  .offer-theme .on-dark .btn-primary:hover {
+    background: var(--offer-paper);
+  }
+  .offer-first-chair {
+    --color-burgundy-deep: var(--offer-ink);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-burgundy-deep: color-mix(in srgb, var(--offer-ink) 78%, var(--offer-paper));
+    }
+  }
+  .offer-first-chair > section:first-of-type {
+    background: var(--color-chair-gold);
+    --color-ink-soft: var(--offer-ink);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-ink-soft: color-mix(in srgb, var(--offer-ink) 90%, var(--color-chair-gold));
+    }
+    --color-line: var(--offer-ink);
+    @supports (color: color-mix(in lab, red, red)) {
+      --color-line: color-mix(in srgb, var(--offer-ink) 28%, var(--color-chair-gold));
+    }
   }
   .eyebrow {
     display: block;
@@ -2406,6 +2548,26 @@
     word-break: break-all;
   }
 }
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
@@ -2589,6 +2751,11 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-leading: initial;

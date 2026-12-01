@@ -20,6 +20,10 @@ function getNavTarget(fileName) {
   if (/^blogpost\d+\.html$/.test(fileName) || fileName === 'financialclose.html') {
     return { href: '/blog', exact: false };
   }
+  // Named offers (BRAND.md §2.2) sit under Services.
+  if (['sounding-line.html', 'rulewright.html', 'taper.html', 'camber.html'].includes(fileName)) {
+    return { href: '/consulting', exact: false };
+  }
   const map = {
     'consulting.html': '/consulting',
     'onestream.html': '/onestream',
@@ -48,8 +52,9 @@ function decorateNavbar(html, fileName) {
     });
   }
 
-  // Carry /partners audience exception into the sticky header CTA (BRAND.md §7).
-  if (fileName === 'partners.html') {
+  // Carry the partner-audience exception (/partners and /first-chair) into the
+  // sticky header CTA (BRAND.md §7).
+  if (fileName === 'partners.html' || fileName === 'first-chair.html') {
     out = out.replace(
       /href="\/contact">Book an assessment<\/a>/g,
       'href="/contact?type=c2c#form">Send a role</a>'
