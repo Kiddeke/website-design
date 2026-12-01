@@ -55,7 +55,7 @@ Rules:
 - The scheme applies inside `<main>` of that offer's own page, through the `offer-theme offer-<slug>` classes, which remap the core tokens (paper, ink, burgundy, line, on-dark). Components are unchanged: use the normal classes and they take the scheme. The header and footer stay Full Clear.
 - The accent takes burgundy's role on the page (buttons, eyebrows, links, the italic hero phrase). The lift color is for the dark band only, where it replaces the accent.
 - First Chair has no accent of its own: ink does that job, the hero sits on gold, and gold is the lift on the dark band.
-- Outside its own page, an offer's color appears only in its small mark in an offer list.
+- Outside its own page, an offer's scheme appears in two places only: its small mark in an offer list, and its tile in the homepage "Named offers" grid (each tile carries `offer-theme offer-<slug>`).
 - Type, layout, the ledger card and the one dark band are standard Full Clear on every offer page.
 - Offer pages carry no prices, durations, or client results until the owner supplies real ones.
 
