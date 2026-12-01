@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Rollforward mark">
+<rect x="6" y="24.5" width="14" height="5.5" rx="1" fill="#111927"/>
+<path d="M17.5 24.5 V14.5 H28.5" stroke="#1D5B8C" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+<polygon points="26.5,9.5 34,14.5 26.5,19.5" fill="#1D5B8C"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Checksum mark on dark">
+<rect x="7" y="10" width="13" height="4.5" rx=".75" fill="#EEF3F1"/>
+<rect x="7" y="17.5" width="10" height="4.5" rx=".75" fill="#EEF3F1"/>
+<path d="M13 24.5 L19.5 30 L33 10.5" stroke="#4CC79A" stroke-width="4.8" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+</svg>

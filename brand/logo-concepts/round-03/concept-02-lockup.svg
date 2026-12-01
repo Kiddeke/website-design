@@ -1,0 +1,8 @@
+<svg width="168" height="40" viewBox="0 0 168 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full Clear">
+  <g aria-hidden="true">
+  <path d="M5 13V8h14m16 19v5H21" fill="none" stroke="#7A1F31" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#1C171A" d="M10 22h5v6h-5zM17.5 17h5v11h-5z"/>
+  <path fill="#7A1F31" d="M25 12h5v16h-5z"/>
+  </g>
+  <text x="50" y="29" fill="#1C171A" font-family="Spectral, Georgia, serif" font-size="27" font-weight="600" letter-spacing="-.32">Full Clear</text>
+</svg>
