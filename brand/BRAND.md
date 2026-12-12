@@ -86,7 +86,7 @@ Google Fonts import: `Spectral:wght@400;500;600`, `Public+Sans:wght@400;500;600`
 
 | Role | Face | Rules |
 |---|---|---|
-| Display / headings | **Spectral** 500–600 | Letter-spacing −0.01 to −0.015em, line-height 1.1–1.2. Italic + burgundy for one emphasized phrase per hero (e.g., "*in full clarity.*") |
+| Display / headings | **Spectral** 500–600 | Letter-spacing −0.01 to −0.015em, line-height 1.1–1.2. One emphasized phrase per hero carries the total rule (`.total`, see §5.4), e.g. "in full clarity." No italic or accent-colored headline phrases |
 | Body | **Public Sans** 400–600 | 16–17px base, line-height 1.6, max width ~60ch |
 | Labels / data / eyebrows | **IBM Plex Mono** 400–500 | 11–12px, uppercase, letter-spacing 0.08–0.16em. Used for eyebrows, table figures, captions, footer |
 
@@ -118,9 +118,11 @@ Rules: minimum 24px render size; clear space = height of one bar on all sides; n
 
 These make the site recognizably Full Clear. Use them; don't invent competing motifs.
 
-1. **Focus brackets:** two corner brackets (top-left, bottom-right, 2.5px burgundy) framing the hero's featured card. Reusable as an image/testimonial frame elsewhere — max one framed element per screen.
-2. **Resolve animation:** the hero card animates `filter: blur(7px) → blur(0)`, opacity 0.55 → 1, over 1.6s ease-out, once on load. Always wrap in `@media (prefers-reduced-motion: reduce)` to disable.
-3. **Ledger cards:** content presented as close-checklist tables — Spectral title, hairline `--color-line` row rules, Plex Mono right-aligned figures, green "✓ Day N" statuses, mono caption bottom-right (e.g., "close cycle: 8 days → 3 days").
+1. **Focus brackets:** two corner brackets (top-left, bottom-right, 2.5px burgundy) framing a photo or product screenshot. Max one framed element per screen. Not used on the homepage hero.
+2. **Resolve animation:** the hero's featured element (the homepage line field) animates `filter: blur(7px) → blur(0)`, opacity 0.55 → 1, over 1.6s ease-out, once on load. Always wrap in `@media (prefers-reduced-motion: reduce)` to disable.
+3. **Ledger statements:** content presented as close-checklist tables on a flat sheet (2px ink rule on top, double rule below, no shadow, no rounded corners) — Spectral title, hairline `--color-line` row rules, Plex Mono right-aligned figures, green "✓ Day N" statuses, mono caption bottom-right (e.g., "close cycle: 8 days → 3 days").
+4. **The total rule:** the accountant's double underline that marks a final figure. It underlines one phrase in each hero headline (`.total`, burgundy) and closes ledgers and ruled tables (3px double ink border under the last row).
+5. **Statement layout:** the homepage reads as a financial statement, not a landing page. The hero is the page's one dark ink band: a mono header strip, a centered headline (up to 6.2rem), and a full-bleed line field in which many burgundy strands (entities, currencies, intercompany) converge into one clear line (one consolidated close). The field is inline SVG colored only from tokens. Below it: sections with the label in a left margin column (`.sheet` / `.sheet-label`), the close calendar as a flat workday grid (`.cal`), and named offers as stacked full-width bands in their own schemes. Because the hero is dark, the closing assessment section on the homepage is light. No floating cards, no card grids, no split text-plus-mock-UI heroes.
 
 Motion elsewhere: minimal. Hover transitions 150ms ease on background/color only. No scroll-jacking, no parallax.
 
@@ -130,7 +132,7 @@ Motion elsewhere: minimal. Hover transitions 150ms ease on background/color only
 - **Nav:** sticky, paper at 92% opacity + backdrop blur, 1px line border-bottom, 68px tall. Lockup left; Services / Approach / Results / primary CTA right.
 - **Sections:** 80px vertical padding, max-width 1120px, 24px side padding. Separate with 1px `--color-line` rules, not background color changes — except one dark ink band per page (testimonial/CTA) with a burgundy-left-border pull quote.
 - **Service rows:** ruled list rows (not cards): Spectral name column, body description, mono uppercase link with → arrow. Grid `220px 1fr auto`, collapsing to stacked on mobile.
-- **Eyebrows:** every section may open with a mono uppercase burgundy eyebrow label.
+- **Eyebrows:** every section may open with a mono uppercase burgundy eyebrow label, followed by a hairline that runs to the edge of its column.
 - **Footer:** small lockup + mono legal line: `© 2026 FULL CLEAR SOLUTIONS · INDEPENDENT ONESTREAM CONSULTANCY`.
 
 Quality floor: responsive to 360px, visible keyboard focus everywhere, reduced motion respected, WCAG AA contrast (burgundy on paper passes for text ≥ 14px bold / 18px regular — use ink for long text).
@@ -150,4 +152,4 @@ Quality floor: responsive to 360px, visible keyboard focus everywhere, reduced m
 - Tailwind CSS v4 with the `@theme` block above as the single source of truth. No DaisyUI — its themed components fight this identity.
 - shadcn/ui only if interactive components (forms, dialogs) are needed; restyle with these tokens.
 - Fonts via Google Fonts with `display=swap`; preconnect to fonts.googleapis.com.
-- Reference implementation: see `homepage-mockup.html` for exact spacing, hero layout, and the resolve animation.
+- `homepage-mockup.html` is the original mockup and predates the statement layout (§5.5). The live reference is `src/pages/index.html`. Reference screenshots that informed the hero are in `brand/inspiration/astra/`.

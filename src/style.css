@@ -260,14 +260,130 @@
     --color-line: color-mix(in srgb, var(--offer-ink) 28%, var(--color-chair-gold));
   }
 
-  /* ---- Eyebrow labels (BRAND.md §6) ---- */
+  /* ---- Eyebrow labels (BRAND.md §6) ----
+     A statement heading: mono label, then a hairline that runs to the edge
+     of its column. */
   .eyebrow {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 14px;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-burgundy);
+  }
+  .eyebrow::after {
+    content: "";
+    flex: 1 1 0%;
+    min-width: 24px;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .on-dark .eyebrow::after {
+    background: color-mix(in srgb, var(--color-ondark-muted) 30%, transparent);
+  }
+
+  /* ---- Signature: the total rule (BRAND.md §5.4) ----
+     The accountant's double underline that marks a final figure. One phrase
+     per hero carries it. Replaces italic accent-colored emphasis. */
+  .total {
+    font-style: normal;
+    text-decoration: underline double var(--color-burgundy);
+    text-decoration-thickness: 0.035em;
+    text-underline-offset: 0.13em;
+  }
+  .on-dark .total {
+    text-decoration-color: color-mix(in srgb, var(--color-burgundy-lift) 55%, var(--color-ondark));
+  }
+
+  /* ---- Margin-label section layout (statement with a label column) ---- */
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .sheet-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-burgundy);
+  }
+  @media (min-width: 1024px) {
+    .sheet {
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 40px;
+    }
+    .sheet-label {
+      padding-top: 0.75em;
+    }
+  }
+  .on-dark .sheet-label {
+    color: var(--color-ondark-muted);
+  }
+
+  /* ---- Close calendar (homepage hero): a flat workday grid ---- */
+  .cal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    font-size: 0.9rem;
+  }
+  .cal > * {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cal-day {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+    border-bottom-color: var(--color-ink);
+    padding-left: 10px;
+    border-left: 1px solid var(--color-line);
+  }
+  .cal-day:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .cal-task {
+    color: var(--color-ink);
+    padding-right: 12px;
+  }
+  .cal-cell {
+    border-left: 1px solid var(--color-line);
+    padding-left: 10px;
+    padding-right: 10px;
+    display: flex;
+    align-items: center;
+  }
+  .cal-bar {
+    display: block;
+    width: 100%;
+    height: 10px;
+    background: var(--color-ink);
+  }
+  .cal-bar-final {
+    background: var(--color-burgundy);
+  }
+  .cal-last {
+    border-bottom: 3px double var(--color-ink);
+  }
+  @media (max-width: 639.98px) {
+    .cal {
+      font-size: 0.8rem;
+      grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+    }
+    .cal-day {
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      padding-left: 6px;
+    }
+    .cal-cell {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
   }
 
   /* ---- Ruled list (shared editorial pattern) ---- */
@@ -357,17 +473,17 @@
     }
   }
 
-  /* ---- Signature: ledger card (BRAND.md §5.3) ---- */
+  /* ---- Signature: ledger statement (BRAND.md §5.3) ----
+     Flat sheet: ink rule on top, double total rule below. No shadow, no radius. */
   .ledger {
     background: var(--color-card);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--color-ink) 25%, transparent);
-    padding: 26px 28px;
+    border-top: 2px solid var(--color-ink);
+    border-bottom: 3px double var(--color-ink);
+    padding: 22px 24px 20px;
   }
   @media (max-width: 639.98px) {
     .ledger {
-      padding: 20px;
+      padding: 18px 16px;
     }
   }
   .ledger-head {
