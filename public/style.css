@@ -2886,11 +2886,11 @@ header .btn-primary {
 }
 .study span:first-child {
   left: 6%;
-  bottom: 76%;
+  bottom: 83.6%;
 }
 .study span:nth-child(2) {
   right: 7%;
-  bottom: 46.5%;
+  bottom: 50%;
 }
 .study span:last-child {
   left: 6%;
@@ -2949,7 +2949,7 @@ header .btn-primary {
 }
 #services h2, #offers h2, #basin h2 {
   font: 600 clamp(2rem,3.5vw,3rem)/1.1 var(--font-body);
-  letter-spacing: -.055em;
+  letter-spacing: -.03em;
 }
 #services h3 {
   color: var(--color-burgundy);

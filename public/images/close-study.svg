@@ -68,11 +68,11 @@
   </g>
   <path d="M272 542V610" stroke="#601129" stroke-width="2"/>
   <g stroke="#7c584e" stroke-width=".9" stroke-dasharray="2 3">
-    <path d="M32 153H223 M247 332H506 M31 542H272"/>
+    <path d="M32 106H145L171 80 M215.5 310.7H506 M31 542H272"/>
   </g>
   <g fill="#861937">
-    <circle cx="223" cy="153" r="3"/>
-    <circle cx="247" cy="332" r="3"/>
+    <circle cx="171" cy="80" r="4" stroke="#faf8f2" stroke-width="1.5"/>
+    <circle cx="215.5" cy="310.7" r="4" stroke="#faf8f2" stroke-width="1.5"/>
     <circle cx="272" cy="542" r="6"/>
   </g>
   <circle cx="272" cy="542" r="11" stroke="#861937"/>

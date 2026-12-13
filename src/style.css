@@ -1014,8 +1014,8 @@ header .btn-primary { background-color:var(--color-ink) }
 .study img { width:100%; height:auto; display:block }
 .study figcaption { font-size:clamp(.52rem,.82vw,.66rem); color:var(--color-ink-soft) }
 .study figcaption span { position:absolute; background:var(--color-paper) }
-.study span:first-child { left:6%; bottom:76% }
-.study span:nth-child(2) { right:7%; bottom:46.5% }
+.study span:first-child { left:6%; bottom:83.6% }
+.study span:nth-child(2) { right:7%; bottom:50% }
 .study span:last-child { left:6%; bottom:12.5% }
 .architect { background:#efeae1; border-block:1px solid #dfd8cc }
 .architect > div { display:grid; grid-template-columns:auto 1fr auto; gap:5%; align-items:center; padding-block:32px }
@@ -1032,7 +1032,7 @@ header .btn-primary { background-color:var(--color-ink) }
 }
 .experience span:nth-child(odd) { border-right:1px solid #cbbcb0; padding-right:16px }
 .calendar-section { padding-block:52px; background:#f2eee6 }
-#services h2, #offers h2, #basin h2 { font:600 clamp(2rem,3.5vw,3rem)/1.1 var(--font-body); letter-spacing:-.055em }
+#services h2, #offers h2, #basin h2 { font:600 clamp(2rem,3.5vw,3rem)/1.1 var(--font-body); letter-spacing:-.03em }
 #services h3 { color:var(--color-burgundy) }
 #services .grid:has(h3):hover { background-color:#f4eee6 }
 @media(max-width:1000px) {
