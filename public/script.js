@@ -126,7 +126,7 @@
   });
 })();
 
-// 3. AI page mobile comparison switcher: defaults to a single vendor on phones (< 768px) to prevent cramped multi-column scrolling.
+// 3. AI page comparison switcher: presets on desktop (Core 4 / Challengers / All 6) and single-vendor default on phones (< 768px).
 (function () {
   var switcher = document.getElementById('vendor-switcher');
   var table = document.getElementById('plan-comparison-table');
@@ -134,8 +134,14 @@
 
   var buttons = switcher.querySelectorAll('[data-vendor]');
   var cols = table.querySelectorAll('[data-col]');
+  var presets = {
+    core: ['claude', 'openai', 'gemini', 'copilot'],
+    challengers: ['grok', 'muse'],
+    all: ['claude', 'openai', 'gemini', 'copilot', 'grok', 'muse']
+  };
 
   function applyVendor(selected) {
+    var visible = presets[selected] || [selected];
     buttons.forEach(function (b) {
       var active = b.getAttribute('data-vendor') === selected;
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -148,9 +154,12 @@
     });
     cols.forEach(function (cell) {
       var col = cell.getAttribute('data-col');
-      var hide = selected !== 'all' && col !== selected;
-      cell.classList.toggle('max-md:hidden', hide);
+      var hide = visible.indexOf(col) === -1;
+      cell.classList.toggle('hidden', hide);
     });
+    table.classList.toggle('md:min-w-[1260px]', selected === 'all');
+    table.classList.toggle('md:min-w-[920px]', selected === 'core');
+    table.classList.toggle('md:min-w-[640px]', selected === 'challengers');
   }
 
   var userPickedVendor = false;
@@ -164,15 +173,17 @@
 
   if (window.matchMedia) {
     var phoneQuery = window.matchMedia('(max-width: 767.98px)');
-    var syncPhoneVendor = function (e) {
-      if (e.matches && !userPickedVendor) {
-        applyVendor('claude');
+    var syncViewportVendor = function (e) {
+      if (!userPickedVendor) {
+        applyVendor(e.matches ? 'claude' : 'core');
       }
     };
-    syncPhoneVendor(phoneQuery);
+    syncViewportVendor(phoneQuery);
     if (phoneQuery.addEventListener) {
-      phoneQuery.addEventListener('change', syncPhoneVendor);
+      phoneQuery.addEventListener('change', syncViewportVendor);
     }
+  } else {
+    applyVendor('core');
   }
 })();
 

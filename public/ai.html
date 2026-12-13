@@ -8,30 +8,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=25">
+    <link rel="stylesheet" href="/style.css?v=26">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://www.fullclearsolutions.com/ai" />
-    <meta name="description" content="Guide to OneStream SensibleAI and the Finance Agentic Layer: data boundaries, audit retention, setup steps, and Claude, OpenAI, and Copilot plans.">
+    <meta name="description" content="Guide to OneStream SensibleAI and the Finance Agentic Layer: data boundaries, audit retention, setup steps, and Claude, OpenAI, Google Gemini, Microsoft Copilot, xAI Grok, and Meta Muse plans.">
     <!-- seo:meta:start -->
-    <meta property="og:title" content="AI in OneStream: Plans, Security &amp; Setup | Full Clear">
-    <meta property="og:description" content="How to enable AI in OneStream, where query outputs go, and how Claude, OpenAI, and Microsoft Copilot commercial tiers compare on controls and list cost.">
+    <meta property="og:title" content="AI in OneStream: Plans, Models &amp; Security | Full Clear">
+    <meta property="og:description" content="How to enable AI in OneStream, where query outputs go, and how Claude, OpenAI, Google Gemini, Microsoft Copilot, xAI Grok, and Meta Muse compare on models, controls, and list cost.">
     <meta property="og:url" content="https://www.fullclearsolutions.com/ai">
     <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
     <meta property="og:type" content="article">
-    <meta name="twitter:title" content="AI in OneStream: Plans, Security &amp; Setup | Full Clear">
-    <meta name="twitter:description" content="How to enable AI in OneStream, where query outputs go, and how Claude, OpenAI, and Microsoft Copilot commercial tiers compare on controls and list cost.">
+    <meta name="twitter:title" content="AI in OneStream: Plans, Models &amp; Security | Full Clear">
+    <meta name="twitter:description" content="How to enable AI in OneStream, where query outputs go, and how Claude, OpenAI, Google Gemini, Microsoft Copilot, xAI Grok, and Meta Muse compare on models, controls, and list cost.">
     <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
     <!-- seo:meta:end -->
-    <title>AI in OneStream: Plans, Security &amp; Setup | Full Clear</title>
+    <title>AI in OneStream: Plans, Models &amp; Security | Full Clear</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "AI in OneStream: architecture, plans and security",
+      "headline": "AI in OneStream: architecture, models, plans and security",
       "datePublished": "2026-10-23",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-13",
       "image": "https://www.fullclearsolutions.com/images/og.png",
       "author": { "@type": "Person", "name": "Grant Deker" },
       "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
@@ -45,7 +45,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "If we connect Claude, ChatGPT or Copilot, does our financial data leave OneStream?",
+      "name": "If we connect Claude, ChatGPT, Gemini, Copilot or another MCP assistant, does our financial data leave OneStream?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Source data stays in OneStream, but third-party agents \"receive governed outputs.\" Those answers are then handled under the assistant vendor's terms, so use a commercial plan with retention controls."
@@ -72,7 +72,7 @@
       "name": "Do the AI vendors train on our data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by default on commercial tiers: Claude Team, Enterprise and API; ChatGPT Business, Enterprise and API; and Microsoft Copilot. Consumer tiers differ. Anthropic's exception is chats users submit as feedback, which admins can switch off."
+        "text": "Not by default on commercial tiers: Claude Team, Enterprise and API; ChatGPT Business, Enterprise and API; Google Workspace, Gemini Enterprise and Vertex AI; Microsoft Copilot; xAI Grok Business, Enterprise and API; and Meta Model API Standard tier. Consumer plans and Meta's discounted Contributor tier differ. Anthropic's exception is chats users submit as feedback, which admins can switch off."
       }
     },
     {
@@ -157,32 +157,85 @@
 </header>
 
 
-<main id="main">
+<main id="main" class="ai-guide">
+  <!-- Shared vendor logo symbols (monochrome editorial marks) -->
+  <svg class="absolute h-0 w-0 overflow-hidden" aria-hidden="true">
+    <defs>
+      <!-- Monochrome paths from https://github.com/lobehub/lobe-icons
+           @lobehub/icons-static-svg 1.107.0, Copilot ribbon 1.80.0
+           MIT License
+
+           Copyright (c) 2023 LobeHub
+
+           Permission is hereby granted, free of charge, to any person obtaining a copy
+           of this software and associated documentation files (the "Software"), to deal
+           in the Software without restriction, including without limitation the rights
+           to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+           copies of the Software, and to permit persons to whom the Software is
+           furnished to do so, subject to the following conditions:
+
+           The above copyright notice and this permission notice shall be included in all
+           copies or substantial portions of the Software.
+
+           THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+           IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+           FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+           AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+           LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+           OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+           SOFTWARE.
+      -->
+      <symbol id="logo-claude" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/>
+      </symbol>
+      <symbol id="logo-openai" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/>
+      </symbol>
+      <symbol id="logo-gemini" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/>
+      </symbol>
+      <symbol id="logo-copilot" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M9 23l.073-.001a2.53 2.53 0 01-2.347-1.838l-.697-2.433a2.529 2.529 0 00-2.426-1.839h-.497l-.104-.002c-4.485 0-2.935-5.278-1.75-9.225l.162-.525C2.412 3.99 3.883 1 6.25 1h8.86c1.12 0 2.106.745 2.422 1.829l.715 2.453a2.53 2.53 0 002.247 1.823l.147.005.534.001c3.557.115 3.088 3.745 2.156 7.206l-.113.413c-.154.548-.315 1.089-.47 1.607l-.163.525C21.588 20.01 20.116 23 17.75 23h-8.75zm8.22-15.89l-3.856.001a2.526 2.526 0 00-2.35 1.615L9.21 15.04a2.529 2.529 0 01-2.43 1.847l3.853.002c1.056 0 1.992-.661 2.361-1.644l1.796-6.287a2.529 2.529 0 012.43-1.848z"/>
+      </symbol>
+      <symbol id="logo-grok" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z"/>
+      </symbol>
+      <symbol id="logo-muse" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+        <path d="M6.897 4c1.915 0 3.516.932 5.43 3.376l.282-.373c.19-.246.383-.484.58-.71l.313-.35C14.588 4.788 15.792 4 17.225 4c1.273 0 2.469.557 3.491 1.516l.218.213c1.73 1.765 2.917 4.71 3.053 8.026l.011.392.002.25c0 1.501-.28 2.759-.818 3.7l-.14.23-.108.153c-.301.42-.664.758-1.086 1.009l-.265.142-.087.04a3.493 3.493 0 01-.302.118 4.117 4.117 0 01-1.33.208c-.524 0-.996-.067-1.438-.215-.614-.204-1.163-.56-1.726-1.116l-.227-.235c-.753-.812-1.534-1.976-2.493-3.586l-1.43-2.41-.544-.895-1.766 3.13-.343.592C7.597 19.156 6.227 20 4.356 20c-1.21 0-2.205-.42-2.936-1.182l-.168-.184c-.484-.573-.837-1.311-1.043-2.189l-.067-.32a8.69 8.69 0 01-.136-1.288L0 14.468c.002-.745.06-1.49.174-2.23l.1-.573c.298-1.53.828-2.958 1.536-4.157l.209-.34c1.177-1.83 2.789-3.053 4.615-3.16L6.897 4zm-.033 2.615l-.201.01c-.83.083-1.606.673-2.252 1.577l-.138.199-.01.018c-.67 1.017-1.185 2.378-1.456 3.845l-.004.022a12.591 12.591 0 00-.207 2.254l.002.188c.004.18.017.36.04.54l.043.291c.092.503.257.908.486 1.208l.117.137c.303.323.698.492 1.17.492 1.1 0 1.796-.676 3.696-3.641l2.175-3.4.454-.701-.139-.198C9.11 7.3 8.084 6.616 6.864 6.616zm10.196-.552l-.176.007c-.635.048-1.223.359-1.82.933l-.196.198c-.439.462-.887 1.064-1.367 1.807l.266.398c.18.274.362.56.55.858l.293.475 1.396 2.335.695 1.114c.583.926 1.03 1.6 1.408 2.082l.213.262c.282.326.529.54.777.673l.102.05c.227.1.457.138.718.138.176.002.35-.023.518-.073.338-.104.61-.32.813-.637l.095-.163.077-.162c.194-.459.29-1.06.29-1.785l-.006-.449c-.08-2.871-.938-5.372-2.2-6.798l-.176-.189c-.67-.683-1.444-1.074-2.27-1.074z"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- Hero -->
-  <section class="border-b border-line py-14 lg:pb-[72px] lg:pt-[84px]">
-    <div class="mx-auto grid max-w-[1120px] gap-11 px-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16">
-      <div>
-        <span class="eyebrow mb-5">AI in OneStream</span>
-        <h1 class="mb-5 text-[clamp(2.35rem,4.5vw,3.5rem)] leading-[1.12] tracking-[-0.015em]">Govern AI on OneStream. <em class="total">Know where every output goes.</em></h1>
-        <p class="mb-7 max-w-[50ch] text-[1.05rem] text-ink-soft">OneStream enforces user permissions on every query. If an external assistant runs that query, it receives the governed result and that vendor's retention and audit rules apply. This guide maps native SensibleAI, the Finance Agentic Layer, and commercial Claude, OpenAI, and Copilot plans.</p>
-        <div class="mb-7 flex flex-wrap items-center gap-3.5">
-          <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
-          <a class="btn btn-ghost max-sm:w-full max-sm:text-center" href="/consulting">See capabilities</a>
-          <a class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="#compare">Jump to plan matrix &darr;</a>
+  <section class="ai-hero border-b border-line">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="ai-intro">
+        <div>
+          <span class="practice">AI in OneStream</span>
+          <h1>Govern AI on OneStream. <span>Know where <em class="total">every output goes.</em></span></h1>
         </div>
-        <p class="font-mono text-[0.72rem] text-ink-soft">Governance reviewed <b class="font-medium text-ink">November 25, 2026</b> &middot; vendor list pricing reviewed Oct&ndash;Nov 2026</p>
+        <div>
+          <p class="text-ink-soft">OneStream enforces user permissions on every query. If an external assistant runs that query, it receives the governed result and that vendor's retention and audit rules apply. This guide maps native SensibleAI, the Finance Agentic Layer, and commercial Claude, OpenAI, Google Gemini, Microsoft Copilot, xAI Grok, and Meta Muse plans.</p>
+          <div class="my-5 flex flex-wrap items-center gap-3.5">
+            <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+            <a class="btn btn-ghost max-sm:w-full max-sm:text-center" href="/consulting">See capabilities</a>
+            <a class="font-mono text-[0.74rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="#models">Jump to models &amp; plans &darr;</a>
+          </div>
+          <p class="font-mono text-[0.72rem] text-ink-soft">Models &amp; governance reviewed <b class="font-medium text-ink">December 13, 2026</b> &middot; vendor list pricing verified Dec 2026</p>
+        </div>
       </div>
 
       <div class="ledger">
         <div class="ledger-head">
           <span class="ledger-title">Control floor &amp; starting tier</span>
-          <span class="ledger-tag-neutral">REVIEWED &middot; NOV 2026</span>
+          <span class="ledger-tag-neutral">REVIEWED &middot; DEC 2026</span>
         </div>
         <table class="ledger-stack" aria-label="Control floor and starting tier by environment">
-          <tr><th scope="row" class="lbl">Microsoft 365</th><td>Copilot Chat ($0 added) plus paid seats for power users. Purview logs metadata and eDiscovery retrieves content; Copilot audit defaults to 180 days (1-yr needs custom policy, 10-yr needs add-on).</td></tr>
-          <tr><th scope="row" class="lbl">FP&amp;A on Claude</th><td>Enterprise ($20/seat plus API) for SOX audit logs and custom retention; Team ($20) lacks both. Claude for Excel is excluded from Enterprise audit logs and BAA coverage.</td></tr>
-          <tr><th scope="row" class="lbl">Standardized on ChatGPT</th><td>Enterprise for retention and Compliance API (export within 30 days); Business ($20) lacks audit logs and custom retention.</td></tr>
-          <tr><th scope="row" class="lbl">Cloud commit</th><td>Pay-per-token API in AWS Bedrock, Azure Foundry, or GCP for private networking and configured zero-retention controls.</td></tr>
+          <tr><th scope="row" class="lbl">Microsoft 365</th><td>Copilot Chat ($0 added) plus paid seats ($21&ndash;$30). Multi-model backend (Azure OpenAI, OpenAI-operated, Claude, MAI); Purview logs metadata (180-day default; 1-yr needs custom policy, 10-yr add-on).</td></tr>
+          <tr><th scope="row" class="lbl">Google Workspace</th><td>Workspace Business Plus ($22) / Enterprise with Vault, or Gemini Enterprise ($21&ndash;$50) and Vertex AI (Gemini 4 Neon / Carbon) for CMEK, EU regions, and FedRAMP High.</td></tr>
+          <tr><th scope="row" class="lbl">FP&amp;A on Claude</th><td>Enterprise ($20/seat plus API: Opus 5.5, Sonnet 5.5, Fable 5.2) for SOX audit logs and custom retention; Team ($20) lacks both. Claude for Excel is excluded from Enterprise audit logs and BAA coverage.</td></tr>
+          <tr><th scope="row" class="lbl">Standardized on ChatGPT</th><td>Enterprise for retention and Compliance API (export within 30 days), backed by GPT-6.3 Astra and GPT-6.2 Sol; Business ($20) lacks audit logs and custom retention.</td></tr>
+          <tr><th scope="row" class="lbl">Cloud commit / API</th><td>Pay-per-token via AWS Bedrock, Azure Foundry, GCP Vertex AI, xAI Grok ZDR, or Meta Model API Standard (never Contributor tier) for private networking and zero-retention controls.</td></tr>
           <tr><th scope="row" class="lbl">Federal (civilian)</th><td>SensibleAI Forecast and Studio (FedRAMP High) plus a gov-cloud assistant (DoD still under review).</td></tr>
         </table>
         <div class="ledger-note">incremental assistant tier only &middot; OneStream AI priced separately</div>
@@ -192,22 +245,23 @@
 
   <!-- Sub-nav: scrolls inline on phones (reclaiming viewport height), sticky on md+ -->
   <nav class="border-b border-line bg-paper/95 backdrop-blur-[8px] md:sticky md:top-[68px] md:z-10" aria-label="On this page">
-    <div class="scroll-fade-x mx-auto flex max-w-[1120px] items-center gap-x-6 overflow-x-auto whitespace-nowrap px-6 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.08em]">
+    <div class="scroll-fade-x mx-auto flex max-w-[1120px] items-center gap-x-5 overflow-x-auto whitespace-nowrap px-6 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.08em]">
       <span class="text-ink-soft">Sections:</span>
       <a class="text-burgundy no-underline hover:underline" href="#paths">Two paths</a>
-      <a class="text-burgundy no-underline hover:underline" href="#process">Setup steps</a>
+      <a class="text-burgundy no-underline hover:underline" href="#process">Setup</a>
+      <a class="text-burgundy no-underline hover:underline" href="#models">Models</a>
       <a class="text-burgundy no-underline hover:underline" href="#compare">Compare plans</a>
-      <a class="text-burgundy no-underline hover:underline" href="#fit">Plan fit (A&ndash;F)</a>
-      <a class="text-burgundy no-underline hover:underline" href="#costs">Cost controls</a>
-      <a class="text-burgundy no-underline hover:underline" href="#security">Security controls</a>
-      <a class="text-burgundy no-underline hover:underline" href="#review">Review scope</a>
+      <a class="text-burgundy no-underline hover:underline" href="#fit">Plan fit (A&ndash;H)</a>
+      <a class="text-burgundy no-underline hover:underline" href="#costs">Costs</a>
+      <a class="text-burgundy no-underline hover:underline" href="#security">Security</a>
+      <a class="text-burgundy no-underline hover:underline" href="#review">Review</a>
       <a class="text-burgundy no-underline hover:underline" href="#faq">FAQ</a>
       <a class="text-burgundy no-underline hover:underline" href="#sources">Sources</a>
     </div>
   </nav>
 
   <!-- Two paths -->
-  <section id="paths" class="scroll-mt-32 py-20">
+  <section id="paths" class="md:scroll-mt-7 py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-10 max-w-[62ch]">
         <span class="eyebrow mb-4">Architecture</span>
@@ -216,9 +270,9 @@
       </div>
 
       <!-- Data boundary at top of architecture -->
-      <div class="mb-12 border-l-2 border-burgundy bg-card px-6 py-5 shadow-[0_8px_24px_-20px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]">
+      <div class="mb-12 border-l-2 border-burgundy pl-5 md:pl-8">
         <p class="mb-1 font-display text-[1.15rem] font-semibold">The data boundary, stated plainly</p>
-        <p class="max-w-[74ch] text-[0.95rem] text-ink-soft">OneStream states that source data &ldquo;stays within your governed OneStream environment,&rdquo; while third-party agents &ldquo;receive governed outputs.&rdquo; Your cubes remain in OneStream, but every query result pulled into Claude, ChatGPT, or Copilot is then stored and governed under <em>that assistant vendor's</em> contract terms. Pick the assistant tier with your auditor's retention and evidence rules in mind.</p>
+        <p class="max-w-[74ch] text-[0.95rem] text-ink-soft">OneStream states that source data &ldquo;stays within your governed OneStream environment,&rdquo; while third-party agents &ldquo;receive governed outputs.&rdquo; Your cubes remain in OneStream, but every query result pulled into Claude, ChatGPT, Google Gemini, Microsoft Copilot, or a custom MCP assistant (such as Grok or Muse) is then stored and governed under <em>that assistant vendor's</em> contract terms. Pick the assistant tier with your auditor's retention and evidence rules in mind.</p>
       </div>
 
       <div class="grid gap-x-14 gap-y-12 md:grid-cols-2">
@@ -239,7 +293,7 @@
         <div class="border-t-2 border-ink pt-5">
           <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-burgundy">Path B</p>
           <h3 class="mb-2 mt-1 font-display text-[1.35rem] font-semibold">Bring your own assistant</h3>
-          <p class="mb-4 text-[0.95rem] text-ink-soft">The Finance Agentic Layer connects Copilot, Claude, ChatGPT, or Gemini to OneStream.</p>
+          <p class="mb-4 text-[0.95rem] text-ink-soft">The Finance Agentic Layer connects Copilot, Claude, ChatGPT, Google Gemini, or custom MCP clients (including Grok and Muse gateways) to OneStream.</p>
           <ul class="rule-list">
             <li><b class="font-semibold text-ink">Connection:</b> uses the Model Context Protocol (MCP). Every request passes through OneStream's Agentic Gateway, &ldquo;the mandatory entry point for every agentic request, regardless of source,&rdquo; with rate limiting and budget controls.</li>
             <li><b class="font-semibold text-ink">Demonstrated scope:</b> OneStream has shown searching and running existing Cube View reports and pulling slices of cube data from Claude. Workflow-based triggers are listed as upcoming.</li>
@@ -250,8 +304,8 @@
         </div>
       </div>
 
-      <div class="mt-12 grid overflow-hidden rounded-md border border-line md:grid-cols-2">
-        <div class="bg-card p-6">
+      <div class="mt-12 grid gap-8 border-y border-line py-6 md:grid-cols-2">
+        <div class="md:pr-6">
           <h3 class="mb-3 font-display text-[1.1rem] font-semibold">Choose native SensibleAI when&hellip;</h3>
           <ul class="rule-list">
             <li>processing needs to stay inside OneStream's Azure environment</li>
@@ -259,10 +313,10 @@
             <li>you are a federal civilian agency: only Forecast and Studio are in OneStream's FedRAMP High authorization (DoD still under review)</li>
           </ul>
         </div>
-        <div class="border-t border-line bg-card p-6 md:border-l md:border-t-0">
+        <div class="border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
           <h3 class="mb-3 font-display text-[1.1rem] font-semibold">Choose the Finance Agentic Layer when&hellip;</h3>
           <ul class="rule-list">
-            <li>analysts already work in Copilot, Claude, or ChatGPT and want one assistant across OneStream, email, and documents</li>
+            <li>analysts already work in Copilot, Claude, ChatGPT, or Google Gemini and want one assistant across OneStream, email, and documents</li>
             <li>your security team approves query outputs flowing to the assistant vendor under commercial terms</li>
             <li>you plan to build custom agents or register an internal MCP client</li>
           </ul>
@@ -272,7 +326,7 @@
   </section>
 
   <!-- OneStream's process -->
-  <section id="process" class="scroll-mt-32 border-t border-line py-20">
+  <section id="process" class="md:scroll-mt-7 border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-12 max-w-[64ch]">
         <span class="eyebrow mb-4">Enablement sequence</span>
@@ -351,7 +405,7 @@
               <li><b class="font-semibold text-ink">Claude:</b> copy connection details, add a custom web connector under Organization Settings &rsaquo; Connectors, and upload OneStream's skill file as an organization Skill.</li>
               <li><b class="font-semibold text-ink">ChatGPT:</b> create the app with advanced OAuth settings, open a OneStream support ticket to allowlist the callback URL (&ldquo;ChatGPT generates random callback URIs&rdquo;), add the MCP connector, and upload the skill file.</li>
               <li><b class="font-semibold text-ink">Microsoft Copilot:</b> create an OAuth client in Microsoft Developer Portal (&ldquo;My organization only&rdquo;, PKCE on), enter the reference ID in OneStream, and upload the app package in Microsoft 365 admin center.</li>
-              <li><b class="font-semibold text-ink">Gemini &amp; custom MCP clients:</b> admins can register custom client connections directly.</li>
+              <li><b class="font-semibold text-ink">Google Gemini &amp; custom MCP clients:</b> admins register custom client connections directly on Control Tower for Gemini Enterprise, Vertex AI agents, or governed MCP gateways backed by xAI Grok or Meta Muse.</li>
             </ul>
             <p class="mt-2 font-mono text-[0.7rem]"><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://documentation.onestream.com/1375907/Content/SAIA/ACT/AI%20Platform%20Connections.html" target="_blank" rel="noopener noreferrer">AI platform connections</a></p>
           </div>
@@ -384,193 +438,430 @@
     </div>
   </section>
 
-  <!-- Compare plans (controls FIRST, then pricing; single-vendor default on phones) -->
-  <section id="compare" class="scroll-mt-32 border-t border-line py-20">
+  <!-- Latest models & backend architecture -->
+  <section id="models" class="md:scroll-mt-7 border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-[64ch]">
-          <span class="eyebrow mb-4">Compare plans</span>
-          <h2 class="mb-3.5 text-[clamp(1.7rem,3vw,2.3rem)]">Claude vs OpenAI vs Microsoft Copilot, controls before price.</h2>
-          <p class="text-ink-soft">Commercial tiers only. Check training, retention, audit evidence, and residency rows first to disqualify ineligible tiers, then compare incremental list pricing below. Confirm current terms with each vendor before buying.</p>
+      <div class="ai-heading">
+        <span class="practice">Model lineup &amp; backends</span>
+        <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Six AI providers, their latest models, and what actually runs underneath.</h2>
+        <p class="text-ink-soft">Frontier model lineups move quickly, and suite assistants do not always run a single vendor's model. Microsoft Copilot routes across OpenAI, Anthropic, and Microsoft MAI models under admin subprocessor policy. Check both the model tier and the contractual boundary below before connecting OneStream.</p>
+        <span class="ledger-tag-neutral">VERIFIED: DEC 13, 2026</span>
+      </div>
+
+      <div class="ai-directory">
+        <!-- Claude / Anthropic -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-claude"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">Claude</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">Anthropic</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">Latest models:</b> <b class="text-ink">Opus 5.5</b> ($4/$20 per 1M, always-on adaptive thinking), <b class="text-ink">Fable 5.2</b> ($8/$40, long-horizon agentic &amp; technical work), <b class="text-ink">Sonnet 5.5</b> ($2/$10), and <b class="text-ink">Haiku 5.5</b> ($0.10/$0.50 &le;100K).</p>
+            <p class="mt-3"><b class="text-ink">Backend &amp; OneStream link:</b> Anthropic first-party cloud or AWS Bedrock, Microsoft Foundry, and Google Cloud Vertex AI. Native OneStream org MCP connector plus skill file.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-success">Enterprise ready</span>
+            <p>Team $20 &middot; Ent $20 + API</p>
+          </div>
         </div>
-        <span class="ledger-tag-neutral">REVIEWED: NOV 25, 2026</span>
+
+        <!-- OpenAI -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-openai"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">OpenAI</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">ChatGPT &middot; API &middot; Azure</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">Latest models:</b> <b class="text-ink">GPT-6.3 Astra</b> ($8/$40 per 1M &le;272K; $16/$60 &gt;272K; cached $0.40), <b class="text-ink">GPT-6.2 Sol</b> ($2/$10; cached $0.10), and <b class="text-ink">GPT-6 Luna</b> ($0.10/$0.50).</p>
+            <p class="mt-3"><b class="text-ink">Backend &amp; OneStream link:</b> OpenAI first-party cloud or Azure OpenAI in Microsoft Foundry (tenant-isolated). Connects via ChatGPT MCP app plus OneStream callback allowlist.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-success">Enterprise ready</span>
+            <p>Business $20 &middot; Ent custom</p>
+          </div>
+        </div>
+
+        <!-- Google Gemini -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-gemini"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">Google Gemini</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">Workspace &middot; Vertex AI</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">Latest models:</b> <b class="text-ink">Gemini 4 Neon</b> ($3/$15 per 1M, 1M context, tunable thinking effort), <b class="text-ink">Gemini 4 Carbon</b> ($4/$20, flagship reasoning), and <b class="text-ink">Gemini 4 Hydrogen</b> ($1.50/$7.50, high-speed execution).</p>
+            <p class="mt-3"><b class="text-ink">Backend &amp; OneStream link:</b> Google Cloud Vertex AI and Google Workspace (Docs, Sheets, Drive, Vault). Connects to OneStream via custom MCP client registration on Control Tower.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-success">Enterprise ready</span>
+            <p>Workspace $22 &middot; Gemini Ent $21&ndash;$50</p>
+          </div>
+        </div>
+
+        <!-- Microsoft Copilot -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-copilot"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">Microsoft Copilot</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">Microsoft 365 &middot; Studio</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">What runs on the backend:</b> a multi-model harness rather than one fixed model. Core chat and orchestration default to <b class="text-ink">Azure-hosted OpenAI GPT</b> models, alongside <b class="text-ink">OpenAI-operated</b> frontier models (enabled by default since Jul 24, 2026 unless opted out), <b class="text-ink">Anthropic Claude</b> (Sonnet / Opus powering Word, Excel, and PowerPoint agents plus Researcher critique workflows via admin subprocessor toggle), and <b class="text-ink">Microsoft MAI</b> in-house models.</p>
+            <p class="mt-3"><b class="text-ink">OneStream link:</b> Native M365 OAuth app package via Control Tower; Copilot Studio can also call Microsoft Foundry models, and native SensibleAI Agents run directly in Teams and Excel.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-success">Enterprise ready</span>
+            <p>Chat $0 &middot; Biz $21 &middot; M365 $30</p>
+          </div>
+        </div>
+
+        <!-- xAI Grok -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-grok"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">Grok</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">xAI (SpaceXSI)</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">Latest models:</b> <b class="text-ink">Grok 4.7</b> ($2/$6 per 1M &lt;200K; $4/$12 &ge;200K, 500K context), <b class="text-ink">Grok 4.5 / 4.6</b> ($2/$6), and <b class="text-ink">Grok 4.3</b> ($1.25/$2.50, 1M context).</p>
+            <p class="mt-3"><b class="text-ink">Backend &amp; OneStream link:</b> xAI API (with ZDR-enabled endpoint and inference hooks), plus cloud marketplaces (Bedrock, Foundry, Vertex, OCI). Connects to OneStream via a custom MCP client or gateway rather than a turnkey app.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-burgundy">API / custom MCP</span>
+            <p>Biz $30 &middot; Ent Vault custom</p>
+          </div>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="ai-provider">
+          <div class="flex items-center gap-3">
+            <span class="ai-mark">
+              <svg class="size-7" aria-hidden="true"><use href="#logo-muse"/></svg>
+            </span>
+            <div>
+              <h3 class="font-display text-[1.3rem] font-semibold leading-tight text-ink">Muse</h3>
+              <p class="mt-0.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">Meta Model API</p>
+            </div>
+          </div>
+          <div class="text-[0.94rem] text-ink-soft">
+            <p><b class="text-ink">Latest models:</b> <b class="text-ink">Muse Spark 1.2 / 1.3</b> ($1.25/$4.25 Standard ZDR, 1M context), <b class="text-ink">Muse Wonder</b> ($4/$20 flagship), and <b class="text-ink">Muse Ember 1.1</b> ($0.07/$0.35 lightweight).</p>
+            <p class="mt-3"><b class="text-ink">Backend &amp; OneStream link:</b> Meta Model API (Standard ZDR tier vs discounted Contributor training tier) and Oracle Cloud Marketplace. Supports streamable HTTP MCP; pair with a governed enterprise MCP gateway for SIEM logs and RBAC.</p>
+          </div>
+          <div class="ai-rate">
+            <span class="text-burgundy">API / gateway only</span>
+            <p>Standard API &middot; Code $5&ndash;$200</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare plans (controls FIRST, then pricing; preset views on desktop, single-vendor default on phones) -->
+  <section id="compare" class="md:scroll-mt-7 border-t border-line py-20">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="ai-heading">
+        <span class="practice">Compare plans</span>
+        <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Claude, OpenAI, Google Gemini, Copilot, Grok, and Muse: controls before price.</h2>
+        <p class="text-ink-soft">Commercial tiers only. Check training, retention, audit evidence, and residency rows first to disqualify ineligible tiers, then compare incremental list pricing below. Confirm current terms with each vendor before buying.</p>
+        <span class="ledger-tag-neutral">REVIEWED: DEC 13, 2026</span>
       </div>
 
-      <!-- Mobile vendor switcher (defaults to Claude on < 768px so phones never overflow) -->
-      <div id="vendor-switcher" class="mb-4 flex flex-wrap items-center gap-2 md:hidden" role="group" aria-label="Choose vendor column on small screens">
-        <span class="mr-1 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">Vendor:</span>
-        <button type="button" data-vendor="claude" aria-pressed="false" class="rounded-sm border border-line bg-card px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink">Claude</button>
-        <button type="button" data-vendor="openai" aria-pressed="false" class="rounded-sm border border-line bg-card px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink">OpenAI</button>
-        <button type="button" data-vendor="copilot" aria-pressed="false" class="rounded-sm border border-line bg-card px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink">Copilot</button>
-        <button type="button" data-vendor="all" aria-pressed="true" class="rounded-sm border border-ink bg-ink px-2.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-paper">All</button>
+      <!-- Interactive vendor filter: Core 4 / Challengers / All 6 on desktop; single vendor on mobile -->
+      <div id="vendor-switcher" class="ai-views" role="group" aria-label="Choose vendor columns to compare">
+        <span class="mr-1 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-soft">View:</span>
+        <button type="button" data-vendor="core" aria-pressed="true" aria-controls="plan-comparison-table" class="ai-preset">Core 4 (Claude &middot; OpenAI &middot; Gemini &middot; Copilot)</button>
+        <button type="button" data-vendor="challengers" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-preset">Challengers (Grok &middot; Muse)</button>
+        <button type="button" data-vendor="claude" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">Claude</button>
+        <button type="button" data-vendor="openai" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">OpenAI</button>
+        <button type="button" data-vendor="gemini" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">Gemini</button>
+        <button type="button" data-vendor="copilot" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">Copilot</button>
+        <button type="button" data-vendor="grok" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">Grok</button>
+        <button type="button" data-vendor="muse" aria-pressed="false" aria-controls="plan-comparison-table" class="ai-single">Muse</button>
+        <button type="button" data-vendor="all" aria-pressed="false" aria-controls="plan-comparison-table">All 6</button>
       </div>
 
-      <div class="overflow-x-auto rounded-md border border-line bg-card" tabindex="0" role="region" aria-label="Plan comparison table">
-        <table id="plan-comparison-table" class="w-full border-collapse text-left text-[0.86rem] md:min-w-[820px] md:table-fixed">
-          <caption class="sr-only">Claude vs OpenAI vs Microsoft Copilot business plans: controls and list prices as of October 2026</caption>
+      <div class="ai-matrix overflow-x-auto" tabindex="0" role="region" aria-label="Plan comparison table">
+        <table id="plan-comparison-table" class="w-full table-fixed border-separate border-spacing-0 text-left md:min-w-[920px]">
+          <caption class="sr-only">Claude, OpenAI, Google Gemini, Microsoft Copilot, xAI Grok, and Meta Muse commercial plans: models, controls, and list prices as of December 2026</caption>
           <thead>
-            <tr class="border-b-2 border-ink">
-              <th scope="col" class="sticky left-0 z-[1] w-[108px] bg-card p-3 align-bottom shadow-[1px_0_0_var(--color-line)] font-mono text-[0.66rem] font-medium uppercase tracking-[0.1em] text-ink-soft md:w-[175px] md:p-4"><span class="sr-only">Plan detail</span></th>
-              <th scope="col" data-col="claude" class="p-3 align-bottom font-display text-[1.08rem] font-semibold md:p-4">Claude <span class="block font-mono text-[0.66rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Anthropic</span></th>
-              <th scope="col" data-col="openai" class="p-3 align-bottom font-display text-[1.08rem] font-semibold md:p-4">OpenAI <span class="block font-mono text-[0.66rem] font-normal uppercase tracking-[0.08em] text-ink-soft">ChatGPT &middot; API &middot; Azure OpenAI</span></th>
-              <th scope="col" data-col="copilot" class="p-3 align-bottom font-display text-[1.08rem] font-semibold md:p-4">Microsoft Copilot <span class="block font-mono text-[0.66rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Microsoft 365</span></th>
+            <tr>
+              <th scope="col" class="ai-axis">Plan detail</th>
+              <th scope="col" data-col="claude" class="align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-claude"/></svg><span>Claude</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Anthropic</span>
+              </th>
+              <th scope="col" data-col="openai" class="align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-openai"/></svg><span>OpenAI</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">ChatGPT &middot; API &middot; Azure</span>
+              </th>
+              <th scope="col" data-col="gemini" class="align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-gemini"/></svg><span>Google Gemini</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Workspace &middot; Vertex AI</span>
+              </th>
+              <th scope="col" data-col="copilot" class="align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-copilot"/></svg><span>Microsoft Copilot</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Microsoft 365 &middot; Studio</span>
+              </th>
+              <th scope="col" data-col="grok" class="hidden align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-grok"/></svg><span>Grok</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">xAI (SpaceXSI)</span>
+              </th>
+              <th scope="col" data-col="muse" class="hidden align-top">
+                <span class="flex items-center gap-2"><svg class="size-5 shrink-0" aria-hidden="true"><use href="#logo-muse"/></svg><span>Muse</span></span>
+                <span class="mt-0.5 block font-mono text-[0.64rem] font-normal uppercase tracking-[0.08em] text-ink-soft">Meta Model API</span>
+              </th>
             </tr>
           </thead>
           <tbody class="align-top text-ink-soft">
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Trains on your data?</th>
-              <td data-col="claude" class="p-3 md:p-4">Team, Enterprise, API: no by default. Exception: chats users submit as feedback are kept 5 years and may be used; admins can disable &ldquo;Rate chats.&rdquo;</td>
-              <td data-col="openai" class="p-3 md:p-4">Business, Enterprise, API: no by default. Azure OpenAI: prompts &ldquo;NOT available to OpenAI&rdquo; and not used for training.</td>
-              <td data-col="copilot" class="p-3 md:p-4">&ldquo;Aren't used to train foundation models&rdquo; under Enterprise Data Protection.</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Retention &amp; feature exceptions</th>
-              <td data-col="claude" class="p-3 md:p-4"><b class="text-ink">Enterprise:</b> admin custom retention (30-day min). <b class="text-ink">Team:</b> no custom retention control. <b class="text-ink">API:</b> zero data retention by agreement. <b class="text-ink">Exclusions:</b> Batch, Files, chat apps, and <b class="text-ink">Claude for Excel</b> (does not inherit custom retention or ZDR).</td>
-              <td data-col="openai" class="p-3 md:p-4"><b class="text-ink">Enterprise:</b> admin-set retention; Compliance API logs held 30 days (must export). <b class="text-ink">Business:</b> no custom retention controls or Compliance API. <b class="text-ink">API:</b> abuse logs up to 30 days; zero retention requires approval.</td>
-              <td data-col="copilot" class="p-3 md:p-4"><b class="text-ink">Purview retention policies</b> govern Copilot interactions. Keep optional &ldquo;Anthropic models with Data Retention&rdquo; turned off. Web search routes queries to Bing outside M365 data-processing terms.</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Audit record, content &amp; retention</th>
-              <td data-col="claude" class="p-3 md:p-4"><b class="text-ink">Team:</b> SSO only; no SCIM or audit logs.<br><b class="text-ink">Enterprise:</b> SCIM, audit logs, Compliance API, IP allowlisting. Note: Claude for Excel activity is absent from Enterprise audit logs.</td>
-              <td data-col="openai" class="p-3 md:p-4"><b class="text-ink">Business:</b> SAML SSO; no SCIM or Compliance API.<br><b class="text-ink">Enterprise:</b> SCIM, RBAC, Compliance API (30-day rolling log window; export to your SIEM).</td>
-              <td data-col="copilot" class="p-3 md:p-4"><b class="text-ink">Interaction record:</b> Purview unified audit log captures <code class="font-mono text-[0.78rem] text-ink">CopilotInteraction</code> metadata &amp; message IDs.<br><b class="text-ink">Message content:</b> retrieved via Purview eDiscovery.<br><b class="text-ink">Retention:</b> Copilot audit records default to <b class="text-ink">180 days</b> (the 1-year E5 default covers Exchange, SharePoint, OneDrive, and Entra, not Copilot). Keeping Copilot records 1 year requires eligible licensing (E5 / Audit Premium) <b class="text-ink">plus a custom retention policy covering Copilot records</b>; <b class="text-ink">10-year retention requires the separate 10-Year Audit Log Retention add-on</b> for the user plus an active policy.</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Data residency</th>
-              <td data-col="claude" class="p-3 md:p-4">First-party API: US-only at 1.1&times;; no EU inference. EU via Amazon Bedrock EU profiles or Google Cloud &ldquo;eu&rdquo; (+10%).</td>
-              <td data-col="openai" class="p-3 md:p-4">API: US &amp; EU (EU requires zero retention or approved retention terms), +10% on newer models. Enterprise: data-at-rest residency. Azure: regional or Data Zone.</td>
-              <td data-col="copilot" class="p-3 md:p-4">EU Data Boundary service, but Anthropic models are excluded from it.</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Compliance &amp; keys</th>
-              <td data-col="claude" class="p-3 md:p-4">SOC 2 Type II, ISO 27001, ISO/IEC 42001. <b class="text-ink">HIPAA BAA:</b> first-party API requires a signed BAA and contact-assisted enablement before processing PHI; eligible Enterprise plans require Primary Owner BAA acceptance and HIPAA activation. <b class="text-ink">Excluded from BAA:</b> Claude in Office (Excel/PowerPoint) and third-party connector transfers (including MCP). FedRAMP High via Claude for Government, Bedrock GovCloud, or Vertex Assured Workloads. CMK not documented; confirm with Anthropic.</td>
-              <td data-col="openai" class="p-3 md:p-4">SOC 2 Type 2; ISO 42001 (Enterprise); HIPAA BAA (eligible API); FedRAMP 20x Moderate (Enterprise, API); Azure OpenAI Gov (FedRAMP High). Enterprise EKM, per-project API keys, Azure CMK.</td>
-              <td data-col="copilot" class="p-3 md:p-4">ISO 42001; HIPAA supported (excluding web search). GCC, GCC High, and DoD without Anthropic or OpenAI-operated models. Confirm CMK coverage directly with Microsoft.</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Business plans &amp; list prices</th>
-              <td data-col="claude" class="p-3 md:p-4"><b class="text-ink">Team Standard</b> $20/user/mo annual ($25 mo)<br><b class="text-ink">Team Premium</b> (5&times;) $100 annual ($125 mo)<br><b class="text-ink">Enterprise</b> $20/seat/mo annual + API usage (20 self-serve / 50 sales min)<br><b class="text-ink">API</b> / 1M in/out: Haiku 5.5 $0.10/$0.50 (&le;100K) &middot; Sonnet 5.5 $2/$10 &middot; Opus 5.5 $4/$20 &middot; Fable 5.2 $8/$40</td>
-              <td data-col="openai" class="p-3 md:p-4"><b class="text-ink">ChatGPT Business</b> $20/user/mo annual ($25 mo, 2-seat min)<br><b class="text-ink">Enterprise</b> custom sales<br><b class="text-ink">API</b> / 1M in/out: GPT-6 Luna $0.10/$0.50 &middot; GPT-6.1 Sol $2/$10 &middot; GPT-6 Astra $10/$50<br><b class="text-ink">Azure OpenAI</b> Global Standard same rates; Data Zone +10%</td>
-              <td data-col="copilot" class="p-3 md:p-4"><b class="text-ink">Copilot Chat</b> $0 added on eligible M365<br><b class="text-ink">Copilot Business</b> (&le;300 users) $21/user/mo annual ($18 first-yr promo through Dec 31, 2026)<br><b class="text-ink">M365 Copilot</b> add-on $30/user/mo annual<br><b class="text-ink">M365 E7</b> (includes Copilot) $99<br><b class="text-ink">Agents</b> $0.01/msg PAYG; Studio $200 / 25K credits</td>
-            </tr>
-            <tr class="border-b border-line">
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Cloud hosting &amp; OneStream link</th>
-              <td data-col="claude" class="p-3 md:p-4">Bedrock (no Anthropic operator access), Claude on AWS, Foundry &ldquo;Hosted on Azure&rdquo; (MACC), Google Cloud. Connects via org MCP connector + skill file.</td>
-              <td data-col="openai" class="p-3 md:p-4">Azure OpenAI in Microsoft Foundry; OpenAI Private Link over Azure (sales). Connects via ChatGPT MCP app + OneStream callback allowlist ticket.</td>
-              <td data-col="copilot" class="p-3 md:p-4">Runs in Microsoft 365; Studio can call Foundry models (billed separately). Connects via OAuth client + admin-center agent; SensibleAI Agents also run in Teams/Excel.</td>
+            <tr>
+              <th scope="row" class="ai-axis">Latest models &amp; backend</th>
+              <td data-col="claude"><b class="text-ink">Opus 5.5</b> (adaptive thinking), <b class="text-ink">Fable 5.2</b> (agentic flagship), <b class="text-ink">Sonnet 5.5</b>, <b class="text-ink">Haiku 5.5</b>. First-party, Bedrock, Foundry, or Vertex.</td>
+              <td data-col="openai"><b class="text-ink">GPT-6.3 Astra</b> (reasoning flagship), <b class="text-ink">GPT-6.2 Sol</b> (everyday / coding), <b class="text-ink">GPT-6 Luna</b> (fast). First-party or Azure OpenAI in Foundry.</td>
+              <td data-col="gemini"><b class="text-ink">Gemini 4 Neon</b> (1M context, thinking levels), <b class="text-ink">Gemini 4 Carbon</b> (flagship), <b class="text-ink">Gemini 4 Hydrogen</b> (fast). Runs on Google Cloud / Vertex AI.</td>
+              <td data-col="copilot"><b class="text-ink">Multi-model backend:</b> Azure-hosted <b class="text-ink">OpenAI GPT</b> default, <b class="text-ink">OpenAI-operated</b> frontier models (default-on Jul 2026), <b class="text-ink">Anthropic Claude</b> (Sonnet/Opus for Office agents &amp; Researcher critique), and <b class="text-ink">Microsoft MAI</b> models.</td>
+              <td data-col="grok" class="hidden"><b class="text-ink">Grok 4.7</b> (500K context flagship), <b class="text-ink">Grok 4.5 / 4.6</b>, <b class="text-ink">Grok 4.3</b> (1M context). xAI API, Bedrock, Foundry, Vertex, or OCI.</td>
+              <td data-col="muse" class="hidden"><b class="text-ink">Muse Spark 1.2 / 1.3</b> (1M context agentic/coding), <b class="text-ink">Muse Wonder</b> (flagship), <b class="text-ink">Muse Ember 1.1</b> (lightweight). Meta Model API or Oracle Cloud Marketplace.</td>
             </tr>
             <tr>
-              <th scope="row" class="sticky left-0 z-[1] bg-card p-3 shadow-[1px_0_0_var(--color-line)] font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-ink md:p-4">Best fit</th>
-              <td data-col="claude" class="p-3 text-ink md:p-4">FP&amp;A teams wanting Claude models; AWS or GCP shops needing API control</td>
-              <td data-col="openai" class="p-3 text-ink md:p-4">Teams standardized on ChatGPT; Azure shops running OpenAI models inside their own tenant</td>
-              <td data-col="copilot" class="p-3 text-ink md:p-4">M365 shops wanting Entra/Purview controls at the lowest incremental seat cost</td>
+              <th scope="row" class="ai-axis">Trains on your data?</th>
+              <td data-col="claude">Team, Enterprise, API: no by default. Exception: chats users submit as feedback are kept 5 years and may be used; admins can disable &ldquo;Rate chats.&rdquo;</td>
+              <td data-col="openai">Business, Enterprise, API: no by default. Azure OpenAI: prompts &ldquo;NOT available to OpenAI&rdquo; and not used for training.</td>
+              <td data-col="gemini">Workspace paid plans, Gemini Enterprise, and paid Vertex AI: no by default under the Google Cloud DPA. Free AI Studio and consumer <code class="font-mono text-[0.76rem] text-ink">@gmail.com</code> plans differ.</td>
+              <td data-col="copilot">&ldquo;Aren't used to train foundation models&rdquo; under Enterprise Data Protection across Microsoft, OpenAI, and Anthropic subprocessor routes.</td>
+              <td data-col="grok" class="hidden">Grok Business, Enterprise, and API: no without explicit permission. Consumer X / Grok plans differ.</td>
+              <td data-col="muse" class="hidden"><b class="text-ink">Standard API tier:</b> no training. <b class="text-ink">Contributor tier &amp; consumer Muse Code:</b> yes, Meta may train on submitted prompts and code in exchange for discounted pricing.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Retention &amp; feature exceptions</th>
+              <td data-col="claude"><b class="text-ink">Enterprise:</b> admin custom retention (30-day min). <b class="text-ink">Team:</b> no custom retention control. <b class="text-ink">API:</b> zero data retention by agreement. <b class="text-ink">Exclusions:</b> Batch, Files, chat apps, and <b class="text-ink">Claude for Excel</b> (does not inherit custom retention or ZDR).</td>
+              <td data-col="openai"><b class="text-ink">Enterprise:</b> admin-set retention; Compliance API logs held 30 days (must export). <b class="text-ink">Business:</b> no custom retention controls or Compliance API. <b class="text-ink">API:</b> abuse logs up to 30 days; zero retention requires approval.</td>
+              <td data-col="gemini"><b class="text-ink">Workspace / Vault:</b> Business Plus &amp; Enterprise govern Gemini app prompts/responses with Vault retention &amp; holds. <b class="text-ink">Vertex AI:</b> ZDR available on paid projects; Gemini 4 context cache may sit encrypted on SSD up to 12 hrs within project scope.</td>
+              <td data-col="copilot"><b class="text-ink">Purview retention policies</b> govern Copilot interactions. Keep optional &ldquo;Anthropic models with Data Retention&rdquo; turned off. Web search routes queries to Bing outside M365 data-processing terms.</td>
+              <td data-col="grok" class="hidden"><b class="text-ink">Default API:</b> encrypted storage up to 30 days for abuse/audit monitoring. <b class="text-ink">ZDR-enabled API:</b> immediate deletion after processing (mandatory for PHI and sensitive PII under xAI DPA).</td>
+              <td data-col="muse" class="hidden"><b class="text-ink">Standard API:</b> zero data retention under commercial enterprise terms. <b class="text-ink">Consumer / Contributor tiers:</b> no ZDR guarantee; verify DPA terms before sending non-public financial data.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Audit record, content &amp; retention</th>
+              <td data-col="claude"><b class="text-ink">Team:</b> SSO only; no SCIM or audit logs.<br><b class="text-ink">Enterprise:</b> SCIM, audit logs, Compliance API, IP allowlisting. Note: Claude for Excel activity is absent from Enterprise audit logs.</td>
+              <td data-col="openai"><b class="text-ink">Business:</b> SAML SSO; no SCIM or Compliance API.<br><b class="text-ink">Enterprise:</b> SCIM, RBAC, Compliance API (30-day rolling log window; export to your SIEM).</td>
+              <td data-col="gemini"><b class="text-ink">Workspace:</b> Admin Console &amp; Security Investigation Tool log Gemini usage; <b class="text-ink">Google Vault</b> searches, holds, and exports prompts/responses (Business Plus+).<br><b class="text-ink">Vertex AI:</b> Cloud Audit Logs export to SIEM.</td>
+              <td data-col="copilot"><b class="text-ink">Interaction record:</b> Purview unified audit log captures <code class="font-mono text-[0.76rem] text-ink">CopilotInteraction</code> metadata &amp; message IDs.<br><b class="text-ink">Content:</b> Purview eDiscovery.<br><b class="text-ink">Retention:</b> defaults to <b class="text-ink">180 days</b> (even on E5); 1-yr needs E5/Audit Premium + custom policy; 10-yr needs separate add-on + policy.</td>
+              <td data-col="grok" class="hidden"><b class="text-ink">Business:</b> team admin controls.<br><b class="text-ink">Enterprise:</b> SSO, SCIM, RBAC, audit logs, and inference hooks to route requests through external security policy servers.</td>
+              <td data-col="muse" class="hidden"><b class="text-ink">Model API:</b> basic account logs; lacks built-in Purview/Vault equivalent.<br><b class="text-ink">Enterprise auditability:</b> requires an MCP identity gateway proxy to capture tool calls, user identity, and SIEM export.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Data residency</th>
+              <td data-col="claude">First-party API: US-only at 1.1&times;; no EU inference. EU via Amazon Bedrock EU profiles or Google Cloud &ldquo;eu&rdquo; (+10%).</td>
+              <td data-col="openai">API: US &amp; EU (EU requires zero retention or approved retention terms), +10% on newer models. Enterprise: data-at-rest residency. Azure: regional or Data Zone.</td>
+              <td data-col="gemini">Vertex AI global, US, and EU endpoints (non-global regional endpoints add ~10%). Workspace Enterprise supports data regions for at-rest storage.</td>
+              <td data-col="copilot">EU Data Boundary service. Anthropic subprocessor toggles are managed separately in EU, EFTA, and UK; verify regional compliance for newer Claude routes.</td>
+              <td data-col="grok" class="hidden">Defaults to US processing; GDPR DPA with SCCs available. Strict EU residency requires bespoke enterprise contracting or cloud marketplace hosting (Bedrock/Vertex EU).</td>
+              <td data-col="muse" class="hidden">Regional hubs expanding (e.g., APAC/Oracle Cloud Marketplace); strict EU inference/storage guarantees require direct enterprise agreement verification.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Compliance &amp; keys</th>
+              <td data-col="claude">SOC 2 Type II, ISO 27001, ISO/IEC 42001. <b class="text-ink">HIPAA BAA:</b> signed BAA on API &amp; eligible Enterprise; <b class="text-ink">excludes</b> Claude in Office and third-party MCP transfers. FedRAMP High via Claude for Gov, Bedrock GovCloud, or Vertex Assured Workloads.</td>
+              <td data-col="openai">SOC 2 Type 2; ISO 42001 (Enterprise); HIPAA BAA (eligible API); FedRAMP 20x Moderate (Enterprise, API); Azure OpenAI Gov (FedRAMP High). Enterprise EKM, per-project API keys, Azure CMK.</td>
+              <td data-col="gemini">SOC 2/3, ISO 27001/42001. <b class="text-ink">HIPAA BAA:</b> paid Workspace &amp; Vertex AI (excludes <code class="font-mono text-[0.76rem] text-ink">@gmail.com</code> &amp; Gemini in Chrome). FedRAMP High via Google Cloud Assured Workloads; CMEK &amp; VPC Service Controls.</td>
+              <td data-col="copilot">ISO 42001; HIPAA supported (excluding web search). GCC, GCC High, and DoD without Anthropic or OpenAI-operated models. Confirm CMK coverage directly with Microsoft.</td>
+              <td data-col="grok" class="hidden">SOC 2 Type II (under NDA). <b class="text-ink">HIPAA BAA:</b> available only when routed strictly through ZDR-enabled API. No public FedRAMP authorization. Optional <b class="text-ink">Enterprise Vault</b> adds dedicated data plane &amp; CMEK.</td>
+              <td data-col="muse" class="hidden">Confirm SOC 2 Type II and HIPAA BAA directly under Meta enterprise contract or Oracle Cloud Marketplace; consumer Muse and Muse Code plans do not include a BAA or FedRAMP authorization.</td>
+            </tr>
+            <tr class="ai-pricing">
+              <th scope="row" class="ai-axis">Business plans &amp; list prices</th>
+              <td data-col="claude"><b class="text-ink">Team Standard</b> $20/user/mo annual ($25 mo)<br><b class="text-ink">Team Premium</b> (5&times;) $100 annual ($125 mo)<br><b class="text-ink">Enterprise</b> $20/seat/mo + API usage (20 self-serve / 50 sales min)<br><b class="text-ink">API</b> / 1M in/out: Haiku 5.5 $0.10/$0.50 (&le;100K) &middot; Sonnet 5.5 $2/$10 &middot; Opus 5.5 $4/$20 &middot; Fable 5.2 $8/$40</td>
+              <td data-col="openai"><b class="text-ink">ChatGPT Business</b> $20/user/mo annual ($25 mo, 2-seat min)<br><b class="text-ink">Enterprise</b> custom sales<br><b class="text-ink">API</b> / 1M in/out: GPT-6 Luna $0.10/$0.50 &middot; GPT-6.2 Sol $2/$10 &middot; GPT-6.3 Astra $8/$40 (&le;272K; $16/$60 &gt;272K)<br><b class="text-ink">Azure OpenAI</b> Global Standard same rates; Data Zone +10%</td>
+              <td data-col="gemini"><b class="text-ink">Google Workspace</b> Business Plus $22/user/mo annual (adds Vault); Enterprise custom<br><b class="text-ink">Gemini Enterprise</b> Business $21 &middot; Standard $30 &middot; Plus $50/user/mo annual<br><b class="text-ink">Vertex AI</b> / 1M in/out: Gemini 4 Hydrogen $1.50/$7.50 &middot; Neon $3/$15 &middot; Carbon $4/$20 (+10% non-global)</td>
+              <td data-col="copilot"><b class="text-ink">Copilot Chat</b> $0 added on eligible M365<br><b class="text-ink">Copilot Business</b> (&le;300 users) $21/user/mo annual ($18 first-yr promo through Dec 31, 2026)<br><b class="text-ink">M365 Copilot</b> add-on $30/user/mo annual<br><b class="text-ink">M365 E7</b> (includes Copilot) $99<br><b class="text-ink">Agents</b> $0.01/msg PAYG; Studio $200 / 25K credits</td>
+              <td data-col="grok" class="hidden"><b class="text-ink">Grok Business</b> $30/user/mo<br><b class="text-ink">Grok Enterprise</b> custom sales (adds Enterprise Vault &amp; CMEK)<br><b class="text-ink">API</b> / 1M in/out: Grok 4.3 $1.25/$2.50 &middot; Grok 4.7 $2/$6 (&lt;200K; doubles to $4/$12 at &ge;200K)</td>
+              <td data-col="muse" class="hidden"><b class="text-ink">Meta Model API (Standard ZDR)</b> / 1M in/out: Muse Ember 1.1 $0.07/$0.35 &middot; Muse Spark $1.25/$4.25 &middot; Muse Wonder $4/$20<br><b class="text-ink">Muse Code</b> (individual) $5 / $15 / $50 / $200 mo (avoid Contributor tier for finance)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Cloud hosting &amp; OneStream link</th>
+              <td data-col="claude">Bedrock (no Anthropic operator access), Claude on AWS, Foundry &ldquo;Hosted on Azure&rdquo; (MACC), Google Cloud. Connects via org MCP connector + skill file.</td>
+              <td data-col="openai">Azure OpenAI in Microsoft Foundry; OpenAI Private Link over Azure (sales). Connects via ChatGPT MCP app + OneStream callback allowlist ticket.</td>
+              <td data-col="gemini">Google Cloud Vertex AI (Model Garden, GSU provisioned throughput, GCP commit drawdown). Connects via custom MCP client registration on Control Tower.</td>
+              <td data-col="copilot">Runs in Microsoft 365; Studio can call Foundry models (billed separately). Connects via OAuth client + admin-center agent; SensibleAI Agents also run in Teams/Excel.</td>
+              <td data-col="grok" class="hidden">First-party xAI API plus Bedrock, Foundry, Vertex Model Garden, and OCI. Connects to OneStream via custom MCP client or middleware gateway.</td>
+              <td data-col="muse" class="hidden">Meta Model API and Oracle Cloud Marketplace. Supports remote MCP over streamable HTTP; deploy behind an enterprise MCP gateway.</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ai-axis">Best fit</th>
+              <td data-col="claude" class="text-ink">FP&amp;A teams wanting Claude models; AWS or GCP shops needing API control</td>
+              <td data-col="openai" class="text-ink">Teams standardized on ChatGPT; Azure shops running OpenAI models inside their own tenant</td>
+              <td data-col="gemini" class="text-ink">Google Workspace &amp; GCP shops wanting Vault retention, 1M-token context, and Vertex AI controls</td>
+              <td data-col="copilot" class="text-ink">M365 shops wanting Entra/Purview controls and multi-model access at the lowest seat cost</td>
+              <td data-col="grok" class="hidden text-ink">Custom agent teams wanting low-cost high-speed reasoning ($2/$6) with ZDR API or cloud marketplace hosting</td>
+              <td data-col="muse" class="hidden text-ink">Engineering-led teams building custom MCP agents on Standard ZDR API ($1.25/$4.25) with their own gateway</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="mt-5 max-w-[80ch] space-y-2 text-[0.85rem] text-ink-soft">
-        <p>Matching tiers cost the same per token: Claude Sonnet 5.5 and GPT-6.1 Sol are both $2 in / $10 out per million tokens, and Haiku 5.5 and GPT-6 Luna both $0.10 / $0.50. At those tiers the choice is about controls, residency, and existing contracts, not token rate. Token counts also differ: Claude 4.7 and later models produce up to about 35% more tokens (1.0 to 1.35&times;) for equivalent text.</p>
-        <p class="font-mono text-[0.7rem]">Sources: <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://support.claude.com/en/articles/9797531-claude-enterprise-plan-overview" target="_blank" rel="noopener noreferrer">Claude Enterprise</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude API pricing</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.chatgpt.com/docs/pricing.md" target="_blank" rel="noopener noreferrer">ChatGPT plans</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://developers.openai.com/api/docs/pricing.md" target="_blank" rel="noopener noreferrer">OpenAI API pricing</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/purview/audit-copilot" target="_blank" rel="noopener noreferrer">Purview Copilot audit</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/purview/audit-log-retention-policies" target="_blank" rel="noopener noreferrer">Purview audit retention</a> &middot; <a href="#sources" class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep">full list</a></p>
+      <div class="mt-5 max-w-[82ch] space-y-2 text-[0.85rem] text-ink-soft">
+        <p>Token rate clusters as of December 2026: everyday workhorse tiers sit at $2/$10 (Claude Sonnet 5.5, GPT-6.2 Sol), with Grok 4.7 at $2/$6 (&lt;200K) and Muse Spark Standard at $1.25/$4.25. Mid-to-upper reasoning tiers sit at $3/$15 (Gemini 4 Neon) and $4/$20 (Claude Opus 5.5, Gemini 4 Carbon, Muse Wonder), while top agentic flagships sit at $8/$40 (Claude Fable 5.2, GPT-6.3 Astra &le;272K). Watch long-context pricing cliffs (GPT-6.3 Astra jumps at 272K; Grok 4.7 doubles at 200K) and tokenizer ratios: Claude 4.7 and later models produce roughly 1.0 to 1.35&times; as many tokens for equivalent text.</p>
+        <p class="font-mono text-[0.7rem]">Sources: <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude pricing</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude API</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://developers.openai.com/api/docs/pricing.md" target="_blank" rel="noopener noreferrer">OpenAI API</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer">Vertex AI pricing</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://workspace.google.com/pricing" target="_blank" rel="noopener noreferrer">Google Workspace</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/purview/audit-copilot" target="_blank" rel="noopener noreferrer">Purview Copilot audit</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://docs.x.ai/" target="_blank" rel="noopener noreferrer">xAI docs</a> &middot; <a href="#sources" class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep">full list</a></p>
       </div>
     </div>
   </section>
 
   <!-- Which plan fits -->
-  <section id="fit" class="scroll-mt-32 border-t border-line py-20">
+  <section id="fit" class="md:scroll-mt-7 border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
-      <div class="mb-8 max-w-[64ch]">
-        <span class="eyebrow mb-4">Scenario matching</span>
-        <h2 class="mb-3.5 text-[clamp(1.7rem,3vw,2.3rem)]">Match the plan to your evidence, retention, and residency requirements.</h2>
+      <div class="ai-heading">
+        <span class="practice">Scenario matching</span>
+        <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Match the plan to your evidence, retention, and residency requirements.</h2>
         <p class="text-ink-soft">Start from your control floor (SOX audit logs, FedRAMP, EU residency), then pick the lowest incremental assistant tier that satisfies it. Unmet controls are called out explicitly in each card.</p>
       </div>
 
       <!-- Quick scenario index -->
-      <div class="mb-8 flex flex-wrap gap-2 font-mono text-[0.7rem] uppercase tracking-[0.06em]">
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-a">A &middot; Microsoft 365</a>
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-b">B &middot; FP&amp;A on Claude</a>
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-c">C &middot; Cloud Commit</a>
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-d">D &middot; Regulated / SOX</a>
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-e">E &middot; Small Team</a>
-        <a class="rounded-sm border border-line bg-card px-3 py-1.5 text-ink no-underline hover:border-burgundy hover:text-burgundy" href="#fit-f">F &middot; EU Residency</a>
+      <div class="ai-index">
+        <a href="#fit-a"><b>A</b> &middot; Microsoft 365</a>
+        <a href="#fit-b"><b>B</b> &middot; Google Workspace</a>
+        <a href="#fit-c"><b>C</b> &middot; FP&amp;A on Claude</a>
+        <a href="#fit-d"><b>D</b> &middot; Cloud Commit</a>
+        <a href="#fit-e"><b>E</b> &middot; Regulated / SOX</a>
+        <a href="#fit-f"><b>F</b> &middot; Small Team</a>
+        <a href="#fit-g"><b>G</b> &middot; EU Residency</a>
+        <a href="#fit-h"><b>H</b> &middot; Grok &amp; Muse APIs</a>
       </div>
 
-      <div class="grid gap-6 lg:grid-cols-2">
-        <article id="fit-a" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">A &middot; Standardized on Microsoft 365</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Copilot Chat for all, full seats for power users</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Decision</dt><dd><b class="text-ink">Copilot Chat at $0 added cost</b> for general users; full seats only for heavy Excel and analysis users (<b class="text-ink">Copilot Business $21</b>, or $18 first-year promo through Dec 31, 2026 for &le;300 Business users; otherwise <b class="text-ink">$30/user/mo</b> add-on).</dd></div>
-            <div><dt class="font-semibold text-ink">Controls</dt><dd>Runs under Microsoft's data-processing terms, inherits sensitivity labels, logs interaction metadata and message IDs in the unified audit log, and exposes message content via Purview eDiscovery. Since July 1, 2026, Copilot Chat in E3/E5 and Business plans includes Word, Excel, and PowerPoint agents.</dd></div>
-            <div><dt class="font-semibold text-ink">Setup</dt><dd>Connect OneStream through the Agentic Layer's Copilot path. Set per-group policy for Anthropic and OpenAI-operated models, keep &ldquo;Anthropic models with Data Retention&rdquo; off, configure Purview retention policies, and enable Purview DLP for Copilot.</dd></div>
-            <div><dt class="font-semibold text-ink">Watch for</dt><dd>Excel, Word, and PowerPoint agents rely on Anthropic models and stop if Anthropic is disabled. OpenAI-operated models turned on by default July 24, 2026 unless opted out. Set a pay-as-you-go budget for agents. E5 shops expanding broadly can compare M365 E7 ($99) against E5 ($60) + Copilot ($30) + Agent 365 ($15) = $105 <span class="font-mono text-[0.72rem]">(illustrative list-price math, not client data)</span>.</dd></div>
+      <div class="ai-scenarios">
+        <article id="fit-a" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">A &middot; Standardized on Microsoft 365</p>
+            <h3>Copilot Chat for all, full seats for power users</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Decision</dt><dd><b class="text-ink">Copilot Chat at $0 added cost</b> for general users; full seats only for heavy Excel and analysis users (<b class="text-ink">Copilot Business $21</b>, or $18 first-year promo through Dec 31, 2026 for &le;300 Business users; otherwise <b class="text-ink">$30/user/mo</b> add-on).</dd></div>
+            <div><dt>Backend &amp; controls</dt><dd>Copilot runs a multi-model stack: Azure OpenAI GPT by default, OpenAI-operated frontier models, Anthropic Claude (Word/Excel/PowerPoint agents and Researcher critique), and Microsoft MAI models. Inherits sensitivity labels, logs interaction metadata in Purview unified audit log, and exposes content via Purview eDiscovery.</dd></div>
+            <div><dt>Setup</dt><dd>Connect OneStream through the Agentic Layer's Copilot path. Set per-group subprocessor policy for Anthropic and OpenAI-operated models, keep &ldquo;Anthropic models with Data Retention&rdquo; off, configure Purview retention policies, and enable Purview DLP for Copilot.</dd></div>
+            <div><dt>Watch for</dt><dd>Excel, Word, and PowerPoint agents rely on Anthropic models and stop if Anthropic is disabled. OpenAI-operated models turned on by default July 24, 2026 unless opted out. Set a pay-as-you-go budget for agents. E5 shops expanding broadly can compare M365 E7 ($99) against E5 ($60) + Copilot ($30) + Agent 365 ($15) = $105 <span class="font-mono text-[0.72rem]">(illustrative list-price math, not client data)</span>.</dd></div>
           </dl>
         </article>
 
-        <article id="fit-b" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">B &middot; Analyst-heavy FP&amp;A team</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Claude Team for non-SOX pilots; Enterprise for audit evidence</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Decision</dt><dd><b class="text-ink">Claude Team Standard ($20/user/mo annual, 2&ndash;150 users)</b> with $100 Premium seats for heavy users, OR <b class="text-ink">Claude Enterprise ($20/seat/mo + API usage; 20-seat self-serve minimum)</b> whenever SOX audit logs, SCIM, or custom retention are required.</dd></div>
-            <div><dt class="font-semibold text-ink">Controls &amp; gaps</dt><dd>Team does not train by default and includes SSO. <b class="text-ink">Unmet on Team:</b> no SCIM, no audit logs, no Compliance API, and no custom retention.</dd></div>
-            <div><dt class="font-semibold text-ink">Setup</dt><dd>Enforce SSO, disable &ldquo;Rate chats&rdquo; so feedback is not retained five years, and connect OneStream via the organization connector and skill file.</dd></div>
-            <div><dt class="font-semibold text-ink">Watch for</dt><dd><b class="text-ink">Claude for Excel &amp; connector exclusions:</b> Claude in Office (Excel/PowerPoint) does not inherit custom retention, is absent from Enterprise audit logs, is ineligible for zero retention, and is excluded from Anthropic's HIPAA BAA (as are third-party connector transfers such as OneStream MCP). Anthropic cautions against using Excel integration for &ldquo;audit-critical calculations without verification.&rdquo; ChatGPT Business ($20/user/mo) carries the same Team-tier audit gaps.</dd></div>
+        <article id="fit-b" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">B &middot; Standardized on Google Workspace or GCP</p>
+            <h3>Workspace Business Plus / Enterprise with Vault, or Gemini Enterprise</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Decision</dt><dd><b class="text-ink">Workspace Business Plus ($22/user/mo annual)</b> is the compliance floor because it adds <b class="text-ink">Google Vault</b> for prompt retention and eDiscovery; move to <b class="text-ink">Workspace Enterprise</b> for DLP, Context-Aware Access, and data regions, or add standalone <b class="text-ink">Gemini Enterprise ($21&ndash;$50/user/mo)</b> for cross-app enterprise search and connectors.</dd></div>
+            <div><dt>Models &amp; controls</dt><dd>Powered by <b class="text-ink">Gemini 4 Hydrogen, Neon, and Carbon</b> under the Google Cloud DPA (no model training). Admin Console and Security Investigation Tool track usage; Vertex AI adds Cloud Audit Logs, CMEK, and VPC Service Controls.</dd></div>
+            <div><dt>Setup</dt><dd>Register OneStream's custom MCP client in Control Tower, enable Vault retention rules for Gemini app activity, and require paid Google Cloud billing on any Vertex AI project.</dd></div>
+            <div><dt>Watch for</dt><dd>Consumer <code class="font-mono text-[0.8rem] text-ink">@gmail.com</code> accounts, free AI Studio, and <b class="text-ink">Gemini in Chrome</b> are excluded from Google's HIPAA BAA and Vault governance. Regional non-global Vertex AI endpoints add ~10% to token rates.</dd></div>
           </dl>
         </article>
 
-        <article id="fit-c" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">C &middot; AWS, Azure, or GCP commitment</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Pay per token inside your own cloud</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Decision</dt><dd><b class="text-ink">Sonnet 5.5 or GPT-6.1 Sol via your cloud API</b>, connected to OneStream as a custom agent or MCP client (for example, automated variance commentary).</dd></div>
-            <div><dt class="font-semibold text-ink">Cloud options</dt><dd><b class="text-ink">AWS:</b> Claude on Amazon Bedrock (no Anthropic operator access, PrivateLink). Retention is configured per account or project <b class="text-ink">in each Region</b> (unconfigured Regions fall back to model defaults): set <code class="font-mono text-[0.8rem] text-ink">data_retention_mode: none</code> in every permitted account and Region, restrict unconfigured Regions, and confirm the chosen model supports it. <b class="text-ink">Azure:</b> Azure OpenAI in Foundry (prompts unavailable to OpenAI, Data Zones, private endpoints) or Claude &ldquo;Hosted on Azure&rdquo; (MACC-eligible). <b class="text-ink">GCP:</b> Claude on Google Cloud.</dd></div>
-            <div><dt class="font-semibold text-ink">Watch for</dt><dd>Batch APIs cut cost 50% but are ineligible for zero retention at Anthropic and OpenAI. Fable-class Claude models require AWS's 30-day review retention on Bedrock.</dd></div>
+        <article id="fit-c" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">C &middot; Analyst-heavy FP&amp;A team</p>
+            <h3>Claude Team for non-SOX pilots; Enterprise for audit evidence</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Decision</dt><dd><b class="text-ink">Claude Team Standard ($20/user/mo annual, 2&ndash;150 users)</b> with $100 Premium seats for heavy users, OR <b class="text-ink">Claude Enterprise ($20/seat/mo + API usage; 20-seat self-serve minimum)</b> for Opus 5.5, Sonnet 5.5, and Fable 5.2 whenever SOX audit logs, SCIM, or custom retention are required.</dd></div>
+            <div><dt>Controls &amp; gaps</dt><dd>Team does not train by default and includes SSO. <b class="text-ink">Unmet on Team:</b> no SCIM, no audit logs, no Compliance API, and no custom retention.</dd></div>
+            <div><dt>Setup</dt><dd>Enforce SSO, disable &ldquo;Rate chats&rdquo; so feedback is not retained five years, and connect OneStream via the organization connector and skill file.</dd></div>
+            <div><dt>Watch for</dt><dd><b class="text-ink">Claude for Excel &amp; connector exclusions:</b> Claude in Office (Excel/PowerPoint) does not inherit custom retention, is absent from Enterprise audit logs, is ineligible for zero retention, and is excluded from Anthropic's HIPAA BAA (as are third-party connector transfers such as OneStream MCP). Anthropic cautions against using Excel integration for &ldquo;audit-critical calculations without verification.&rdquo; ChatGPT Business ($20/user/mo) carries the same Team-tier audit gaps.</dd></div>
           </dl>
         </article>
 
-        <article id="fit-d" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">D &middot; Regulated: federal, HIPAA, SOX-heavy</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Select tiers that produce audit evidence</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Federal</dt><dd>OneStream's FedRAMP High covers <b class="text-ink">SensibleAI Forecast and Studio only</b> (civilian approved; DoD under review). Copilot runs in GCC, GCC High, and DoD without Anthropic or OpenAI-operated models. OpenAI holds FedRAMP 20x Moderate for ChatGPT Enterprise and API. Claude reaches FedRAMP High via Claude for Government, Bedrock GovCloud, or Vertex Assured Workloads. Defense contractors: Anthropic's government page notes a Department of War supply-chain designation under litigation; check with counsel.</dd></div>
-            <div><dt class="font-semibold text-ink">HIPAA</dt><dd><b class="text-ink">Claude API:</b> requires a signed BAA and contact-assisted enablement before processing PHI. <b class="text-ink">Claude Enterprise:</b> Primary Owner must accept the BAA and enable HIPAA on an eligible plan. Both exclude Claude in Office (Excel/PowerPoint) and third-party connector transfers (including MCP) from BAA coverage. <b class="text-ink">OpenAI:</b> BAA on eligible API accounts. <b class="text-ink">Copilot:</b> supported excluding web search.</dd></div>
-            <div><dt class="font-semibold text-ink">SOX</dt><dd><b class="text-ink">Claude Enterprise</b> (audit logs, Compliance API, custom retention), <b class="text-ink">ChatGPT Enterprise</b> (Compliance API logs expire after 30 days; export to SIEM), or <b class="text-ink">Microsoft Copilot</b> (unified audit log stores <code class="font-mono text-[0.8rem] text-ink">CopilotInteraction</code> metadata and message IDs; Purview eDiscovery retrieves content; Copilot audit records default to <b class="text-ink">180 days</b> even on E5; 1-year retention requires eligible licensing <b class="text-ink">plus a custom policy covering Copilot records</b>, and <b class="text-ink">10-year retention requires the separate 10-Year Audit Log Retention add-on</b> plus an active policy).</dd></div>
+        <article id="fit-d" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">D &middot; AWS, Azure, or GCP commitment</p>
+            <h3>Pay per token inside your own cloud</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Decision</dt><dd><b class="text-ink">Sonnet 5.5, GPT-6.2 Sol, or Gemini 4 Neon via your cloud API</b> (stepping up to Opus 5.5, Gemini 4 Carbon, Fable 5.2, or GPT-6.3 Astra for complex close analysis), connected to OneStream as a custom agent or MCP client.</dd></div>
+            <div><dt>Cloud options</dt><dd><b class="text-ink">AWS:</b> Claude (and Grok) on Amazon Bedrock with PrivateLink. Set <code class="font-mono text-[0.8rem] text-ink">data_retention_mode: none</code> per account and Region and block unconfigured Regions. <b class="text-ink">Azure:</b> Azure OpenAI in Foundry (Data Zones, private endpoints) or Claude &ldquo;Hosted on Azure&rdquo; (MACC-eligible). <b class="text-ink">GCP:</b> Vertex AI for Gemini 4 (Neon/Carbon/Hydrogen) and Claude, with VPC Service Controls and CMEK.</dd></div>
+            <div><dt>Watch for</dt><dd>Batch APIs cut cost 50% but are ineligible for zero retention at Anthropic and OpenAI. Fable-class Claude models require AWS's 30-day review retention on Bedrock. Gemini 4 evicted context caches may sit encrypted on SSD up to 12 hours within your project scope.</dd></div>
           </dl>
         </article>
 
-        <article id="fit-e" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">E &middot; Small team without SOX audit-log requirements</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Copilot Chat plus targeted paid seats, or Team/Business tiers</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Decision</dt><dd>On Microsoft 365 Business: <b class="text-ink">Copilot Chat for everyone plus Copilot Business</b> for one to three power users. Otherwise <b class="text-ink">Claude Team or ChatGPT Business ($20/user/mo annual</b>, two-user minimum, no training by default).</dd></div>
-            <div><dt class="font-semibold text-ink">Unmet controls</dt><dd>Neither Claude Team nor ChatGPT Business provides assistant-side audit logs, Compliance APIs, custom retention, or SCIM. IdP MFA and OneStream query logs govern access to OneStream, but <b class="text-ink">cannot reconstruct prompts, chats, or file uploads inside the assistant</b>. If auditors need chat-level evidence, move to Enterprise or Copilot.</dd></div>
+        <article id="fit-e" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">E &middot; Regulated: federal, HIPAA, SOX-heavy</p>
+            <h3>Select tiers that produce audit evidence</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Federal</dt><dd>OneStream's FedRAMP High covers <b class="text-ink">SensibleAI Forecast and Studio only</b> (civilian approved; DoD under review). Copilot runs in GCC, GCC High, and DoD without Anthropic or OpenAI-operated models. OpenAI holds FedRAMP 20x Moderate (Enterprise, API) and Azure OpenAI Gov (FedRAMP High). Google Gemini reaches FedRAMP High via Assured Workloads. Claude reaches FedRAMP High via Claude for Government, Bedrock GovCloud, or Vertex Assured Workloads. Neither xAI Grok nor Meta Muse holds public FedRAMP authorization.</dd></div>
+            <div><dt>HIPAA</dt><dd><b class="text-ink">Claude:</b> signed BAA on API &amp; eligible Enterprise (excludes Office &amp; MCP transfers). <b class="text-ink">OpenAI:</b> BAA on eligible API. <b class="text-ink">Google:</b> BAA on paid Workspace &amp; Vertex AI (excludes <code class="font-mono text-[0.8rem] text-ink">@gmail.com</code> &amp; Gemini in Chrome). <b class="text-ink">Copilot:</b> supported excluding web search. <b class="text-ink">xAI Grok:</b> BAA requires strict routing to ZDR-enabled API.</dd></div>
+            <div><dt>SOX</dt><dd><b class="text-ink">Claude Enterprise</b> (audit logs, Compliance API, custom retention), <b class="text-ink">ChatGPT Enterprise</b> (export Compliance API within 30 days), <b class="text-ink">Google Workspace Business Plus+ / Vertex AI</b> (Google Vault + Cloud Audit Logs), or <b class="text-ink">Microsoft Copilot</b> (Purview <code class="font-mono text-[0.8rem] text-ink">CopilotInteraction</code> + eDiscovery; 180-day default, 1-yr custom policy, 10-yr add-on).</dd></div>
           </dl>
         </article>
 
-        <article id="fit-f" class="scroll-mt-32 rounded-md border border-line bg-card p-6">
-          <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">F &middot; EU-based or EU data subjects</p>
-          <h3 class="mb-3 mt-1 font-display text-[1.25rem] font-semibold">Pin inference to the EU deliberately</h3>
-          <dl class="space-y-3 text-[0.9rem] text-ink-soft">
-            <div><dt class="font-semibold text-ink">Options</dt><dd><b class="text-ink">Copilot</b> is an EU Data Boundary service (Anthropic models are excluded and off by default in EU, EFTA, and UK). <b class="text-ink">Azure OpenAI</b> offers an EU Data Zone. OpenAI's EU API region requires zero-retention or approved retention terms. Claude's first-party API has no EU inference; use <b class="text-ink">Bedrock EU profiles</b> or Google Cloud's &ldquo;eu&rdquo; region.</dd></div>
-            <div><dt class="font-semibold text-ink">Watch for</dt><dd>Confirm which Azure region processes OneStream's own AI services. Most EU AI Act obligations took effect August 2, 2026, with Annex III high-risk rules due December 2, 2027; review any HR or payroll use with counsel.</dd></div>
+        <article id="fit-f" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">F &middot; Small team without SOX audit-log requirements</p>
+            <h3>Suite chat plus targeted paid seats, or Team/Business tiers</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Decision</dt><dd>On Microsoft 365 Business: <b class="text-ink">Copilot Chat for everyone plus Copilot Business</b> for power users. On Google Workspace: <b class="text-ink">Business Plus ($22)</b>. Otherwise <b class="text-ink">Claude Team or ChatGPT Business ($20/user/mo annual</b>, two-user minimum, no training by default).</dd></div>
+            <div><dt>Unmet controls</dt><dd>Neither Claude Team nor ChatGPT Business provides assistant-side audit logs, Compliance APIs, custom retention, or SCIM. IdP MFA and OneStream query logs govern access to OneStream, but <b class="text-ink">cannot reconstruct prompts, chats, or file uploads inside the assistant</b>. If auditors need chat-level evidence, move to Enterprise, Workspace Vault, or Copilot.</dd></div>
+          </dl>
+        </article>
+
+        <article id="fit-g" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">G &middot; EU-based or EU data subjects</p>
+            <h3>Pin inference to the EU deliberately</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Options</dt><dd><b class="text-ink">Copilot</b> is an EU Data Boundary service (verify regional toggles for Anthropic models in EU, EFTA, and UK). <b class="text-ink">Google Vertex AI</b> offers dedicated EU endpoints (+10%) and Workspace Enterprise data regions. <b class="text-ink">Azure OpenAI</b> offers an EU Data Zone; OpenAI's EU API requires zero-retention or approved terms. Claude's first-party API has no EU inference; use <b class="text-ink">Bedrock EU profiles</b> or Google Cloud's &ldquo;eu&rdquo; region.</dd></div>
+            <div><dt>Watch for</dt><dd>Confirm which Azure region processes OneStream's own AI services. Most EU AI Act obligations took effect August 2, 2026, with Annex III high-risk rules due December 2, 2027; review any HR or payroll use with counsel.</dd></div>
+          </dl>
+        </article>
+
+        <article id="fit-h" class="md:scroll-mt-7">
+          <header>
+            <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-burgundy">H &middot; Evaluating xAI Grok or Meta Muse</p>
+            <h3>Route through ZDR APIs and an MCP gateway, never consumer tiers</h3>
+          </header>
+          <dl class="text-[0.94rem] text-ink-soft">
+            <div><dt>Where they fit</dt><dd>Strong price-performance for custom finance or developer agents: <b class="text-ink">Grok 4.7</b> ($2/$6 &lt;200K) and <b class="text-ink">Muse Spark</b> Standard ($1.25/$4.25, 1M context) undercut major-suite flagship token rates, and Grok Enterprise Vault adds CMEK and inference hooks.</dd></div>
+            <div><dt>Required guardrails</dt><dd>Neither has a turnkey OneStream connector or native Purview/Vault eDiscovery. For <b class="text-ink">Grok</b>, enforce the ZDR-enabled API (or Bedrock/Foundry/Vertex marketplace) and cap prompts under 200K to avoid the 2&times; rate cliff. For <b class="text-ink">Muse</b>, enforce the <b class="text-ink">Standard ZDR API</b> behind a governed MCP gateway that emits SIEM audit logs, and explicitly block the discounted Contributor tier.</dd></div>
           </dl>
         </article>
       </div>
 
-      <div class="mt-10 rounded-md border border-burgundy/40 bg-card p-6">
+      <div class="mt-10 border-l-2 border-burgundy pl-5 md:pl-8">
         <h3 class="mb-3 font-display text-[1.15rem] font-semibold">Plans to keep away from financial data</h3>
         <ul class="rule-list">
           <li><b class="text-ink">Claude Free, Pro, and Max.</b> Training is opt-out, and chats may be retained de-identified for up to five years under consumer terms if allowed.</li>
           <li><b class="text-ink">ChatGPT Free, Go, Plus, and Pro.</b> OpenAI's plan matrix marks &ldquo;No training on API or business data by default&rdquo; unavailable on Plus and Pro.</li>
-          <li><b class="text-ink">Personal accounts on corporate cards.</b> No SSO, no admin revocation, and no audit trail.</li>
-          <li><b class="text-ink">Specific features on regulated data:</b> ChatGPT &ldquo;local computer access&rdquo; when zero retention is required, and Copilot &ldquo;Anthropic models with Data Retention&rdquo; unless you accept Anthropic's 30-day retention terms.</li>
+          <li><b class="text-ink">Google AI consumer plans (<code class="font-mono text-[0.8rem] text-ink">@gmail.com</code>), free AI Studio, and Gemini in Chrome.</b> Excluded from Workspace Vault retention, DPA non-training guarantees, and HIPAA BAA coverage.</li>
+          <li><b class="text-ink">Meta Muse Contributor tier and consumer Muse / Muse Code plans.</b> Contributor pricing grants Meta training rights on prompts and code, and consumer plans lack enterprise ZDR, SIEM logs, and BAA coverage.</li>
+          <li><b class="text-ink">xAI Grok consumer plans and non-ZDR API on PHI/PII.</b> Standard API retains requests 30 days; routing PHI outside xAI's ZDR-enabled API breaches HIPAA terms.</li>
+          <li><b class="text-ink">Personal accounts on corporate cards &amp; unregulated toggles.</b> No SSO, admin revocation, or audit trail. Also disable ChatGPT &ldquo;local computer access&rdquo; when ZDR is required and Copilot &ldquo;Anthropic models with Data Retention&rdquo; unless you accept 30-day retention.</li>
         </ul>
-        <p class="mt-4 font-mono text-[0.7rem] text-ink-soft">Sources: <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">Claude consumer retention</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.chatgpt.com/docs/pricing.md" target="_blank" rel="noopener noreferrer">ChatGPT plans</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security.md" target="_blank" rel="noopener noreferrer">ChatGPT Work security</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.onestream.com/news/onestream-sensibleai-receives-fedramp-high-authorization/" target="_blank" rel="noopener noreferrer">OneStream FedRAMP</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.onestream.com/blog/what-is-fedramp-for-cpm-solutions/" target="_blank" rel="noopener noreferrer">FedRAMP scope</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://claude.com/solutions/government" target="_blank" rel="noopener noreferrer">Claude for Government</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act" target="_blank" rel="noopener noreferrer">EU AI Act timeline</a></p>
+        <p class="mt-4 font-mono text-[0.7rem] text-ink-soft">Sources: <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener noreferrer">Claude consumer retention</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.chatgpt.com/docs/pricing.md" target="_blank" rel="noopener noreferrer">ChatGPT plans</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer">Vertex AI</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://docs.x.ai/" target="_blank" rel="noopener noreferrer">xAI docs</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.onestream.com/news/onestream-sensibleai-receives-fedramp-high-authorization/" target="_blank" rel="noopener noreferrer">OneStream FedRAMP</a> &middot; <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act" target="_blank" rel="noopener noreferrer">EU AI Act timeline</a></p>
       </div>
     </div>
   </section>
 
   <!-- Costs -->
-  <section id="costs" class="scroll-mt-32 border-t border-line py-20">
+  <section id="costs" class="md:scroll-mt-7 border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-12 max-w-[62ch]">
         <span class="eyebrow mb-4">Cost controls</span>
@@ -580,10 +871,10 @@
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">01</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Tier licenses by role.</b> Copilot Chat for everyone, full seats for heavy users; Claude Team mixes Standard and Premium seats. For 40 finance users on E3: 40 &times; $30 = $1,200/mo, versus Copilot Chat for all plus 8 &times; $30 = $240/mo <span class="font-mono text-[0.72rem]">(illustrative list-price math, not client data)</span>.</p></li>
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">02</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Pay annually.</b> Claude Team and ChatGPT Business drop from $25 monthly to $20 annual; Copilot $31.50 to $30; Copilot Business $25.20 to $21.</p></li>
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">03</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Cap pay-as-you-go agents.</b> Copilot agent metering is $0.01/message (off by default) with budget alerts; employee-facing agents used by Copilot-licensed staff incur no meter fee under fair use.</p></li>
-        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">04</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Burn existing cloud commits.</b> Claude in Foundry is MACC-eligible; Claude Platform on AWS draws down AWS commitments; OneStream SensibleAI transacts on Microsoft Marketplace.</p></li>
-        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">05</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Right-size the model.</b> 500 commentary runs/mo at ~30K input and 1.5K output tokens cost ~$37.50 on Sonnet 5.5 or GPT-6.1 Sol vs ~$150 on Fable 5.2 or ~$187.50 on GPT-6 Astra <span class="font-mono text-[0.72rem]">(illustrative list-price math, assumed token counts)</span>.</p></li>
-        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">06</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Cache repeated context.</b> Cache hits on Claude Opus 5.5 and Sonnet 5.5 cost 0.05&times; base input; GPT-6.1 Sol cached input is $0.10 per million tokens.</p></li>
-        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">07</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Use regional routing only when required.</b> Regional or US-only inference typically adds 10% (Anthropic 1.1&times;, OpenAI newer models, Azure Data Zone).</p></li>
+        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">04</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Burn existing cloud commits.</b> Claude in Foundry is MACC-eligible; Claude Platform on AWS draws down AWS commitments; Gemini 4 and Gemini Enterprise draw down GCP commits; OneStream SensibleAI transacts on Microsoft Marketplace.</p></li>
+        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">05</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Right-size the model.</b> 500 commentary runs/mo at ~30K input and 1.5K output tokens cost ~$22 on Muse Spark Standard, ~$34.50 on Grok 4.7, ~$37.50 on Sonnet 5.5 or GPT-6.2 Sol, ~$56.25 on Gemini 4 Neon, and ~$75 on Opus 5.5, Gemini 4 Carbon, or Muse Wonder, vs ~$150 on Fable 5.2 or GPT-6.3 Astra <span class="font-mono text-[0.72rem]">(illustrative list-price math, assumed token counts)</span>.</p></li>
+        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">06</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Cache repeated context.</b> Cache hits cost $0.20/M on Opus 5.5, Fable 5.2, and Gemini 4 Carbon; $0.15/M on Gemini 4 Neon and Muse Spark; $0.10/M on GPT-6.2 Sol; and $0.40/M on GPT-6.3 Astra.</p></li>
+        <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">07</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Watch regional uplifts and context cliffs.</b> Regional inference adds ~10% (Anthropic 1.1&times;, OpenAI, Azure Data Zone, Vertex AI non-global). Keep prompts below long-context cliffs: GPT-6.3 Astra jumps at 272K tokens and Grok 4.7 doubles at 200K.</p></li>
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">08</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Avoid early provisioned throughput.</b> Azure PTUs start at 15 units billed hourly whether idle or active: ~$10,950/mo on-demand, or ~$3,315/mo on a one-year reservation <span class="font-mono text-[0.72rem]">(illustrative list-price math at $1/unit-hr and $2,652/unit-yr)</span>.</p></li>
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">09</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Set OneStream credit caps first.</b> Quarterly credits can be limited per user, and the Agentic Gateway enforces rate and budget ceilings.</p></li>
         <li class="flex gap-4 border-b border-line py-5"><span class="font-mono text-burgundy">10</span><p class="text-[0.92rem] text-ink-soft"><b class="text-ink">Audit metered add-ons.</b> Some Copilot features charge credits above the seat fee, and &ldquo;auto-apply new services&rdquo; defaults to on in spending policies.</p></li>
@@ -593,7 +884,7 @@
   </section>
 
   <!-- Security checklist (semantic table, responsive stacked on small screens) -->
-  <section id="security" class="scroll-mt-32 border-t border-line py-20">
+  <section id="security" class="md:scroll-mt-7 border-t border-line py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-10 max-w-[64ch]">
         <span class="eyebrow mb-4">Security controls</span>
@@ -640,7 +931,7 @@
             <th scope="row" class="block font-display text-[1.02rem] font-semibold text-ink lg:table-cell lg:py-4 lg:pr-6 lg:align-top">Commercial tiers with retention set</th>
             <td class="mt-1 block font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Owner: </span>IT / Procurement</td>
             <td class="mt-1 block font-mono text-[0.74rem] text-burgundy lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Risk: </span>Vendor training &amp; retention</td>
-            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Restrict access to Claude Team/Enterprise, ChatGPT Business/Enterprise, API, or Copilot under Microsoft's data-processing terms. Set retention on Enterprise and disable Claude &ldquo;Rate chats.&rdquo;</td>
+            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Restrict access to Claude Team/Enterprise, ChatGPT Business/Enterprise, Google Workspace Business Plus+ / Vertex AI, Copilot under M365 terms, xAI Grok ZDR, or Meta Model API Standard. Block Meta Contributor tiers, set Enterprise retention, and disable Claude &ldquo;Rate chats.&rdquo;</td>
           </tr>
           <tr class="block border-b border-line py-5 lg:table-row">
             <th scope="row" class="block font-display text-[1.02rem] font-semibold text-ink lg:table-cell lg:py-4 lg:pr-6 lg:align-top">Model-provider governance in M365</th>
@@ -670,13 +961,13 @@
             <th scope="row" class="block font-display text-[1.02rem] font-semibold text-ink lg:table-cell lg:py-4 lg:pr-6 lg:align-top">End-to-end SIEM logging</th>
             <td class="mt-1 block font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Owner: </span>SecOps / Audit</td>
             <td class="mt-1 block font-mono text-[0.74rem] text-burgundy lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Risk: </span>SOX evidence gaps</td>
-            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Ingest Control Tower audit logs and MCP Credit History alongside vendor logs: Claude Enterprise audit logs, ChatGPT Compliance API, Purview unified audit log (+ eDiscovery for content), or Bedrock CloudTrail.</td>
+            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Ingest Control Tower audit logs and MCP Credit History alongside vendor logs: Claude Enterprise audit logs, ChatGPT Compliance API, Google Workspace Audit Logs / Vault / Cloud Audit Logs, Purview unified audit log (+ eDiscovery), Bedrock CloudTrail, or MCP gateway logs for Grok/Muse.</td>
           </tr>
           <tr class="block border-b border-line py-5 lg:table-row">
             <th scope="row" class="block font-display text-[1.02rem] font-semibold text-ink lg:table-cell lg:py-4 lg:pr-6 lg:align-top">Private networking and keys</th>
             <td class="mt-1 block font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Owner: </span>Cloud / Network</td>
             <td class="mt-1 block font-mono text-[0.74rem] text-burgundy lg:mt-0 lg:table-cell lg:py-4 lg:pr-6 lg:align-top"><span class="lg:hidden">Risk: </span>Transit &amp; rest exposure</td>
-            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Use Bedrock PrivateLink, Foundry private endpoints, OpenAI Private Link (sales), Claude Enterprise IP allowlisting, and Azure CMK or OpenAI EKM where supported.</td>
+            <td class="mt-2 block text-[0.9rem] text-ink-soft lg:mt-0 lg:table-cell lg:py-4 lg:align-top">Use Bedrock PrivateLink, Foundry private endpoints, GCP VPC Service Controls, OpenAI Private Link (sales), Claude Enterprise IP allowlisting, and Azure CMK, GCP CMEK, OpenAI EKM, or xAI Enterprise Vault CMEK where supported.</td>
           </tr>
           <tr class="block border-b border-line py-5 lg:table-row">
             <th scope="row" class="block font-display text-[1.02rem] font-semibold text-ink lg:table-cell lg:py-4 lg:pr-6 lg:align-top">Spend and rate caps</th>
@@ -715,7 +1006,7 @@
   </section>
 
   <!-- Architecture review (single dark band on page) -->
-  <section id="review" class="on-dark scroll-mt-32 bg-ink py-[76px] text-paper">
+  <section id="review" class="on-dark md:scroll-mt-7 bg-ink py-[76px] text-paper">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="grid gap-11 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div>
@@ -734,7 +1025,7 @@
         <div class="border-l-2 border-burgundy pl-6">
           <p class="mb-5 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ondark-muted">What we examine</p>
           <ol class="space-y-4 text-ondark">
-            <li class="flex gap-3"><span class="font-mono text-ondark-muted">01</span> Current state: hosting, version path to 9.3, security groups, existing AI usage, M365 / Claude / OpenAI contracts, and cloud commits</li>
+            <li class="flex gap-3"><span class="font-mono text-ondark-muted">01</span> Current state: hosting, version path to 9.3, security groups, existing AI usage, M365 / Google Workspace / Claude / OpenAI contracts, and cloud commits</li>
             <li class="flex gap-3"><span class="font-mono text-ondark-muted">02</span> Candidate use cases mapped to data sensitivity and financial-reporting controls</li>
             <li class="flex gap-3"><span class="font-mono text-ondark-muted">03</span> Path per use case: native SensibleAI, Finance Agentic Layer, or both</li>
             <li class="flex gap-3"><span class="font-mono text-ondark-muted">04</span> Eligible assistant plans compared by control floor and license tiering</li>
@@ -753,17 +1044,17 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="scroll-mt-32 py-20">
+  <section id="faq" class="md:scroll-mt-7 py-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-10 max-w-[56ch]">
         <span class="eyebrow mb-4">FAQ</span>
         <h2 class="text-[clamp(1.7rem,3vw,2.3rem)]">Questions finance and IT leaders ask before enabling AI.</h2>
       </div>
       <div class="border-t border-line">
-        <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">If we connect Claude, ChatGPT or Copilot, does our financial data leave OneStream? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">Source data stays in OneStream, but third-party agents &ldquo;receive governed outputs.&rdquo; Those answers are then handled under the assistant vendor's terms, so use a commercial plan with retention controls.</p></details>
+        <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">If we connect Claude, ChatGPT, Gemini, Copilot or another MCP assistant, does our financial data leave OneStream? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">Source data stays in OneStream, but third-party agents &ldquo;receive governed outputs.&rdquo; Those answers are then handled under the assistant vendor's terms, so use a commercial plan with retention controls.</p></details>
         <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Can the AI see data a user can't? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">OneStream says no: access is &ldquo;enforced against their existing role-based permissions,&rdquo; and &ldquo;if a user doesn't have access to a data set in OneStream, neither does their agent.&rdquo; That also means agents faithfully expose whatever access users already have, so clean security comes first.</p></details>
         <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Which OneStream version do we need? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">9.3.0 or later for SensibleAI Agents, Platform 9.3 for the Agentic Finance Toolkit, and 9.3.1 or later for the Xperiflow 4.3 and 4.4 upgrades. SensibleAI is for OneStream Azure SaaS customers.</p></details>
-        <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Do the AI vendors train on our data? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">Not by default on commercial tiers: Claude Team, Enterprise, and API; ChatGPT Business, Enterprise, and API; and Microsoft Copilot. Consumer tiers differ. Anthropic's exception is chats users submit as feedback, which admins can switch off.</p></details>
+        <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Do the AI vendors train on our data? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">Not by default on commercial tiers: Claude Team, Enterprise, and API; ChatGPT Business, Enterprise, and API; Google Workspace paid plans, Gemini Enterprise, and Vertex AI; Microsoft Copilot; xAI Grok Business, Enterprise, and API; and Meta Model API Standard tier. Consumer tiers and Meta's discounted Contributor tier differ. Anthropic's exception is chats users submit as feedback, which admins can switch off.</p></details>
         <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">What does OneStream's AI cost? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">OneStream doesn't publish SensibleAI, credit, or AI Services pricing. It requires a separate contract, and credits refresh quarterly. In a review we model the assistant-license side at list prices alongside OneStream's quote.</p></details>
         <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Can AI post journals or change cube data? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">OneStream's latest release adds commentary write-back, with every proposed write shown for review. OneStream hasn't publicly documented write operations for third-party assistants. We recommend starting read-only.</p></details>
         <details class="group border-b border-line py-5"><summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 font-display text-[1.1rem] font-semibold [&::-webkit-details-marker]:hidden">Is OneStream's AI FedRAMP authorized? <span aria-hidden="true" class="shrink-0 font-mono text-burgundy group-open:hidden">+</span><span aria-hidden="true" class="hidden shrink-0 font-mono text-burgundy group-open:inline">&minus;</span></summary><p class="mt-3 max-w-[72ch] text-ink-soft">SensibleAI Forecast and Studio were added to OneStream's FedRAMP High authorization, approved for civilian agencies, with DoD under review. Agents and the Agentic Layer aren't part of that announcement.</p></details>
@@ -773,10 +1064,10 @@
   </section>
 
   <!-- Sources -->
-  <section id="sources" class="scroll-mt-32 border-t border-line py-16">
+  <section id="sources" class="md:scroll-mt-7 border-t border-line py-16">
     <div class="mx-auto max-w-[1120px] px-6">
       <h2 class="eyebrow mb-4 font-normal">Sources</h2>
-      <p class="mb-8 max-w-[70ch] text-[0.92rem] text-ink-soft">Primary vendor sources accessed October 23, 2026 (Purview audit retention docs verified November 2026). Vendors update plans, prices, and defaults frequently; confirm current terms directly before purchasing. This page is technical guidance, not legal advice.</p>
+      <p class="mb-8 max-w-[70ch] text-[0.92rem] text-ink-soft">Primary vendor sources accessed October through December 2026 (model lineups, Gemini 4, GPT-6.3 Astra, Copilot multi-model backend, xAI Grok, and Meta Muse verified December 13, 2026). Vendors update plans, prices, and defaults frequently; confirm current terms directly before purchasing. This page is technical guidance, not legal advice.</p>
       <div class="grid gap-x-12 gap-y-8 text-[0.85rem] md:grid-cols-2 lg:grid-cols-3">
         <div>
           <h3 class="mb-2 font-display text-[1rem] font-semibold">OneStream</h3>
@@ -814,12 +1105,14 @@
           </ul>
         </div>
         <div>
-          <h3 class="mb-2 font-display text-[1rem] font-semibold">OpenAI, Microsoft &amp; EU</h3>
+          <h3 class="mb-2 font-display text-[1rem] font-semibold">OpenAI, Microsoft, Google, xAI &amp; Meta</h3>
           <ul class="space-y-1.5">
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.chatgpt.com/docs/pricing.md" target="_blank" rel="noopener noreferrer">ChatGPT plans</a></li>
-            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://developers.openai.com/api/docs/pricing.md" target="_blank" rel="noopener noreferrer">OpenAI API pricing</a></li>
+            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://developers.openai.com/api/docs/pricing.md" target="_blank" rel="noopener noreferrer">OpenAI API pricing (GPT-6.3 Astra &amp; 6.2 Sol)</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://developers.openai.com/api/docs/guides/your-data.md" target="_blank" rel="noopener noreferrer">OpenAI API data controls</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://trust.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI trust portal</a></li>
+            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer">Google Vertex AI pricing (Gemini 4 Hydrogen, Neon &amp; Carbon)</a></li>
+            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://workspace.google.com/pricing" target="_blank" rel="noopener noreferrer">Google Workspace &amp; Gemini pricing</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy" target="_blank" rel="noopener noreferrer">Azure OpenAI data privacy</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.microsoft.com/en-us/microsoft-365-copilot/pricing" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilot pricing</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection" target="_blank" rel="noopener noreferrer">Copilot enterprise data protection</a></li>
@@ -829,6 +1122,8 @@
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://learn.microsoft.com/en-us/microsoft-365/copilot/openai-subprocessor" target="_blank" rel="noopener noreferrer">OpenAI as a Copilot subprocessor</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://www.microsoft.com/en-us/copilot/pricing/copilot-studio" target="_blank" rel="noopener noreferrer">Copilot Studio pricing</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://blogs.microsoft.com/blog/2026/03/09/introducing-the-first-frontier-suite-built-on-intelligence-trust/" target="_blank" rel="noopener noreferrer">Microsoft 365 E7</a></li>
+            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://docs.x.ai/" target="_blank" rel="noopener noreferrer">xAI Grok API &amp; security docs</a></li>
+            <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://ai.meta.com/" target="_blank" rel="noopener noreferrer">Meta AI / Muse Model API</a></li>
             <li><a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act" target="_blank" rel="noopener noreferrer">EU AI Act timeline</a></li>
           </ul>
         </div>
@@ -870,7 +1165,7 @@
     </div>
   </div>
 </footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 
 </body>
 </html>

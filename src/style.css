@@ -927,6 +927,189 @@
   }
 }
 
+/* AI guide */
+.ai-guide :is(h1, h2, h3) { text-wrap: balance }
+.ai-guide .practice { font-size: .71rem }
+.ai-hero { padding-block: clamp(40px, 6vw, 76px) 48px }
+.ai-intro, .ai-heading {
+  display: grid;
+  gap: 20px 6%;
+  align-items: start;
+  margin-bottom: 36px;
+}
+.ai-intro { align-items: center; gap: 28px 6%; margin-bottom: 48px }
+.ai-intro h1 {
+  margin-top: 24px;
+  font: 600 clamp(2.6rem, 5.1vw, 4rem)/1.05 var(--font-body);
+  letter-spacing: -.055em;
+}
+.ai-intro h1 span {
+  display: block;
+  margin-top: .12em;
+  font: 500 1.04em/1.12 var(--font-display);
+  letter-spacing: -.05em;
+}
+.ai-intro .total { display: block; text-underline-offset: .16em }
+.ai-hero .ledger { background: transparent; padding-inline: 0 }
+.ai-hero .ledger-title { font-size: 1.4rem }
+.ai-hero .ledger .lbl { font-weight: 600; color: var(--color-ink) }
+.ai-hero .ledger-stack td:last-child { color: var(--color-ink-soft) }
+.ai-guide .ledger-tag-neutral { background: none; border: none; padding: 0 }
+.ai-heading h2 {
+  font: 600 clamp(1.85rem, 3.4vw, 2.6rem)/1.12 var(--font-display);
+  letter-spacing: -.035em;
+}
+@media (min-width: 640px) {
+  .ai-hero .ledger .lbl { width: 22% }
+  .ai-hero .ledger :is(th, td) { padding-block: 14px }
+}
+@media (min-width: 960px) {
+  .ai-intro, .ai-heading { grid-template-columns: 1.12fr 1fr }
+  .ai-heading .ledger-tag-neutral { grid-area: 1 / 2; justify-self: end }
+  .ai-heading h2 { grid-column: 1 }
+}
+
+/* Model directory */
+.ai-directory, .ai-matrix, .ai-scenarios {
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 3px double var(--color-ink);
+}
+.ai-provider, .ai-scenarios article {
+  display: grid;
+  align-items: start;
+  gap: 18px 28px;
+  padding-block: 28px;
+}
+.ai-provider + .ai-provider { border-top: 1px solid var(--color-line) }
+.ai-provider b { white-space: nowrap }
+.ai-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background: color-mix(in srgb, var(--color-line) 45%, var(--color-paper));
+  border: 1px solid var(--color-line);
+}
+.ai-rate { font: 400 .76rem/1.6 var(--font-mono); text-wrap: balance }
+.ai-rate span, .ai-axis, .ai-scenarios dt {
+  font: 500 .7rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.ai-rate span { display: flex; align-items: center; gap: 8px; margin-bottom: 6px }
+.ai-rate span::before { content: ""; width: 6px; height: 6px; background: currentColor }
+@media (min-width: 768px) {
+  .ai-provider { grid-template-columns: 238px 1fr }
+  .ai-rate { grid-column: 2 }
+}
+@media (min-width: 1024px) {
+  .ai-provider { grid-template-columns: 238px 1fr 210px }
+  .ai-rate { grid-column: 3; text-align: right }
+  .ai-rate span { justify-content: end }
+}
+
+/* Plan views and comparison ledger */
+.ai-views {
+  display: grid;
+  grid-template-columns: auto 1.6fr 1fr .45fr;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.ai-views button {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  font: 500 .78rem/1.4 var(--font-body);
+}
+.ai-views button:hover { border-color: var(--color-burgundy); color: var(--color-burgundy) }
+.ai-views button[aria-pressed="true"] {
+  display: block;
+  background: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-paper);
+}
+/* A manual selection survives a change of viewport in the switcher. */
+@media (min-width: 768px) {
+  .ai-single { display: none }
+  .ai-views:has(.ai-single[aria-pressed="true"]) { grid-template-columns: auto 1.6fr 1fr auto auto }
+}
+.ai-matrix table {
+  font: 400 .875rem/1.55 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ai-matrix :is(th, td) { padding: 16px 14px }
+.ai-matrix [data-col] { border-left: 1px solid var(--color-line) }
+.ai-matrix thead th { border-bottom: 1px solid var(--color-ink) }
+.ai-matrix thead [data-col] { font: 600 1.15rem/1.2 var(--font-display) }
+.ai-matrix thead svg { color: var(--color-burgundy) }
+.ai-matrix thead .font-mono { margin-top: 7px; line-height: 1.45; letter-spacing: .045em }
+.ai-matrix .ai-axis {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 148px;
+  padding-left: 0;
+  background: var(--color-paper);
+  color: var(--color-burgundy);
+  text-align: left;
+  vertical-align: top;
+}
+.ai-matrix tbody tr + tr > * { border-top: 1px solid var(--color-line) }
+.ai-matrix tbody .ai-pricing > * { border-top-color: var(--color-ink) }
+.ai-matrix tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--color-line) 22%, transparent) }
+.ai-matrix tbody br + b { display: inline-block; margin-top: 8px }
+/* Keep all six columns in the desktop measure, with local scrolling on smaller screens. */
+.ai-views:has([data-vendor="all"][aria-pressed="true"]) + .ai-matrix {
+  & table { min-width: 1072px }
+  & .ai-axis { width: 130px }
+  & [data-col] { padding-inline: 10px }
+  & thead .flex { flex-direction: column; align-items: start }
+}
+
+/* Scenario index and decision notes */
+.ai-index { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 28px }
+.ai-index a {
+  padding-block: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: .92rem;
+  text-decoration: none;
+}
+.ai-index b { color: var(--color-burgundy); font-family: var(--font-mono) }
+.ai-index a:hover { color: var(--color-burgundy); text-decoration: underline; text-underline-offset: 4px }
+.ai-scenarios article { padding-block: 36px }
+.ai-scenarios article + article { border-top: 1px solid var(--color-ink) }
+.ai-scenarios article:target h3 { color: var(--color-burgundy) }
+.ai-scenarios h3 { margin-top: 10px; font-size: 1.55rem; letter-spacing: -.025em }
+.ai-scenarios dl > div + div { border-top: 1px solid var(--color-line); margin-top: 16px; padding-top: 16px }
+.ai-scenarios dt { margin-bottom: 4px; color: var(--color-burgundy) }
+@media (min-width: 900px) {
+  .ai-scenarios article { grid-template-columns: 28% 1fr; column-gap: 5% }
+  .ai-scenarios dl > div { display: grid; grid-template-columns: 18% 1fr; gap: 20px }
+  .ai-scenarios dt { padding-top: 3px }
+}
+@media (max-width: 767.98px) {
+  .ai-guide > section.py-20 { padding-block: 48px }
+  .ai-heading { gap: 14px; margin-bottom: 26px }
+  .ai-views { grid-template-columns: repeat(4, 1fr) }
+  .ai-views button { padding-inline: 2px }
+  .ai-preset { display: none; grid-column: 1 / -1; grid-row: 1 }
+  .ai-views:has([data-vendor="core"][aria-pressed="true"]) + .ai-matrix table { min-width: 928px }
+  .ai-views:has([data-vendor="challengers"][aria-pressed="true"]) + .ai-matrix table { min-width: 516px }
+  .ai-matrix :is(th, td) { padding: 14px 10px }
+  .ai-matrix .ai-axis { width: 104px; font-size: .66rem; letter-spacing: .04em }
+  .ai-views:has([data-vendor="all"][aria-pressed="true"]) + .ai-matrix {
+    & table { min-width: 1340px }
+    & .ai-axis { width: 104px }
+  }
+  .ai-index { grid-template-columns: 1fr 1fr; column-gap: 10px }
+  .ai-index a { font-size: .81rem }
+}
+
 /* ---- Print styles for CFO / auditor printouts of /ai and articles ---- */
 @media print {
   body > header,
