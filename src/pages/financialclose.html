@@ -41,15 +41,23 @@
 <body>
 <!-- include:navbar.html -->
 
-<main id="main" class="py-12 lg:py-16">
-  <div class="mx-auto max-w-[1120px] px-6">
-    <article class="article mx-auto max-w-[720px]">
-      <header class="mb-10 border-b border-line pb-8">
+<main id="main" class="pb-16">
+  <section class="edition cycle-edition">
+    <div class="studio">
+      <div class="edition-copy">
         <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
-        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 5 min read</p>
-        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Five things that stall a OneStream go-live</h1>
+        <p class="practice">Consulting &middot; 5 min read</p>
+        <h1>Five things that stall a <em class="total">OneStream go-live</em></h1>
         <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2024-08-10">Aug 10, 2024</time> &middot; Updated Nov 2026</p>
-      </header>
+      </div>
+      <figure class="plate">
+        <!-- include:plate-cycle.svg -->
+        <figcaption><span>Close cycle</span> Illustrative, not client data</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="measure pt-12">
+    <article class="article mx-auto max-w-[720px]">
 
       <p class="lead">Pick one entity and one already-closed period. Load its trial balance, translate it, and reconcile the consolidated output to your published statements before anyone agrees on a go-live date. Most OneStream delays start when teams postpone that check until UAT.</p>
 

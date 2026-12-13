@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=26">
+    <link rel="stylesheet" href="/style.css?v=27">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -91,44 +91,38 @@
 
 <main id="main">
   <!-- Hero -->
-  <section class="border-b border-line py-14 lg:pb-[72px] lg:pt-[84px]">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-        <div>
-          <span class="eyebrow mb-5 flex items-center gap-2">
-            <svg class="h-5 w-5 text-basin-blue" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+  <section class="basin-edition measure">
+    <div class="launch">
+      <div>
+        <p class="practice">Software by Full Clear</p>
+        <h1><svg class="text-basin-blue" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
               <path d="M4 11 Q16 19 28 11" stroke-width="2" opacity="0.5"/>
               <path d="M6 16 Q16 23 26 16" stroke-width="2" opacity="0.8"/>
               <path d="M9 21 Q16 26 23 21" stroke-width="2.4"/>
               <circle cx="16" cy="25" r="1.8" fill="currentColor" stroke="none"/>
-            </svg>
-            Basin &middot; built by Full Clear
-          </span>
-          <h1 class="text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">We consult on close platforms. So we <em class="total">built one.</em></h1>
-        </div>
-        <div>
-          <p class="mb-7 max-w-[48ch] text-[1.02rem] text-ink-soft">Basin is Full Clear's consolidation and month-end close platform for smaller multi-entity groups: trial balance import, IAS 21 FX translation, intercompany eliminations, topside journals, three consolidated statements, and period locks enforced at the data layer.</p>
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
-            <a class="btn btn-ghost max-sm:w-full max-sm:text-center" href="#inside">See capabilities</a>
-            <a class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Explore live demo&nbsp;&#8599;</a>
-          </div>
+            </svg>Basin</h1>
+        <p>One close across <em class="total">every entity.</em></p>
+      </div>
+      <div>
+        <p class="deck">Basin takes smaller finance teams from trial balance imports to three consolidated statements. Translate currencies, eliminate intercompany balances, post journals, and lock the period.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact">Book an assessment <span aria-hidden="true">&rarr;</span></a>
+          <a href="#inside">See capabilities <span aria-hidden="true">&darr;</span></a>
         </div>
       </div>
-
-      <figure class="mt-12 lg:mt-14">
-        <div class="focus-frame">
+    </div>
+    <figure>
+      <figcaption>
+          <span class="font-mono text-[0.7rem] text-ink-soft">Basin&rsquo;s consolidation view &middot; seeded demo data, not client data</span>
+          <a class="font-mono text-[0.74rem] text-burgundy no-underline transition-colors duration-150 hover:text-burgundy-deep hover:underline" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Explore live demo (no sign-up)&nbsp;&#8599;</a>
+        </figcaption>
+      <div class="focus-frame">
           <picture>
             <source media="(max-width: 640px)" srcset="/images/basin-consolidation-mobile.webp?v=3" width="900" height="756">
-            <img class="resolve block h-auto w-full rounded-md border border-line shadow-[0_24px_48px_-28px_color-mix(in_srgb,var(--color-ink)_45%,transparent)]" src="/images/basin-consolidation.webp?v=3" width="1600" height="1161" alt="Basin's Consolidation screen in light mode: five entities' revenue streams, translated to USD, converging into one consolidated total of 48,200 thousand net of intercompany, with KPI cards for consolidated revenue ($48.2M), intercompany eliminated ($2.4M across 4 trading relationships), entities reported (5 of 5, with 2 intercompany differences to clear) and gross before eliminations ($50.6M)." fetchpriority="high" decoding="async">
+            <img class="resolve block h-auto w-full border border-line" src="/images/basin-consolidation.webp?v=3" width="1600" height="1161" alt="Basin's Consolidation screen in light mode: five entities' revenue streams, translated to USD, converging into one consolidated total of 48,200 thousand net of intercompany, with KPI cards for consolidated revenue ($48.2M), intercompany eliminated ($2.4M across 4 trading relationships), entities reported (5 of 5, with 2 intercompany differences to clear) and gross before eliminations ($50.6M)." fetchpriority="high" decoding="async">
           </picture>
         </div>
-        <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-3 sm:px-[22px]">
-          <span class="font-mono text-[0.7rem] text-ink-soft">Basin&rsquo;s consolidation view &middot; seeded demo data, not client data</span>
-          <a class="font-mono text-[0.74rem] text-burgundy no-underline transition-colors duration-150 hover:text-burgundy-deep hover:underline" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Open the interactive demo (no sign-up)&nbsp;&#8599;</a>
-        </figcaption>
-      </figure>
-    </div>
+    </figure>
   </section>
 
   <!-- Why we built it -->

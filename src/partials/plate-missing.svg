@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="engraving" viewBox="0 0 520 450" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M20 342H500 M260 40V364 M50 70H470" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<g>
+<path d="M40 324h187l-22 11H18Z"/>
+<path d="M40 318h187l-22 11H18Z"/>
+<path d="M40 312h187l-22 11H18Z"/>
+<path d="M40 306h187l-22 11H18Z"/>
+<path d="M40 300h187l-22 11H18Z"/>
+<path d="M40 294h187l-22 11H18Z"/>
+<path d="M40 288h187l-22 11H18Z"/>
+<path d="M40 282h187l-22 11H18Z"/>
+<path d="M40 276h187l-22 11H18Z"/>
+<path d="M40 270h187l-22 11H18Z"/>
+<path d="M40 264h187l-22 11H18Z"/>
+<path d="M40 258h187l-22 11H18Z"/>
+<path d="M40 252h187l-22 11H18Z"/>
+<path d="M40 246h187l-22 11H18Z"/>
+<path d="M40 240h187l-22 11H18Z"/>
+<path d="M40 234h187l-22 11H18Z"/>
+<path d="M40 228h187l-22 11H18Z"/>
+<path d="M40 222h187l-22 11H18Z"/>
+<path d="M40 216h187l-22 11H18Z"/>
+<path d="M40 210h187l-22 11H18Z"/>
+<path d="M40 204h187l-22 11H18Z"/>
+<path d="M40 198h187l-22 11H18Z"/>
+<path d="M40 192h187l-22 11H18Z"/>
+<path d="M40 186h187l-22 11H18Z"/>
+<path d="M40 180h187l-22 11H18Z"/>
+<path d="M40 174h187l-22 11H18Z"/>
+<path d="M40 168h187l-22 11H18Z"/>
+<path d="M40 162h187l-22 11H18Z"/>
+<path d="M40 156h187l-22 11H18Z"/>
+<path d="M40 150h187l-22 11H18Z"/>
+<path d="M40 144h187l-22 11H18Z"/>
+<path d="M40 138h187l-22 11H18Z"/>
+<text x="124" y="370" text-anchor="middle">Debit</text>
+</g>
+<g class="plate-ink">
+<path d="M282 324h187l-22 11H260Z"/>
+<path d="M282 318h187l-22 11H260Z"/>
+<path d="M282 312h187l-22 11H260Z"/>
+<path d="M282 306h187l-22 11H260Z"/>
+<path d="M282 300h187l-22 11H260Z"/>
+<path d="M282 294h187l-22 11H260Z"/>
+<path d="M282 288h187l-22 11H260Z"/>
+<path d="M282 282h187l-22 11H260Z"/>
+<path d="M282 276h187l-22 11H260Z"/>
+<path d="M282 270h187l-22 11H260Z"/>
+<path d="M282 264h187l-22 11H260Z"/>
+<path d="M282 258h187l-22 11H260Z"/>
+<path d="M282 252h187l-22 11H260Z"/>
+<path d="M282 246h187l-22 11H260Z"/>
+<path d="M282 240h187l-22 11H260Z"/>
+<path d="M282 234h187l-22 11H260Z"/>
+<text x="355" y="370" text-anchor="middle">Credit</text>
+</g>
+<path d="M282 137h187l-22 11H260Z M260 148V239M469 137V229" stroke-dasharray="5 5"/>
+<text x="370" y="104" text-anchor="middle">Missing entry</text>
+<circle cx="260" cy="148" r="4" fill="currentColor" stroke="none"/>
+<path d="M20 393H500M20 398H500" stroke-width="2.5"/>
+</svg>

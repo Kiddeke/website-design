@@ -10,16 +10,22 @@
 <!-- include:navbar.html -->
 
 <main id="main">
-  <section class="py-24 lg:py-32">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <span class="eyebrow mb-5">404</span>
-      <h1 class="mb-5 max-w-[24ch] text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[1.12] tracking-[-0.015em]">Page not <em class="total">found.</em></h1>
-      <p class="mb-8 max-w-[46ch] text-[1.06rem] text-ink-soft">The page you requested does not exist or has moved. Use one of the starting points below to get back on track.</p>
-      <div class="flex flex-wrap gap-3.5">
-        <a class="btn btn-primary" href="/">Home</a>
-        <a class="btn btn-ghost" href="/consulting">Services</a>
-        <a class="btn btn-ghost" href="/blog">Blog</a>
+  <section class="edition missing-edition">
+    <div class="studio">
+      <div class="edition-copy">
+        <p class="practice">404 &middot; Page not found</p>
+        <h1>One page <em class="total">short.</em></h1>
+        <p class="deck">This page has moved or no longer exists. Pick up the trail from the homepage, services, or journal.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Home <span aria-hidden="true">&rarr;</span></a>
+          <a href="/consulting">Services</a>
+          <a href="/blog">Blog</a>
+        </div>
       </div>
+      <figure class="plate">
+        <!-- include:plate-missing.svg -->
+        <figcaption><span>Out of balance</span> Illustrative, not client data</figcaption>
+      </figure>
     </div>
   </section>
 </main>

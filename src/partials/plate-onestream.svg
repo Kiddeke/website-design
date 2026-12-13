@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="engraving" viewBox="0 0 520 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M78 129V342M260 23V475M442 129V342M50 326l210 110 210 -110M50 164l210 -110 210 110" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<defs>
+<pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M1 0v4" stroke-width="2.1"/>
+</pattern>
+<g id="cube-slice">
+<path d="M78 0l182 -96 182 96v44L260 140 78 44Z" class="plate-paper"/>
+<path d="M78 0l182 96 182 -96M260 96v44"/>
+<path d="M78 0l182 96v44L78 44Z" fill="url(#shade)"/>
+<path d="M93.2 52v-44l182 -96M426.8 52v-44l-182 -96" stroke-width=".8"/>
+<path d="M108.3 60v-44l182 -96M411.7 60v-44l-182 -96" stroke-width=".8"/>
+<path d="M123.5 68v-44l182 -96M396.5 68v-44l-182 -96" stroke-width=".8"/>
+<path d="M138.7 76v-44l182 -96M381.3 76v-44l-182 -96" stroke-width=".8"/>
+<path d="M153.8 84v-44l182 -96M366.2 84v-44l-182 -96" stroke-width=".8"/>
+<path d="M169 92v-44l182 -96M351 92v-44l-182 -96" stroke-width=".8"/>
+<path d="M184.2 100v-44l182 -96M335.8 100v-44l-182 -96" stroke-width=".8"/>
+<path d="M199.3 108v-44l182 -96M320.7 108v-44l-182 -96" stroke-width=".8"/>
+<path d="M214.5 116v-44l182 -96M305.5 116v-44l-182 -96" stroke-width=".8"/>
+<path d="M229.7 124v-44l182 -96M290.3 124v-44l-182 -96" stroke-width=".8"/>
+<path d="M244.8 132v-44l182 -96M275.2 132v-44l-182 -96" stroke-width=".8"/>
+<path d="M260 100l182 -96"/>
+<path d="M260 104l182 -96"/>
+<path d="M260 108l182 -96"/>
+<path d="M260 112l182 -96"/>
+<path d="M260 116l182 -96"/>
+<path d="M260 120l182 -96"/>
+<path d="M260 124l182 -96"/>
+<path d="M260 128l182 -96"/>
+<path d="M260 132l182 -96"/>
+<path d="M260 136l182 -96"/>
+</g>
+</defs>
+<g class="plate-ink">
+<use href="#cube-slice" x="0" y="320"/>
+</g>
+<use href="#cube-slice" x="0" y="225"/>
+<use href="#cube-slice" x="0" y="130"/>
+<path d="M260 130l83 -84h136M120 248l-55 -43H20M345 370l64 45h85" stroke-width="1"/>
+<circle cx="260" cy="130" r="4" fill="currentColor" stroke="none"/>
+<circle cx="120" cy="248" r="4" fill="currentColor" stroke="none"/>
+<circle cx="345" cy="370" r="4" fill="currentColor" stroke="none"/>
+<text x="477" y="39" text-anchor="end">Scenario</text>
+<text x="20" y="195" text-anchor="start">Entity</text>
+<text x="494" y="434" text-anchor="end">Account</text>
+</svg>

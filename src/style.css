@@ -1241,3 +1241,277 @@ header .btn-primary { background-color:var(--color-ink) }
   .experience { grid-column:auto }
   .close-hero ~ section.py-20 { padding-block:48px }
 }
+
+/* Interior editions. Inline plates inherit the ink and paper of each edition. */
+.measure { width:min(1072px, 100% - 48px); margin-inline:auto }
+.edition { border-bottom:1px solid var(--color-line) }
+.edition .studio { gap:4%; padding-block:clamp(40px,4vw,60px); grid-template-columns:1.04fr 1fr }
+.edition-copy { min-width:0 }
+.edition h1, .journal h1, .contact-edition h1, .policy h1, .report h1, .launch h1 {
+  margin:26px 0;
+  font:600 clamp(3rem,6.5vw,4.9rem)/1.03 var(--font-body);
+  letter-spacing:-.067em;
+}
+:is(.edition,.journal,.contact-edition,.report,.policy,.launch) .total, #contact-title em {
+  font:400 1.13em/1.05 var(--font-display);
+  letter-spacing:-.061em;
+  text-decoration-thickness:.023em;
+  text-underline-offset:.105em;
+}
+.edition h1 .total { display:block; margin-top:.05em }
+.deck { max-width:44ch; font-size:clamp(1rem,1.48vw,1.1rem); line-height:1.6; color:var(--color-ink-soft) }
+.edition-copy .hero-actions a+a, .launch .hero-actions a+a { color:var(--color-burgundy) }
+.plate, .print-grid, .portrait, .basin-edition .focus-frame {
+  background:radial-gradient(color-mix(in srgb,var(--color-ink-soft) 21%,transparent) .75px,transparent 1px) center / 16px 16px;
+}
+.plate { width:100%; max-width:520px; justify-self:center }
+.engraving { width:100%; height:auto; color:var(--color-burgundy); display:block }
+.plate-ink { color:var(--color-ink) }
+.plate-slate { color:var(--color-slate) }
+.plate-paper { fill:var(--color-paper) }
+.offer-first-chair .plate { --color-paper:var(--color-chair-gold) }
+.engraving text {
+  font:500 12px var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.075em;
+  fill:var(--color-ink);
+  stroke:var(--color-paper);
+  stroke-width:7;
+  paint-order:stroke;
+}
+.plate figcaption, .edition-index, .portrait figcaption, .summary-heading p, .scope-summary dt, .report figure, .provenance span {
+  font:500 .69rem/1.5 var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.plate figcaption, .basin-edition figcaption, .report figcaption, .summary-heading, .session p {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:4px 12px;
+}
+.plate figcaption {
+  background:var(--color-paper);
+  padding-top:10px;
+  border-top:1px solid var(--color-line);
+  font-size:clamp(.54rem,.8vw,.625rem);
+  color:var(--color-ink-soft);
+}
+.plate figcaption span, .edition-index a, .summary-heading p, .scope-summary dt, .provenance span { color:var(--color-burgundy) }
+.edition-index, .credentials, .provenance {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px 24px;
+  border-top:4px double var(--color-ink);
+  padding-block:22px;
+}
+.edition-index a { padding-block:5px }
+.edition-index a:hover, .policy nav a:hover { text-decoration:underline; text-underline-offset:4px }
+.credentials { font:400 .77rem/1.6 var(--font-mono); color:var(--color-ink-soft) }
+.credentials b { display:block; margin-bottom:5px; text-transform:uppercase; letter-spacing:.08em }
+.services-edition h1 { font-size:clamp(3.25rem,7.6vw,5.75rem) }
+.services-edition h1 .total { font-size:1.2em }
+.firms-edition h1 { font-size:clamp(3rem,6.1vw,4.65rem) }
+.cycle-edition .practice { margin-top:52px }
+.cycle-edition h1 { font-size:clamp(2.75rem,5.45vw,4.2rem); margin-bottom:32px }
+.cycle-edition h1 .total { font-size:.93em }
+.missing-edition .studio { padding-block:clamp(46px,7vw,96px) }
+.missing-edition h1 { font-size:clamp(3.2rem,7.8vw,6.2rem) }
+.edition ~ section:not(.on-dark) h2:not(.summary-heading h2), .basin-edition ~ section:not(.on-dark) h2, .archive-title {
+  font:600 clamp(1.9rem,3.35vw,2.7rem)/1.1 var(--font-body);
+  letter-spacing:-.044em;
+}
+.edition ~ section .ledger, .contact-body .ledger { background:transparent; padding-inline:0 }
+.edition ~ section .ledger-title, .contact-body .ledger-title { font:500 1.45rem/1.2 var(--font-display); letter-spacing:-.03em }
+
+/* Offer covers and terms */
+.offer-edition .practice::before { display:none }
+.offer-edition h1 { font-size:clamp(3rem,7.1vw,5.5rem) }
+.offer-sounding-line h1 { font-size:clamp(2.9rem,6.3vw,4.65rem) }
+.offer-taper h1, .offer-camber h1 { font-size:clamp(4rem,9vw,7rem) }
+.offer-edition h1 .total { margin-top:12px; font-size:clamp(2rem,4vw,3rem); line-height:1.12; letter-spacing:-.045em }
+.scope-summary { padding-top:42px }
+.summary-heading { border-bottom:2px solid; padding-bottom:15px }
+.summary-heading h2 { font-size:clamp(1.6rem,3vw,2.15rem); letter-spacing:-.04em }
+.scope-summary dl { display:grid; grid-template-columns:1fr 1fr; column-gap:5%; border-bottom:4px double }
+.scope-summary dl div { display:grid; grid-template-columns:28% 1fr; gap:12px; align-items:baseline; padding-block:17px; border-top:1px solid var(--color-line) }
+.scope-summary dd { font-size:.92rem; line-height:1.5 }
+.scope-summary dl div:last-child:nth-child(odd) { grid-column:1/-1; grid-template-columns:13.3% 1fr }
+
+/* Founder monograph */
+.profile-edition .studio { grid-template-columns:1.1fr 1fr; gap:7% }
+.profile-edition h1 { font-size:clamp(4rem,9.5vw,7.45rem); margin:18px 0 30px }
+.profile-edition h1 .total { font-size:1.08em; line-height:.9 }
+.profile-note { max-width:44ch; color:var(--color-ink-soft); margin-top:16px }
+.portrait { padding:0 8% 0 5% }
+.portrait img { filter:grayscale(1); mix-blend-mode:multiply; width:100%; aspect-ratio:4/5; object-fit:cover }
+.portrait .focus-frame { background:var(--color-paper); padding:14px }
+.portrait figcaption { background:var(--color-paper); padding:12px 14px 0; color:var(--color-ink-soft) }
+.provenance { padding-block:26px; gap:18px; display:grid; grid-template-columns:repeat(4,1fr) }
+.provenance li { font:500 clamp(1.4rem,2.5vw,2rem)/1.2 var(--font-display); letter-spacing:-.035em }
+.provenance li+li { border-left:1px solid var(--color-line); padding-left:12% }
+.provenance span { display:block; margin-bottom:8px }
+
+/* AI boundary and Basin launch */
+.ai-intro h1 { margin-bottom:24px; font-size:clamp(2.4rem,4.75vw,3.6rem) }
+.ai-intro h1 span { font-size:.94em; letter-spacing:-.045em }
+.ai-intro .total { text-decoration-thickness:.023em; text-underline-offset:.09em }
+.ai-copy .btn { padding:11px 15px; font-size:.84rem }
+.ai-copy .btn ~ a:last-child { font-size:.66rem; letter-spacing:.025em }
+.launch, .journal-name, .spotlight, .contact-edition, .report, .policy-body {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:28px 6%;
+  align-items:center;
+}
+.basin-edition { padding-block:clamp(36px,5vw,70px) }
+.launch { margin-bottom:42px }
+.launch h1 { display:flex; align-items:center; gap:.12em; font-size:clamp(5rem,10vw,7.8rem); margin:12px 0 }
+.launch h1 svg { width:.98em; margin-left:-.11em }
+.launch h1+p { font:400 clamp(1.7rem,3.15vw,2.45rem)/1.2 var(--font-display); letter-spacing:-.045em }
+.launch h1+p .total { font-size:inherit; letter-spacing:inherit }
+.basin-edition figcaption { border-top:4px double; padding-block:16px }
+.basin-edition .focus-frame::before, .basin-edition .focus-frame::after { border-color:var(--color-basin-blue) }
+.basin-edition + section { border-top:1px solid var(--color-line) }
+
+/* Index and journal */
+.journal-name { padding-block:42px 32px; grid-template-columns:1fr 32% }
+.journal-name h1 { font-size:clamp(4rem,9.9vw,7.8rem); margin:0 }
+.journal-name h1 .total { font-size:1em }
+.journal-name p { color:var(--color-ink-soft); font-size:.98rem }
+.journal .edition-index { padding-block:12px; border-bottom:1px solid var(--color-ink) }
+.spotlight { padding-block:36px; border-bottom:4px double; grid-template-columns:1.25fr 1fr }
+.spotlight h2 { font:500 clamp(2rem,4.15vw,3.18rem)/1.06 var(--font-display); margin:20px 0; letter-spacing:-.048em }
+.spotlight:hover h2 a { color:var(--color-burgundy) }
+.journal + #insights { padding-top:54px }
+.archive-title { padding-bottom:22px; border-bottom:2px solid }
+:is(#news-list,#insights-list) { border-block:0 double var(--color-ink); border-bottom-width:4px }
+:is(#news-list,#insights-list) article { padding-inline:0 }
+#insights-list h3 { font-size:1.5rem; letter-spacing:-.03em }
+#news-list h3 { font-size:1.3rem; letter-spacing:-.02em }
+
+/* Reading measure and policy */
+.article { font-size:1.06rem; line-height:1.72; overflow-wrap:anywhere }
+.article > header {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:baseline;
+  gap:20px;
+  border-bottom:4px double var(--color-ink);
+  margin-bottom:32px;
+  padding-bottom:24px;
+}
+.article > header > a { color:var(--color-burgundy) }
+.article > header p { margin:0 }
+.article > header p:first-of-type { display:flex; align-items:center; gap:20px; max-width:none }
+.article > header p:first-of-type::before { content:""; flex:1; border-top:4px double }
+.article > header h1, .article > header p:last-child { grid-column:1/-1 }
+.article > header h1 { margin:12px 0 6px; font:600 clamp(2.1rem,5.2vw,3.8rem)/1.06 var(--font-body); letter-spacing:-.058em }
+.article .lead { font-size:clamp(1.28rem,2.35vw,1.6rem); line-height:1.48; letter-spacing:-.02em }
+.article h2 { font-size:clamp(1.6rem,2.65vw,2rem); line-height:1.15; margin-top:1.75em; letter-spacing:-.03em }
+.article h3 { font:600 1.22rem/1.35 var(--font-body); letter-spacing:-.025em }
+.article blockquote, .article aside {
+  border:0;
+  border-block:4px double var(--color-burgundy);
+  padding:24px 0;
+  margin-block:2em;
+  font:400 clamp(1.25rem,2.3vw,1.52rem)/1.45 var(--font-display);
+  color:var(--color-ink);
+  letter-spacing:-.015em;
+}
+.article :is(blockquote,aside) p:last-child { margin-bottom:0 }
+.article .table-scroll { border:0; border-top:2px solid; border-bottom:4px double; border-radius:0; background:transparent }
+.article th { color:var(--color-burgundy); border-bottom:1px solid var(--color-ink) }
+.article td { padding-block:14px }
+.article > footer { border-top:4px double var(--color-ink) }
+.article > footer p { margin-bottom:0 }
+.policy { padding-block:clamp(36px,6vw,80px) }
+.policy-header { border-bottom:4px double; padding-bottom:32px }
+.policy-header > p:last-child { font-size:.95rem; color:var(--color-ink-soft) }
+.policy-body { grid-template-columns:1fr 2.4fr; align-items:start; margin-top:42px }
+.policy nav { display:grid; position:sticky; top:100px }
+.policy nav a { padding-block:10px; border-bottom:1px solid var(--color-line); color:var(--color-burgundy); font-size:.92rem }
+.policy .article h2:first-child { margin-top:0 }
+
+/* Working session and executive report */
+.contact-edition { padding-block:clamp(36px,5vw,68px); grid-template-columns:1.2fr 1fr }
+#contact-title em { color:inherit; display:block; text-decoration:underline double var(--color-burgundy) .025em }
+.session { border-top:2px solid; border-bottom:4px double }
+.session p { padding-block:12px; font:500 1.9rem/1.15 var(--font-display); letter-spacing:-.035em }
+.session li { display:flex; align-items:baseline; gap:5%; padding-block:14px; border-top:1px solid var(--color-line); font-size:.95rem }
+.session span { white-space:nowrap; font:500 .72rem/1.5 var(--font-mono); letter-spacing:.065em; color:var(--color-burgundy); text-transform:uppercase }
+.contact-edition:has(+ .contact-body #f-type [value="c2c"]:checked) .session { display:none }
+.contact-body { border-top:1px solid var(--color-line); padding-block:44px 72px }
+.contact-body aside { overflow-wrap:anywhere }
+.report { grid-template-columns:1fr 30%; padding-block:44px 38px }
+.report h1 { font-size:clamp(2.6rem,5.4vw,4.15rem); margin-block:16px 20px }
+.report h1 .total { font-size:1em }
+.report .deck { max-width:61ch; font-size:1rem }
+.report figure { border-block:1px solid; padding-block:12px; color:var(--color-ink-soft); font-size:.66rem }
+.report-plot { display:flex; gap:12px; align-items:center; margin-block:14px }
+.report-plot svg { min-width:0; flex:1; color:var(--color-line) }
+.report-plot strong { color:var(--color-burgundy); font:500 2rem/1 var(--font-mono); letter-spacing:-.07em }
+#ai-response-link:not(.hidden) { display:inline-block }
+#kpi-panel p:nth-child(2) { letter-spacing:-.055em; font-size:clamp(1.3rem,2.5vw,2rem) }
+
+@media (max-width:959px) {
+  .ai-intro, .launch, .contact-edition { grid-template-columns:1fr; max-width:620px; margin-inline:auto }
+  .launch .deck, .contact-edition #contact-lead { max-width:none }
+  .edition .hero-actions { gap:14px }
+  .report { grid-template-columns:1fr 34% }
+  .scope-summary dl { grid-template-columns:1fr }
+  .scope-summary dl div:last-child:nth-child(odd) { grid-template-columns:28% 1fr }
+  .policy-body { grid-template-columns:1fr }
+  .policy nav { position:static }
+  .journal-name { grid-template-columns:1fr 40% }
+}
+@media (max-width:760px) {
+  .edition .studio, .journal-name, .spotlight, .report { grid-template-columns:1fr; gap:24px }
+  .edition .studio { padding-block:38px 26px }
+  .edition h1, .contact-edition h1, .policy h1 { margin:20px 0 24px; font-size:clamp(2.45rem,12vw,4.2rem) }
+  .profile-edition h1, .missing-edition h1, .offer-taper h1, .offer-camber h1 { font-size:clamp(3rem,17vw,5.2rem) }
+  .services-edition h1 { font-size:clamp(3rem,14.3vw,4.5rem) }
+  .offer-sounding-line h1, .cycle-edition h1 { font-size:clamp(2.25rem,10.9vw,3.75rem) }
+  .cycle-edition .practice { margin-top:26px }
+  .plate, .print-grid { max-width:365px; margin-inline:auto }
+  .plate figcaption { font-size:clamp(.5rem,2.1vw,.6rem); letter-spacing:.045em; gap:6px }
+  .engraving text { font-size:14px }
+  .edition-index, .provenance { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px }
+  .edition-index { padding-block:14px }
+  .credentials { display:grid; gap:16px }
+  .credentials b { margin-bottom:0 }
+  .provenance li:nth-child(odd) { padding-left:0; border:none }
+  .provenance span { font-size:.62rem }
+  .portrait { max-width:380px; margin:auto }
+  .profile-note { font-size:.95rem }
+  .scope-summary dl div { font-size:.86rem }
+  .scope-summary dt { overflow-wrap:anywhere; font-size:.63rem }
+  .edition ~ section.py-20, .basin-edition ~ section.py-20, #news { padding-block:48px }
+  .journal-name { padding-block:28px; gap:14px }
+  .journal-name h1 { font-size:clamp(3.1rem,15.5vw,5rem) }
+  .journal .edition-index { grid-template-columns:1fr; gap:2px }
+  .spotlight { gap:14px }
+  .spotlight .print-grid { grid-row:1; width:100% }
+  .spotlight .engraving { max-height:180px }
+  .article > header { gap:14px; margin-bottom:24px }
+  .article > header > a, .article > header p:first-of-type { font-size:.63rem; letter-spacing:.04em }
+  .article > header p:first-of-type { gap:12px }
+  .article > header h1 { overflow-wrap:normal; hyphens:auto }
+  .article > header p:last-child { font-size:.68rem }
+  .article { font-size:1rem }
+  .report { padding-block:32px }
+  .report figure { border:none; padding:0 }
+  .report-plot { margin-block:7px }
+  .report-plot svg { max-width:240px }
+  .contact-body { padding-block:28px 46px }
+  .contact-edition { gap:0 }
+  .session { margin-top:24px }
+  .session li { font-size:.85rem; padding-block:9px }
+}
+@media print {
+  .article > header h1 { font-size:25pt }
+  .ai-intro { display:block }
+  .ai-intro .plate { display:none }
+}

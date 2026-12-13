@@ -21,16 +21,24 @@
 
 <main id="main">
   <!-- Compact header so form appears above the fold on phones -->
-  <section class="border-b border-line py-10 lg:py-14">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <span id="contact-eyebrow" class="eyebrow mb-4">Contact</span>
-      <h1 id="contact-title" class="mb-3.5 max-w-[22ch] text-[clamp(2.2rem,4.2vw,3.2rem)] leading-[1.12] tracking-[-0.015em]">Book an <em class="total">assessment.</em></h1>
+  <section class="contact-edition measure">
+    <div>
+      <span id="contact-eyebrow" class="practice">Contact</span>
+      <h1 id="contact-title">Book an <em class="total">assessment.</em></h1>
       <p id="contact-lead" class="max-w-[56ch] text-[1.02rem] text-ink-soft">Share what you are working on. Grant replies within one business day to schedule an introductory 45-minute working session.</p>
     </div>
+    <aside class="session" aria-label="Illustrative working session">
+      <p>45 minutes <span>Sample agenda</span></p>
+      <ol>
+        <li><span>00 &ndash; 10</span>Walk through your close calendar.</li>
+        <li><span>10 &ndash; 35</span>Trace one issue with Grant.</li>
+        <li><span>35 &ndash; 45</span>Agree on what to fix first.</li>
+      </ol>
+    </aside>
   </section>
 
   <!-- Form + direct contact ledger -->
-  <section class="py-14 lg:py-16">
+  <section class="contact-body">
     <div class="mx-auto grid max-w-[1120px] gap-12 px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
       <div>
         <form id="form" class="grid scroll-mt-24 gap-5 md:grid-cols-2" action="https://formspree.io/f/xgejqdlo" method="POST">
@@ -138,6 +146,15 @@
     </div>
   </section>
 </main>
+<!-- Preselect the role for direct referrals before the shared form initializer runs. -->
+<script>
+  if (location.hash === '#form' && document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && /^\/(partners|first-chair)(\.html)?\/?$/.test(from.pathname)) {
+      document.getElementById('f-type').value = 'c2c';
+    }
+  }
+</script>
 
 <!-- include:footer.html -->
 </body>

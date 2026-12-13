@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="engraving" viewBox="0 0 520 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M260 14V486 M22 245H498" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M160 284a100 100 0 1 1 200 0" stroke-width="2.7"/>
+<path d="M155 284a105 105 0 1 1 210 0"/>
+<path d="M150 284a110 110 0 1 1 220 0"/>
+<path d="M145 284a115 115 0 1 1 230 0"/>
+<path d="M140 284a120 120 0 1 1 240 0"/>
+<path d="M135 284a125 125 0 1 1 250 0"/>
+<path d="M130 284a130 130 0 1 1 260 0" stroke-width="2.7"/>
+<path d="M125 284a135 135 0 1 1 270 0"/>
+<path d="M120 284a140 140 0 1 1 280 0"/>
+<path d="M115 284a145 145 0 1 1 290 0"/>
+<path d="M110 284a150 150 0 1 1 300 0"/>
+<path d="M105 284a155 155 0 1 1 310 0"/>
+<path d="M100 284a160 160 0 1 1 320 0" stroke-width="2.7"/>
+<path d="M95 284a165 165 0 1 1 330 0"/>
+<path d="M90 284a170 170 0 1 1 340 0"/>
+<path d="M85 284a175 175 0 1 1 350 0"/>
+<path d="M80 284a180 180 0 1 1 360 0"/>
+<path d="M75 284a185 185 0 1 1 370 0"/>
+<path d="M70 284a190 190 0 1 1 380 0" stroke-width="2.7"/>
+<path d="M65 284a195 195 0 1 1 390 0"/>
+<path d="M60 284a200 200 0 1 1 400 0"/>
+<path d="M55 284a205 205 0 1 1 410 0"/>
+<path d="M50 284a210 210 0 1 1 420 0"/>
+<path d="M45 284a215 215 0 1 1 430 0"/>
+<path d="M40 284a220 220 0 1 1 440 0" stroke-width="2.7"/>
+<path d="M35 284a225 225 0 1 1 450 0"/>
+<path d="M30 284a230 230 0 1 1 460 0"/>
+<path d="M25 284a235 235 0 1 1 470 0"/>
+<g transform="translate(146 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(154.7 240.4) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(179.4 203.4) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(216.4 178.7) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 170) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(303.6 178.7) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(340.6 203.4) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(365.3 240.4) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(374 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(116 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(120.9 246.7) rotate(-75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(135.3 212) rotate(-60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(158.2 182.2) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(188 159.3) rotate(-30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(222.7 144.9) rotate(-15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 140) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(297.3 144.9) rotate(15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(332 159.3) rotate(30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(361.8 182.2) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(384.7 212) rotate(60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(399.1 246.7) rotate(75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(86 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(89.3 250.1) rotate(-78.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(99.2 217.4) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(115.3 187.3) rotate(-56.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(137 161) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(163.3 139.3) rotate(-33.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(193.4 123.2) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(226.1 113.3) rotate(-11.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 110) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(293.9 113.3) rotate(11.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(326.6 123.2) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(356.7 139.3) rotate(33.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(383 161) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404.7 187.3) rotate(56.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(420.8 217.4) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(430.7 250.1) rotate(78.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(434 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(56 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(58.5 252.1) rotate(-81)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(66 221) rotate(-72)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(78.2 191.4) rotate(-63)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(95 164.1) rotate(-54)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(115.8 139.8) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(140.1 119) rotate(-36)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(167.4 102.2) rotate(-27)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(197 90) rotate(-18)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(228.1 82.5) rotate(-9)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 80) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(291.9 82.5) rotate(9)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(323 90) rotate(18)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(352.6 102.2) rotate(27)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(379.9 119) rotate(36)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404.2 139.8) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(425 164.1) rotate(54)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(441.8 191.4) rotate(63)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(454 221) rotate(72)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(461.5 252.1) rotate(81)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(464 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(26 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(28 253.5) rotate(-82.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(34 223.4) rotate(-75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(43.8 194.5) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(57.4 167) rotate(-60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(74.4 141.5) rotate(-52.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(94.5 118.5) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(117.5 98.4) rotate(-37.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(143 81.4) rotate(-30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(170.5 67.8) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(199.4 58) rotate(-15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(229.5 52) rotate(-7.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 50) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(290.5 52) rotate(7.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(320.6 58) rotate(15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(349.5 67.8) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(377 81.4) rotate(30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(402.5 98.4) rotate(37.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(425.5 118.5) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(445.6 141.5) rotate(52.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(462.6 167) rotate(60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(476.2 194.5) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(486 223.4) rotate(75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(492 253.5) rotate(82.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(494 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<path d="M111 448L260 284l149 164M260 284V39" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M40 352H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 361H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 370H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 379H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 388H480" stroke-width=".8" opacity=".55"/>
+<circle cx="260" cy="284" r="58" class="plate-paper"/>
+<circle cx="260" cy="284" r="43"/>
+<circle cx="260" cy="284" r="44.75"/>
+<circle cx="260" cy="284" r="46.5"/>
+<circle cx="260" cy="284" r="48.25"/>
+<circle cx="260" cy="284" r="50"/>
+<circle cx="260" cy="284" r="51.75"/>
+<circle cx="260" cy="284" r="53.5"/>
+<circle cx="260" cy="284" r="55.25"/>
+<circle cx="260" cy="284" r="57"/>
+<path d="M235 252h14l5 34h32v11h-38Zm13 45h9l-5 20h-9Zm26 0h9l5 20h-9Z" fill="currentColor"/>
+<text x="260" y="443" text-anchor="middle">Lead architect</text>
+<path d="M260 345v75"/>
+</svg>

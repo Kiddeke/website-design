@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=26">
+    <link rel="stylesheet" href="/style.css?v=27">
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -74,24 +74,32 @@
 
 <main id="main">
   <!-- Compact header -->
-  <section class="border-b border-line py-10 lg:py-12">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <div class="flex flex-wrap items-baseline justify-between gap-4">
-        <div>
-          <span class="eyebrow mb-3">Dashboard demo &middot; sample figures</span>
-          <h1 class="text-[clamp(2rem,3.8vw,2.9rem)] leading-[1.12] tracking-[-0.015em]">Q3 FY2026 <em class="total">executive summary.</em></h1>
-        </div>
-        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">Mock data for illustration &middot; not client data</p>
-      </div>
-      <p class="mt-3 max-w-[64ch] text-[0.98rem] text-ink-soft">A sample layout of the executive cube views and close trackers we configure in OneStream: headline KPIs, reconciled operating expense by department, P&amp;L variance, flagged exceptions, and Q3 close status on one workspace.</p>
+  <section class="report measure">
+    <div>
+      <p class="practice">Dashboard demo &middot; Q3 FY2026</p>
+      <h1>Executive <em class="total">summary.</em></h1>
+      <p class="deck">Explore a sample OneStream report. Compare actuals to budget, review exceptions, or ask a question about the quarter.</p>
     </div>
+    <figure>
+      <figcaption>Close progress <span>Day 8 of 12</span></figcaption>
+      <div class="report-plot" role="img" aria-label="22 of 28 tasks complete">
+        <svg viewBox="0 0 277 54" aria-hidden="true">
+          <g stroke-width="54" stroke-dasharray="7 3" stroke="currentColor">
+            <path d="M0 27H277"/>
+            <path class="text-burgundy" d="M0 27H217"/>
+          </g>
+        </svg>
+        <strong>79%</strong>
+      </div>
+      <p>Illustrative figures, not client data</p>
+    </figure>
   </section>
 
-  <!-- Unified workspace framed in Full Clear focus brackets -->
-  <section class="py-10 lg:py-12">
+  <!-- Executive reporting workspace -->
+  <section class="pb-10 lg:pb-12">
     <div class="mx-auto max-w-[1120px] px-4 sm:px-6">
-      <div class="focus-frame">
-        <div class="overflow-hidden rounded-md border border-line bg-card shadow-[0_18px_40px_-24px_color-mix(in_srgb,var(--color-ink)_25%,transparent)]">
+      <div class="border-y-4 border-double border-ink">
+        <div class="overflow-hidden bg-card">
 
           <!-- Working workspace section bar -->
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-paper px-4 py-3.5 sm:px-6">
@@ -329,7 +337,7 @@
               <div class="rounded-sm border border-line bg-card p-4 text-sm">
                 <p id="ai-response-question" class="font-mono text-[0.72rem] uppercase tracking-[0.06em] text-ink"></p>
                 <p id="ai-response-text" class="mt-2 text-ink-soft"></p>
-                <a id="ai-response-link" class="mt-3 hidden inline-block font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="#pnl-panel"></a>
+                <a id="ai-response-link" class="mt-3 hidden font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="#pnl-panel"></a>
               </div>
             </div>
           </div>
