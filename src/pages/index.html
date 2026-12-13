@@ -44,54 +44,35 @@
 
 <main id="main">
   <section class="close-hero" aria-labelledby="close-heading">
-    <div class="mx-auto max-w-[1120px] px-6">
-      <p class="practice">Independent OneStream consulting</p>
-      <h1 id="close-heading">Many entities. <span>One close.</span></h1>
-      <p class="intro">Full Clear helps finance teams implement OneStream, speed up consolidation, and get stalled projects back on track.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/contact">Book an assessment <span aria-hidden="true">&rarr;</span></a>
-        <a href="#services">Explore services <span aria-hidden="true">&darr;</span></a>
+    <div class="studio">
+      <div class="studio-copy">
+        <p class="practice">Independent OneStream consulting</p>
+        <h1 id="close-heading">Many entities.<span>One close.</span></h1>
+        <p class="intro">Full Clear helps finance teams implement OneStream, speed up consolidation, and get stalled projects back on track.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact">Book an assessment <span aria-hidden="true">&rarr;</span></a>
+          <a href="#services">Explore services <span aria-hidden="true">&darr;</span></a>
+        </div>
       </div>
+      <figure class="study">
+        <img src="/images/close-study.svg" width="544" height="610" fetchpriority="high" alt="Individual ledgers converge into a single group result.">
+        <figcaption>
+          <span>Local ledgers</span>
+          <span>Eliminations</span>
+          <span>Group close</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="convergence">
-      <div class="strand-field">
-        <img src="/images/consolidation.svg" alt="" fetchpriority="high">
-      </div>
-      <figcaption><span>Local ledgers</span><span>Consolidated results</span></figcaption>
-    </figure>
   </section>
 
-  <!-- Lede and close calendar -->
-  <section class="border-b border-line py-20">
+  <section class="architect">
     <div class="mx-auto max-w-[1120px] px-6">
-      <div class="sheet">
-        <div class="flex items-center gap-3.5 lg:block">
-          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 flex-none rounded-full object-cover lg:mb-3" width="96" height="96" decoding="async">
-          <div>
-            <p class="font-display text-[1.02rem] font-semibold leading-tight"><a class="text-ink no-underline hover:text-burgundy" href="/about">Grant Deker</a></p>
-            <p class="mt-1 font-mono text-[0.7rem] leading-[1.5] text-ink-soft">OneStream Solution Architect</p>
-          </div>
-        </div>
-        <div>
-          <p class="max-w-[39ch] font-display text-[clamp(1.5rem,3vw,2.15rem)] leading-[1.25] tracking-[-0.01em] text-ink">Grant Deker leads every engagement. He’s delivered OneStream projects in banking, government contracting, retail, and transportation.</p>
-          <p class="mt-5 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Capital One &middot; GDIT &middot; Mattress Firm &middot; Penske</p>
-        </div>
-      </div>
-
-      <div class="sheet mt-14 lg:mt-[72px]" aria-hidden="true">
-        <div class="sheet-label !pt-[11px]">
-          Close calendar
-          <span class="mt-2 block normal-case tracking-normal text-ink-soft">Illustrative, not client data</span>
-        </div>
-        <div class="cal">
-          <span class="cal-day">Workstream</span><span class="cal-day">Day 1</span><span class="cal-day">Day 2</span><span class="cal-day">Day 3</span>
-          <span class="cal-task">Data loads &amp; validation</span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span><span class="cal-cell"></span>
-          <span class="cal-task">FX translation</span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span>
-          <span class="cal-task">Intercompany eliminations</span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span>
-          <span class="cal-task">Consolidation &amp; review</span><span class="cal-cell"></span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span>
-          <span class="cal-task cal-last">Management reporting</span><span class="cal-cell cal-last"></span><span class="cal-cell cal-last"></span><span class="cal-cell cal-last"><i class="cal-bar cal-bar-final"></i></span>
-        </div>
-      </div>
+      <a href="/about">
+        <img src="/images/grant-deker-480.jpg" width="76" height="76" alt="">
+        <span><strong>Grant Deker</strong>OneStream Solution Architect</span>
+      </a>
+      <p>Grant leads every engagement. His OneStream work spans banking, government contracting, retail, and transportation.</p>
+      <p class="experience"><span>Capital One</span><span>GDIT</span><span>Mattress Firm</span><span>Penske</span></p>
     </div>
   </section>
 
@@ -100,7 +81,7 @@
     <div class="sheet mx-auto max-w-[1120px] px-6">
       <p class="sheet-label">Services</p>
       <div>
-        <h2 class="mb-3.5 max-w-[24ch] text-[clamp(1.7rem,3vw,2.3rem)]">OneStream delivery and support.</h2>
+        <h2 class="mb-3.5 max-w-[24ch] text-[clamp(1.7rem,3vw,2.3rem)]">Where does your team need help?</h2>
         <p class="mb-10 max-w-[56ch] text-ink-soft">Every project is scoped to your close calendar, your data model, and the team that has to own it after go-live.</p>
         <div class="border-t-2 border-ink">
           <div class="grid grid-cols-1 items-baseline gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,230px)_minmax(0,1fr)_auto] md:gap-8 md:py-7">
@@ -128,6 +109,26 @@
     </div>
   </section>
 
+  <!-- Close calendar -->
+  <section class="calendar-section">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="sheet" aria-hidden="true">
+        <div class="sheet-label !pt-[11px]">
+          Close calendar
+          <span class="mt-2 block normal-case tracking-normal text-ink-soft">Illustrative, not client data</span>
+        </div>
+        <div class="cal">
+          <span class="cal-day">Workstream</span><span class="cal-day">Day 1</span><span class="cal-day">Day 2</span><span class="cal-day">Day 3</span>
+          <span class="cal-task">Data loads &amp; validation</span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span><span class="cal-cell"></span>
+          <span class="cal-task">FX translation</span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span>
+          <span class="cal-task">Intercompany eliminations</span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span><span class="cal-cell"></span>
+          <span class="cal-task">Consolidation &amp; review</span><span class="cal-cell"></span><span class="cal-cell"></span><span class="cal-cell"><i class="cal-bar"></i></span>
+          <span class="cal-task cal-last">Management reporting</span><span class="cal-cell cal-last"></span><span class="cal-cell cal-last"></span><span class="cal-cell cal-last"><i class="cal-bar cal-bar-final"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Fixed-scope engagement index -->
   <section id="offers" class="border-t border-line py-20">
     <div class="sheet mx-auto max-w-[1120px] px-6">
@@ -135,8 +136,8 @@
       <div>
         <div class="mb-9 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div class="max-w-[52ch]">
-            <h2 class="mb-3.5 text-[clamp(1.7rem,3vw,2.3rem)]">Fixed-scope work for familiar problems.</h2>
-            <p class="text-ink-soft">A few OneStream problems come up often enough that we scope them up front with clear deliverables.</p>
+            <h2 class="mb-3.5 text-[clamp(1.7rem,3vw,2.3rem)]">Five focused engagements.</h2>
+            <p class="text-ink-soft">Choose a starting point based on the problem you need to solve.</p>
           </div>
           <a class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-burgundy no-underline hover:underline md:whitespace-nowrap" href="/consulting#offers">All offers &rarr;</a>
         </div>
@@ -181,8 +182,8 @@
     <div class="sheet mx-auto max-w-[1120px] px-6">
       <p class="sheet-label">In-house software</p>
       <div>
-        <h2 class="mb-4 max-w-[26ch] text-[clamp(1.7rem,3vw,2.3rem)]">Basin, our consolidation software.</h2>
-        <p class="mb-6 max-w-[60ch] text-ink-soft">For smaller groups managing several entities, Basin takes you from trial balance imports through currency translation and intercompany eliminations to three reconciled statements.</p>
+        <h2 class="mb-4 max-w-[26ch] text-[clamp(1.7rem,3vw,2.3rem)]">Basin for smaller finance teams.</h2>
+        <p class="mb-6 max-w-[60ch] text-ink-soft">Basin takes multi-entity groups from trial balance imports through currency translation and intercompany eliminations to three reconciled statements.</p>
         <a href="/basin" class="product-view"><picture><source media="(max-width:640px)" srcset="/images/basin-consolidation-mobile.webp?v=3" width="900" height="756"><img loading="lazy" src="/images/basin-consolidation.webp?v=3" width="1600" height="1161" alt="Explore Basin’s consolidation view with five entities reporting into a single total"></picture></a>
         <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
           <a class="btn btn-ghost inline-flex items-center justify-center gap-2.5" href="https://github.com/Kiddeke/website-design/releases/download/basin-desktop-v0.1.0/Basin-Setup-0.1.0.exe">
