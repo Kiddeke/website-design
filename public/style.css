@@ -30,11 +30,11 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --color-paper: #FAF8F5;
+    --color-paper: #FBF8F1;
     --color-card: #FFFFFF;
     --color-ink: #1C171A;
     --color-ink-soft: #4E4549;
-    --color-burgundy: #7A1F31;
+    --color-burgundy: #841D36;
     --color-burgundy-deep: #5C1624;
     --color-slate: #3E5C76;
     --color-line: #E5DFD7;
@@ -45,7 +45,7 @@
     --color-ondark-muted: #C9C2C5;
     --color-burgundy-lift: #8E2A3E;
     --color-success-tint: #E8F2EC;
-    --color-basin-teal: #0A766D;
+    --color-basin-blue: #195EA0;
     --color-sounding-paper: #E6F5F4;
     --color-sounding-ink: #0D3037;
     --color-sounding-teal: #075B62;
@@ -452,9 +452,6 @@
   .h-\[68px\] {
     height: 68px;
   }
-  .h-\[240px\] {
-    height: 240px;
-  }
   .h-auto {
     height: auto;
   }
@@ -526,6 +523,9 @@
   }
   .max-w-\[30ch\] {
     max-width: 30ch;
+  }
+  .max-w-\[39ch\] {
+    max-width: 39ch;
   }
   .max-w-\[44ch\] {
     max-width: 44ch;
@@ -822,13 +822,13 @@
     border-color: var(--color-burgundy);
   }
   .border-burgundy\/40 {
-    border-color: color-mix(in srgb, #7A1F31 40%, transparent);
+    border-color: color-mix(in srgb, #841D36 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-burgundy) 40%, transparent);
     }
   }
   .border-burgundy\/50 {
-    border-color: color-mix(in srgb, #7A1F31 50%, transparent);
+    border-color: color-mix(in srgb, #841D36 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-burgundy) 50%, transparent);
     }
@@ -878,9 +878,6 @@
   .bg-card {
     background-color: var(--color-card);
   }
-  .bg-chair-gold {
-    background-color: var(--color-chair-gold);
-  }
   .bg-ink {
     background-color: var(--color-ink);
   }
@@ -894,19 +891,19 @@
     background-color: var(--color-paper);
   }
   .bg-paper\/60 {
-    background-color: color-mix(in srgb, #FAF8F5 60%, transparent);
+    background-color: color-mix(in srgb, #FBF8F1 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-paper) 60%, transparent);
     }
   }
   .bg-paper\/92 {
-    background-color: color-mix(in srgb, #FAF8F5 92%, transparent);
+    background-color: color-mix(in srgb, #FBF8F1 92%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-paper) 92%, transparent);
     }
   }
   .bg-paper\/95 {
-    background-color: color-mix(in srgb, #FAF8F5 95%, transparent);
+    background-color: color-mix(in srgb, #FBF8F1 95%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-paper) 95%, transparent);
     }
@@ -929,9 +926,6 @@
   .fill-ink {
     fill: var(--color-ink);
   }
-  .fill-ondark {
-    fill: var(--color-ondark);
-  }
   .fill-paper {
     fill: var(--color-paper);
   }
@@ -952,9 +946,6 @@
   }
   .stroke-ink-soft {
     stroke: var(--color-ink-soft);
-  }
-  .stroke-ondark {
-    stroke: var(--color-ondark);
   }
   .stroke-slate {
     stroke: var(--color-slate);
@@ -1287,9 +1278,6 @@
   .text-\[clamp\(2\.4rem\,4\.6vw\,3\.6rem\)\] {
     font-size: clamp(2.4rem, 4.6vw, 3.6rem);
   }
-  .text-\[clamp\(2\.6rem\,8\.6vw\,6\.2rem\)\] {
-    font-size: clamp(2.6rem, 8.6vw, 6.2rem);
-  }
   .text-\[clamp\(2\.35rem\,4\.5vw\,3\.5rem\)\] {
     font-size: clamp(2.35rem, 4.5vw, 3.5rem);
   }
@@ -1298,10 +1286,6 @@
   }
   .text-\[clamp\(2rem\,4\.6vw\,3\.4rem\)\] {
     font-size: clamp(2rem, 4.6vw, 3.4rem);
-  }
-  .leading-\[1\.02\] {
-    --tw-leading: 1.02;
-    line-height: 1.02;
   }
   .leading-\[1\.5\] {
     --tw-leading: 1.5;
@@ -1367,10 +1351,6 @@
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
   }
-  .tracking-\[-0\.03em\] {
-    --tw-tracking: -0.03em;
-    letter-spacing: -0.03em;
-  }
   .tracking-\[-0\.015em\] {
     --tw-tracking: -0.015em;
     letter-spacing: -0.015em;
@@ -1406,8 +1386,8 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
-  .text-basin-teal {
-    color: var(--color-basin-teal);
+  .text-basin-blue {
+    color: var(--color-basin-blue);
   }
   .text-burgundy {
     color: var(--color-burgundy);
@@ -1529,7 +1509,7 @@
       border-color: var(--color-burgundy);
     }
     .hover\:border-burgundy\/60:hover {
-      border-color: color-mix(in srgb, #7A1F31 60%, transparent);
+      border-color: color-mix(in srgb, #841D36 60%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:border-burgundy\/60:hover {
@@ -1571,9 +1551,6 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:h-\[340px\] {
-      height: 340px;
-    }
     .sm\:flex-row {
       flex-direction: row;
     }
@@ -1743,14 +1720,8 @@
     .lg\:mt-0 {
       margin-top: 0px;
     }
-    .lg\:mt-2 {
-      margin-top: calc(var(--spacing) * 2);
-    }
     .lg\:mt-14 {
       margin-top: calc(var(--spacing) * 14);
-    }
-    .lg\:mt-20 {
-      margin-top: calc(var(--spacing) * 20);
     }
     .lg\:mt-\[72px\] {
       margin-top: 72px;
@@ -1778,9 +1749,6 @@
     }
     .lg\:table-row-group {
       display: table-row-group;
-    }
-    .lg\:h-\[470px\] {
-      height: 470px;
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1869,9 +1837,6 @@
     .lg\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
     }
-    .lg\:pt-9 {
-      padding-top: calc(var(--spacing) * 9);
-    }
     .lg\:pt-\[84px\] {
       padding-top: 84px;
     }
@@ -1912,7 +1877,7 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: color-mix(in srgb, #7A1F31 16%, transparent);
+    background: color-mix(in srgb, #841D36 16%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background: color-mix(in srgb, var(--color-burgundy) 16%, transparent);
     }
@@ -2499,7 +2464,7 @@
   }
   .cons-step-accent {
     border-color: var(--color-burgundy-lift);
-    background: color-mix(in srgb, #7A1F31 28%, transparent);
+    background: color-mix(in srgb, #841D36 28%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background: color-mix(in srgb, var(--color-burgundy) 28%, transparent);
     }
@@ -2775,7 +2740,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, #7A1F31 45%, transparent);
+    text-decoration-color: color-mix(in srgb, #841D36 45%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       text-decoration-color: color-mix(in srgb, var(--color-burgundy) 45%, transparent);
     }
@@ -2819,6 +2784,180 @@
     font-family: var(--font-mono);
     font-size: 0.75em;
     word-break: break-all;
+  }
+}
+.close-hero {
+  text-align: center;
+  padding-top: clamp(56px,6vw,108px);
+  border-bottom: 1px solid var(--color-line);
+}
+.practice, .convergence figcaption {
+  font: 500 .72rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.practice {
+  color: var(--color-burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.practice::before,.practice::after {
+  content: "";
+  height: 1px;
+  width: 38px;
+  background: currentColor;
+}
+.close-hero h1 {
+  margin: 22px 0 16px;
+  font-size: clamp(3.25rem,7.1vw,6.65rem);
+  line-height: 1.07;
+  letter-spacing: -.06em;
+  font-weight: 400;
+}
+.close-hero h1 span {
+  color: var(--color-burgundy);
+  white-space: nowrap;
+}
+.intro {
+  max-width: 54ch;
+  margin: auto;
+  color: var(--color-ink-soft);
+  font-size: clamp(1rem,1.4vw,1.15rem);
+  text-wrap: balance;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  margin-top: 28px;
+}
+.hero-actions a {
+  font-size: .92rem;
+  font-weight: 600;
+}
+.hero-actions a + a:hover {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.hero-actions span {
+  margin-left: 8px;
+}
+.convergence {
+  margin-top: -22px;
+  pointer-events: none;
+}
+.strand-field {
+  position: relative;
+}
+.convergence img {
+  width: 100%;
+  height: clamp(230px,22vw,400px);
+  display: block;
+}
+.strand-field::after {
+  position: absolute;
+  content: "";
+  top: 50.385%;
+  left: 75.69%;
+  transform: translate(-50%,-50%);
+  background: var(--color-burgundy);
+  border: 3px solid var(--color-paper);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-burgundy);
+}
+.convergence figcaption {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 24px 24px;
+  text-align: left;
+  font-size: .66rem;
+  color: var(--color-ink-soft);
+}
+.convergence figcaption span:last-child {
+  text-align: right;
+  color: var(--color-burgundy);
+}
+.offer-row {
+  border-top: 1px solid var(--color-line);
+  padding-inline: 0;
+  transition: background-color .2s;
+}
+.offer-row:first-child {
+  border-top: 2px solid var(--color-ink);
+}
+.offer-row:last-child {
+  border-bottom: 3px double var(--color-ink);
+}
+.offer-row:hover {
+  background-color: #f4eee6;
+}
+.offer-row svg :is(path,rect):last-child {
+  fill: var(--color-burgundy);
+}
+.product-view {
+  display: block;
+  max-width: 680px;
+  border: 1px solid var(--color-line);
+  margin: 0 0 32px;
+}
+.product-view:hover {
+  border-color: var(--color-burgundy);
+}
+@media (max-width:700px) {
+  .close-hero h1 {
+    font-size: clamp(2.75rem,13.5vw,4.8rem);
+  }
+  .close-hero h1 span {
+    display: block;
+  }
+  .practice {
+    font-size: .62rem;
+    letter-spacing: .08em;
+    gap: 8px;
+  }
+  .practice::before,.practice::after {
+    width: 16px;
+  }
+  .hero-actions {
+    column-gap: 18px;
+  }
+  .hero-actions a {
+    font-size: .84rem;
+  }
+  .hero-actions .btn {
+    padding: 11px 14px;
+  }
+  .hero-actions span {
+    margin-left: 3px;
+  }
+  .convergence {
+    margin-top: 20px;
+  }
+  .convergence img {
+    height: clamp(145px,34vw,220px);
+  }
+  .convergence figcaption {
+    font-size: .6rem;
+    letter-spacing: .06em;
+    padding: 12px 20px 20px;
+    gap: 12px;
+  }
+  .strand-field::after {
+    width: 11px;
+    height: 11px;
+    border-width: 2px;
+  }
+  .close-hero ~ section.py-20 {
+    padding-block: 48px;
   }
 }
 @property --tw-rotate-x {
