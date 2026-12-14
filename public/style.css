@@ -437,6 +437,9 @@
   .h-7 {
     height: calc(var(--spacing) * 7);
   }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
   .h-9 {
     height: calc(var(--spacing) * 9);
   }
@@ -469,6 +472,9 @@
   }
   .w-7 {
     width: calc(var(--spacing) * 7);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
   }
   .w-9 {
     width: calc(var(--spacing) * 9);
@@ -775,6 +781,10 @@
     border-top-style: var(--tw-border-style);
     border-top-width: 2px;
   }
+  .border-t-\[3px\] {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 3px;
+  }
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
@@ -845,6 +855,21 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-success) 40%, transparent);
     }
+  }
+  .border-t-camber-bronze {
+    border-top-color: var(--color-camber-bronze);
+  }
+  .border-t-chair-gold {
+    border-top-color: var(--color-chair-gold);
+  }
+  .border-t-rulewright-violet {
+    border-top-color: var(--color-rulewright-violet);
+  }
+  .border-t-sounding-teal {
+    border-top-color: var(--color-sounding-teal);
+  }
+  .border-t-taper-plum {
+    border-top-color: var(--color-taper-plum);
   }
   .bg-burgundy {
     background-color: var(--color-burgundy);
@@ -936,6 +961,9 @@
   .p-4 {
     padding: calc(var(--spacing) * 4);
   }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
   .\!px-3 {
     padding-inline: calc(var(--spacing) * 3) !important;
   }
@@ -1022,6 +1050,9 @@
   }
   .pt-2\.5 {
     padding-top: calc(var(--spacing) * 2.5);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
   }
   .pt-5 {
     padding-top: calc(var(--spacing) * 5);
@@ -1185,6 +1216,9 @@
   .text-\[1\.3rem\] {
     font-size: 1.3rem;
   }
+  .text-\[1\.4rem\] {
+    font-size: 1.4rem;
+  }
   .text-\[1\.05rem\] {
     font-size: 1.05rem;
   }
@@ -1246,6 +1280,10 @@
   .leading-\[1\.15\] {
     --tw-leading: 1.15;
     line-height: 1.15;
+  }
+  .leading-\[1\.55\] {
+    --tw-leading: 1.55;
+    line-height: 1.55;
   }
   .leading-none {
     --tw-leading: 1;
@@ -1411,6 +1449,9 @@
     .group-hover\:underline:is(:where(.group):hover *) {
       text-decoration-line: underline;
     }
+    .hover\:border-ink:hover {
+      border-color: var(--color-ink);
+    }
     .hover\:bg-card\/70:hover {
       background-color: color-mix(in srgb, #FFFFFF 70%, transparent);
     }
@@ -1516,8 +1557,8 @@
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .md\:grid-cols-\[36px_176px_minmax\(0\,1fr\)_auto\] {
-      grid-template-columns: 36px 176px minmax(0,1fr) auto;
+    .md\:grid-cols-\[36px_245px_minmax\(0\,1fr\)_auto\] {
+      grid-template-columns: 36px 245px minmax(0,1fr) auto;
     }
     .md\:grid-cols-\[72px_230px_1fr\] {
       grid-template-columns: 72px 230px 1fr;
@@ -1531,11 +1572,11 @@
     .md\:grid-cols-\[220px_1fr\] {
       grid-template-columns: 220px 1fr;
     }
-    .md\:grid-cols-\[220px_1fr_auto\] {
-      grid-template-columns: 220px 1fr auto;
-    }
     .md\:grid-cols-\[240px_1fr\] {
       grid-template-columns: 240px 1fr;
+    }
+    .md\:grid-cols-\[260px_1fr_auto\] {
+      grid-template-columns: 260px 1fr auto;
     }
     .md\:grid-cols-\[minmax\(0\,1fr\)_minmax\(0\,0\.8fr\)\] {
       grid-template-columns: minmax(0,1fr) minmax(0,0.8fr);
@@ -1690,6 +1731,9 @@
     }
     .lg\:py-16 {
       padding-block: calc(var(--spacing) * 16);
+    }
+    .lg\:py-20 {
+      padding-block: calc(var(--spacing) * 20);
     }
     .lg\:pt-8 {
       padding-top: calc(var(--spacing) * 8);
@@ -3408,21 +3452,21 @@ header .btn-primary {
   font: 500 1.45rem/1.2 var(--font-display);
   letter-spacing: -.03em;
 }
+.services-catalog {
+  background: #f2eee6;
+}
 .offer-edition .practice::before {
   display: none;
 }
 .offer-edition h1 {
-  font-size: clamp(3rem,7.1vw,5.5rem);
+  font-size: clamp(2.6rem,5.2vw,4.2rem);
 }
-.offer-sounding-line h1 {
-  font-size: clamp(2.9rem,6.3vw,4.65rem);
-}
-.offer-taper h1, .offer-camber h1 {
-  font-size: clamp(4rem,9vw,7rem);
+.offer-taper h1 {
+  font-size: clamp(2.4rem,4.7vw,3.85rem);
 }
 .offer-edition h1 .total {
   margin-top: 12px;
-  font-size: clamp(2rem,4vw,3rem);
+  font-size: clamp(1.85rem,3.6vw,2.8rem);
   line-height: 1.12;
   letter-spacing: -.045em;
 }
@@ -3874,14 +3918,14 @@ header .btn-primary {
     margin: 20px 0 24px;
     font-size: clamp(2.45rem,12vw,4.2rem);
   }
-  .profile-edition h1, .missing-edition h1, .offer-taper h1, .offer-camber h1 {
+  .profile-edition h1, .missing-edition h1 {
     font-size: clamp(3rem,17vw,5.2rem);
   }
   .services-edition h1 {
     font-size: clamp(3rem,14.3vw,4.5rem);
   }
-  .offer-sounding-line h1, .cycle-edition h1 {
-    font-size: clamp(2.25rem,10.9vw,3.75rem);
+  .offer-edition h1, .cycle-edition h1 {
+    font-size: clamp(2.15rem,9.8vw,3.5rem);
   }
   .cycle-edition .practice {
     margin-top: 26px;

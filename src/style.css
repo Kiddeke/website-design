@@ -1326,12 +1326,14 @@ header .btn-primary { background-color:var(--color-ink) }
 .edition ~ section .ledger, .contact-body .ledger { background:transparent; padding-inline:0 }
 .edition ~ section .ledger-title, .contact-body .ledger-title { font:500 1.45rem/1.2 var(--font-display); letter-spacing:-.03em }
 
+/* Services fixed-scope catalog band */
+.services-catalog { background:#f2eee6 }
+
 /* Offer covers and terms */
 .offer-edition .practice::before { display:none }
-.offer-edition h1 { font-size:clamp(3rem,7.1vw,5.5rem) }
-.offer-sounding-line h1 { font-size:clamp(2.9rem,6.3vw,4.65rem) }
-.offer-taper h1, .offer-camber h1 { font-size:clamp(4rem,9vw,7rem) }
-.offer-edition h1 .total { margin-top:12px; font-size:clamp(2rem,4vw,3rem); line-height:1.12; letter-spacing:-.045em }
+.offer-edition h1 { font-size:clamp(2.6rem,5.2vw,4.2rem) }
+.offer-taper h1 { font-size:clamp(2.4rem,4.7vw,3.85rem) }
+.offer-edition h1 .total { margin-top:12px; font-size:clamp(1.85rem,3.6vw,2.8rem); line-height:1.12; letter-spacing:-.045em }
 .scope-summary { padding-top:42px }
 .summary-heading { border-bottom:2px solid; padding-bottom:15px }
 .summary-heading h2 { font-size:clamp(1.6rem,3vw,2.15rem); letter-spacing:-.04em }
@@ -1471,9 +1473,9 @@ header .btn-primary { background-color:var(--color-ink) }
   .edition .studio, .journal-name, .spotlight, .report { grid-template-columns:1fr; gap:24px }
   .edition .studio { padding-block:38px 26px }
   .edition h1, .contact-edition h1, .policy h1 { margin:20px 0 24px; font-size:clamp(2.45rem,12vw,4.2rem) }
-  .profile-edition h1, .missing-edition h1, .offer-taper h1, .offer-camber h1 { font-size:clamp(3rem,17vw,5.2rem) }
+  .profile-edition h1, .missing-edition h1 { font-size:clamp(3rem,17vw,5.2rem) }
   .services-edition h1 { font-size:clamp(3rem,14.3vw,4.5rem) }
-  .offer-sounding-line h1, .cycle-edition h1 { font-size:clamp(2.25rem,10.9vw,3.75rem) }
+  .offer-edition h1, .cycle-edition h1 { font-size:clamp(2.15rem,9.8vw,3.5rem) }
   .cycle-edition .practice { margin-top:26px }
   .plate, .print-grid { max-width:365px; margin-inline:auto }
   .plate figcaption { font-size:clamp(.5rem,2.1vw,.6rem); letter-spacing:.045em; gap:6px }
