@@ -2,6 +2,26 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "Riveron acquires OneStream partner Nova Advisory",
+      "date": "2026-12-15",
+      "page": "blogpost22",
+      "category": "Industry news",
+      "summary": "Two OneStream Diamond Partners combine under Riveron; terms undisclosed, and Nova's CEO will lead the merged practice.",
+      "topics": [
+        "Riveron",
+        "Nova Advisory",
+        "partner acquisition",
+        "Diamond Partner",
+        "implementation partners",
+        "private equity"
+      ],
+      "sources": [
+        "https://www.businesswire.com/news/home/20261214988570/en/Riveron-Expands-OneStream-Capabilities-through-Partnership-with-Nova-Advisory",
+        "https://www.cpapracticeadvisor.com/2026/12/14/riveron-expands-onestream-capabilities-through-partnership-with-nova-advisory/196064/",
+        "https://finance.yahoo.com/technology/articles/riveron-expands-onestream-capabilities-partnership-170000959.html"
+      ]
+    },
+    {
       "title": "OneStream lists on Treasury's FM QSMO Marketplace via DLT",
       "date": "2026-11-12",
       "page": "blogpost21",
