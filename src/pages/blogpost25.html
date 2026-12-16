@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- include:head.html -->
+    <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost25" />
+    <meta name="description" content="Six signs a OneStream implementation needs a rescue, how to trace one closed period to find the fault, and the evidence for fixing in place or rebuilding.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="When a OneStream build needs a rescue | Full Clear">
+    <meta property="og:description" content="Six signs a OneStream implementation needs a rescue, how to trace one closed period to find the fault, and the evidence for fixing in place or rebuilding.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost25">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:title" content="When a OneStream build needs a rescue | Full Clear">
+    <meta name="twitter:description" content="Six signs a OneStream implementation needs a rescue, how to trace one closed period to find the fault, and the evidence for fixing in place or rebuilding.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <!-- seo:meta:end -->
+    <title>When a OneStream build needs a rescue | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Signs a OneStream implementation needs a rescue, and what to do first",
+      "datePublished": "2026-12-15",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
+      "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost25"
+    }
+    </script>
+</head>
+<body>
+<!-- include:navbar.html -->
+
+<main id="main" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <article class="article mx-auto max-w-[720px]">
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 9 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Signs a OneStream implementation needs a rescue, and what to do first</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p class="lead">A late OneStream project is not automatically a broken one. Dates slip for ordinary reasons: an ERP extract arrives late, the business reorganizes, an auditor asks for something new. A build needs a rescue when the numbers still do not tie and the explanation keeps changing.</p>
+
+      <p>If you are still planning, start with <a href="/financialclose">five things that stall a OneStream go-live</a>.</p>
+
+      <h2>Sign 1: the go-live date has moved more than once, for a different reason each time</h2>
+      <p>One slip tells you little. Two slips with the same cause is a dependency problem, and a dependency can be managed. Worry when every steering committee hears a new root cause: first data quality, then FX rates, then intercompany, then performance. That usually means nobody has isolated the fault. Each fix addressed that month's symptom, and the next close exposed the one behind it.</p>
+      <p><strong>Check:</strong> ask for the defect log and read the root cause column, not the status column. Count the defects that were closed and then reopened. A log with no root cause column tells you how the project has been diagnosing.</p>
+
+      <h2>Sign 2: parallel close does not tie, and the gap is explained by plugs</h2>
+      <p>Parallel close answers one question: from the same source data, does OneStream produce the numbers you already published? Some differences are healthy, because the legacy system carried an error or you changed a method on purpose. Those are fine once the controller has classified each one and accepted it in writing.</p>
+      <p>The warning sign is a gap closed by plugs. There are two kinds. The first is a journal posted to bring OneStream to the legacy figure with no accounting reason. The second is a growing balance in an intercompany plug account. OneStream's <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf" rel="noopener noreferrer" target="_blank">Design and Reference Guide (8.0.1 release)</a> defines the Plug Account property as an "Intercompany Plug Account to handle any non-eliminating transactions," and describes discrepancies between partners posting there once both sides reach a common parent. That is sound design, because the difference stays visible. It becomes a problem when nobody can say which trading pairs make up the balance, or when the balance comes from missing partner tags and not from real disagreements between entities.</p>
+      <p><strong>Check:</strong> list every journal in the parallel period with its reason, and break the plug account balance out by entity and intercompany partner. Anything nobody can explain is a hidden defect.</p>
+
+      <h2>Sign 3: finance and the partner cannot agree on what is wrong</h2>
+      <p>Finance says the numbers are wrong. The implementation partner says the build matches the signed design and the data is bad. Often both statements are true, which is why the argument never ends.</p>
+      <p>What is missing is shared evidence: one reconciliation for one period, by entity and account, that both sides accept as the list of differences. A written tolerance is usually missing too. If nobody agreed whether "tie" means to the dollar or within a stated threshold, every difference becomes a negotiation.</p>
+      <p><strong>Check:</strong> can the controller and the partner's lead sign the same one-page list of open differences? If not, the project has a facts problem before it has a technical one. If you are the partner, the same list separates build defects from the data and scope issues the client owns.</p>
+
+      <h2>Sign 4: only one person can change a rule, and changes break something else</h2>
+      <p>A build that one person understands is fragile even when the numbers are right. When the numbers are wrong, that person is the bottleneck. Every fix waits on them, and nobody else can review the result.</p>
+      <p>Look for business rules with no comments or change history, entity and account names hardcoded into logic, and no fixed set of balances re-checked after each change. The Design and Reference Guide notes that there are "up to seven calculation operations per Entity in the Consolidation process" and tells developers to add conditional statements that limit where a formula runs. Leave those conditions out, and a fix meant for a base entity can change the numbers at its parent.</p>
+      <p><strong>Check:</strong> compile everything. OneStream's <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf" rel="noopener noreferrer" target="_blank">Upgrade Guide (9.4.1 release)</a> uses "Compile all Business Rules and Formulas" as a verification step, with errors exported for analysis. A clean compile proves syntax, not logic. An application that does not compile cleanly tells you how changes have been promoted.</p>
+
+      <h2>Sign 5: workarounds are being built outside OneStream to get through UAT</h2>
+      <p>Under deadline pressure, a team will get a test case to pass any way it can: a spreadsheet that corrects the extract before it loads, an elimination schedule kept offline and keyed in as a journal, the legacy system left running "to check." Each one moves the tie-out from the application to a person. A workaround with a ticket, an owner and a retirement date is project management. One nobody has written down is a design gap that will go live with you.</p>
+      <p><strong>Check:</strong> list every file and manual step between the ERP extract and the consolidated report, and ask which are meant to survive go-live.</p>
+
+      <h2>Sign 6: security, workflow locks and SSO are still untested late in the plan</h2>
+      <p>The numbers can tie while the close is still uncontrolled. Builders usually test as administrators, and the Design and Reference Guide notes that the Administrator is assigned to all system security roles. Testing that way never exercises the security groups and workflow access real users will meet. If UAT is under way and nobody has tested roles, certification and locking, or single sign-on, expect a second wave of defects after the numbers are fixed.</p>
+      <p><strong>Check:</strong> has anyone logged in through SSO as a non-administrator preparer, loaded a trial balance, and then tried to change the period after it was certified and locked? Our <a href="/blogpost6">UAT guide</a> covers the role and lock tests.</p>
+
+      <h2>What to do first: trace one closed period</h2>
+      <p>Pick one period that is closed, signed off and published from the legacy system. Choose a handful of balances that cover the hard parts: an intercompany receivable, a revenue line in a foreign entity, an equity account. Freeze rule changes. Then walk each balance through OneStream's Consolidation dimension in order, comparing every stage to a figure you computed independently. The <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf" rel="noopener noreferrer" target="_blank">Design and Reference Guide</a> describes each member under "About the Financial Model," and our <a href="/onestream">OneStream page</a> shows the same member-by-member read.</p>
+      <ul>
+        <li><strong>Source to <code>Local</code>.</strong> <code>Local</code> stores input data in base entities. Compare the general ledger trial balance to <code>Local</code>, entity by entity. A difference here is usually mapping: transformation rules, sign conventions or unmapped accounts.</li>
+        <li><strong><code>Local</code> to <code>Translated</code>.</strong> The guide describes <code>Translated</code> as local currency data multiplied by FX rates. Recompute it by hand with the rate types set on the cube or scenario. A difference here is translation: a wrong rate, a wrong rate type, or a custom translation rule.</li>
+        <li><strong><code>Translated</code> to <code>Share</code>.</strong> By default, <code>Share</code> is the sum of <code>Translated</code> and <code>OwnerPreAdj</code> multiplied by the percent consolidation. A difference here is ownership data or an adjustment journal.</li>
+        <li><strong><code>Share</code> to <code>Elimination</code>.</strong> Elimination starts from the <code>Share</code> data and removes cells that carry an intercompany partner, generating an offset and a plug amount once the entity and its partner reach a common parent. The guide lists the prerequisites: both entities and the accounts flagged as intercompany, a plug account assigned, and the partner recorded in the IC dimension. A difference here is elimination: missing partner tags, wrong flags, the entity hierarchy, or custom elimination logic.</li>
+        <li><strong><code>Top</code>.</strong> <code>Top</code> is the sum of <code>Share</code>, <code>Elimination</code> and <code>OwnerPostAdj</code>, and it feeds the parent's <code>Local</code>. If every earlier stage ties and <code>Top</code> does not match the published figure, look at journals posted after elimination and rules that run on parent entities.</li>
+      </ul>
+      <p>The first member where OneStream departs from your independent figure is where the fault lives. Work from the source forward, because a mapping error at <code>Local</code> will look like a translation or elimination problem later. One caution from the guide: <code>OwnerPreAdj</code>, <code>Share</code>, <code>Elimination</code>, <code>OwnerPostAdj</code> and <code>Top</code> depend on the parent entity, so an entity with two parents stores two sets of those numbers. Trace under the parent that feeds the report in dispute, and check the guide for your own platform version.</p>
+
+      <h2>Fix in place or rebuild: the evidence for each call</h2>
+      <p>The trace replaces instinct with evidence. Money already spent is not evidence for either answer.</p>
+      <p><strong>The evidence supports fixing in place when:</strong></p>
+      <ul>
+        <li><code>Local</code> ties to the general ledger for every entity, or the failures are confined to mappings you can list.</li>
+        <li>The dimensions can express the business: the entity hierarchy reflects how legal entities roll up, and intercompany partners sit in the IC dimension.</li>
+        <li>The breaks cluster at one or two Consolidation members and lead back to a short list of rules.</li>
+        <li>The default translation, share and elimination calculations are in use, and someone can justify each override.</li>
+      </ul>
+      <p>Sound dimensions with bad rules is a refactoring job. That is the work our <a href="/rulewright">Rule Refactoring</a> offer exists for.</p>
+      <p><strong>The evidence supports rebuilding, in whole or in part, when:</strong></p>
+      <ul>
+        <li>The entity hierarchy cannot put eliminations at the right level. OneStream eliminates when both sides reach a common parent, so a hierarchy that does not reflect how the legal entities roll up is hard to repair with rules alone.</li>
+        <li>Intercompany partner detail was never captured in the IC dimension (it lives in account names or a user-defined dimension), so every elimination is custom code.</li>
+        <li>The default calculations have been replaced wholesale. The guide lists a Custom translation algorithm type that runs translation entirely through business rules, and it allows share and elimination to be implemented in a business rule. Those options are legitimate when a requirement demands them. They are a red flag when nobody can name the requirement.</li>
+        <li>Ownership, non-controlling interest or equity movements are handled by recurring manual journals because the model has nowhere to hold them.</li>
+      </ul>
+      <p>A rebuild is rarely all or nothing. Data loads and transformation rules that tie at <code>Local</code> are worth keeping. Scope the rebuild by asking which layer is unsound and what depends on it.</p>
+
+      <h2>What to stop doing while you diagnose</h2>
+      <ul>
+        <li><strong>Adding scope.</strong> Every entity, report or planning model added to an untrusted consolidation gives the fault more places to show up.</li>
+        <li><strong>Promoting untested fixes.</strong> Every fix goes to development first, gets re-run against the traced period, and lands in a dated change log.</li>
+        <li><strong>Compressing the second parallel close.</strong> The second cycle proves the first cycle's fixes held. Cut it, and you move that risk into your first live close.</li>
+      </ul>
+
+      <h2>What a sponsor should verify this week</h2>
+      <p>One item per owner.</p>
+      <ul>
+        <li><strong>Controller:</strong> a one-page reconciliation for one closed period, by entity, with every difference classified as mapping, translation, elimination, rule logic or an accepted method change.</li>
+        <li><strong>Consolidation manager:</strong> every journal and plug account balance in the parallel period, each with a reason.</li>
+        <li><strong>Partner's lead architect:</strong> one intercompany balance and one foreign-entity balance traced through the Consolidation members, live in the application and not on slides.</li>
+        <li><strong>OneStream administrator:</strong> a full compile in development, the change log, and a second person who can explain the consolidation rules.</li>
+        <li><strong>IT security lead:</strong> the SSO, role and lock test, run as a non-administrator preparer.</li>
+        <li><strong>Sponsor:</strong> the tie-out tolerance and the exit criteria for the next parallel close in writing, and a confirmed scope freeze.</li>
+      </ul>
+      <p>If the team cannot produce these within a week, that is the finding. An independent read is the next step. Our <a href="/sounding-line">Build Diagnostic</a> traces one closed period with read access to your application and returns written findings, a fix-or-rebuild call with the evidence behind it, and a prioritized fix plan you own. It reviews the application and its logic, not your financial statements.</p>
+
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/financialclose">Five things that stall a OneStream go-live</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Build stalled or numbers not tying?</h2>
+        <p class="max-w-[52ch] text-ink-soft">Our <a class="text-burgundy underline underline-offset-2" href="/sounding-line">Build Diagnostic</a> traces one closed period and tells you plainly what to fix first. Walk us through the period that refuses to tie.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer.html -->
+</body>
+</html>

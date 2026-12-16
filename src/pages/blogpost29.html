@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- include:head.html -->
+    <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost29" />
+    <meta name="description" content="You now own a OneStream application someone else built. What to inventory, what to leave alone, and six checks to run before your first close as owner.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="You inherited a OneStream application: what to check first | Full Clear">
+    <meta property="og:description" content="You now own a OneStream application someone else built. What to inventory, what to leave alone, and six checks to run before your first close.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost29">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:title" content="You inherited a OneStream application: what to check first | Full Clear">
+    <meta name="twitter:description" content="You now own a OneStream application someone else built. What to inventory, what to leave alone, and six checks to run before your first close.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <!-- seo:meta:end -->
+    <title>Inheriting a OneStream application | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "You inherited a OneStream application: what to check first",
+      "datePublished": "2026-12-15",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
+      "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost29"
+    }
+    </script>
+</head>
+<body>
+<!-- include:navbar.html -->
+
+<main id="main" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <article class="article mx-auto max-w-[720px]">
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 9 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">You inherited a OneStream application: what to check first</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p class="lead">The application runs. The partner, contractor or predecessor who built it is gone, the handover notes are thin, and close starts in three weeks. Do not change anything yet. First find out what is in the application and which parts of it the business still uses.</p>
+
+      <p>Object names and menu paths below follow OneStream's <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf" rel="noopener noreferrer" target="_blank">Design and Reference Guide (8.0.1 release)</a>. Confirm them in your own release.</p>
+
+      <h2>First, protect the close</h2>
+      <p>Three things come before any analysis.</p>
+      <ul>
+        <li><strong>Save a copy of the build.</strong> Application &gt; Tools &gt; Load/Extract offers an item called <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=872" rel="noopener noreferrer" target="_blank">Application Zip File (All except for Data and FX)</a>. The guide calls it the most complete option in the list. Read the name carefully: the build is in it, the balances and FX rates are not. Take one, date it, and store it outside OneStream.</li>
+        <li><strong>Ask about the data separately.</strong> The zip excludes data, so ask whoever hosts your environment which database backups exist, how far back they go, and how you request a restore. Get the answer in writing before close week.</li>
+        <li><strong>Find the last closed period that tied.</strong> You need one period where the consolidated trial balance agreed to the signed-off statements. Save those reports as files. That period is your baseline: every later change, upgrade or cleanup gets compared against it.</li>
+      </ul>
+      <p>Then leave production alone. If a development environment exists, take the same extract there and compare the two before you trust anything you test in it.</p>
+
+      <h2>Inventory what exists</h2>
+      <p>Build one spreadsheet, one row per object, with four columns: name, type, what it appears to do, and owner. Leave the owner blank where nobody knows. The item types in the Load/Extract list make a workable checklist.</p>
+      <ul>
+        <li><strong>Cubes and dimensions.</strong> Note which dimensions each cube uses and which scenarios exist.</li>
+        <li><strong>Business rules and member formulas.</strong> Record the rule type and where it is attached. Finance rules are referenced from a cube's <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=133" rel="noopener noreferrer" target="_blank">Business Rule 1 to 8 properties</a>. Member formulas live on the members themselves, where the Formula Type property sets the formula pass.</li>
+        <li><strong>Event handlers.</strong> List these separately. The guide describes them as rules <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=308" rel="noopener noreferrer" target="_blank">invoked during a processing sequence by their related platform engine</a> (journals, save data, forms, workflow and others), so they can change behavior without appearing in any report or workflow you open.</li>
+        <li><strong>Workflow profiles.</strong> Capture the hierarchy, the entities assigned, and the security groups on each profile.</li>
+        <li><strong>Data sources, transformation rules and connections.</strong> For each source system: how the data arrives, which credential it uses, and who to call on the source side.</li>
+        <li><strong>Cube views and dashboards.</strong> Expect the longest list here and the least documentation.</li>
+        <li><strong>Scheduled jobs.</strong> <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=826" rel="noopener noreferrer" target="_blank">Task Scheduler</a> (Application &gt; Tools) runs data management sequences on a schedule. Its grid shows the user who created each task, the schedule, the last start time and any expiry date.</li>
+        <li><strong>Security groups and roles.</strong> Who is an administrator, and which groups hold the application security roles.</li>
+      </ul>
+
+      <h2>Find out what is used</h2>
+      <p>The inventory says what exists. What the business still uses takes evidence from five places.</p>
+      <ul>
+        <li><strong>Task Activity.</strong> Under System &gt; Logging, <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=922" rel="noopener noreferrer" target="_blank">Task Activity</a> lists each task with its type (Consolidate, Process Cube, Load and Transform and so on), a description such as the POV, the user, the status and the start and end times. Filter it to the last close and the last forecast cycle, if the history reaches that far. Export the grid before you rely on it: the same page has an option that clears task activity for all users.</li>
+        <li><strong>Logon Activity.</strong> The neighboring log shows who signs in, when, and from which client module, such as Excel.</li>
+        <li><strong>Workflow status.</strong> Walk the workflow for the last closed period and the last forecast. Profiles that were loaded and certified are in use. Ask finance about the ones nobody touched before you call them dead. OneStream's <a href="https://documentation.onestream.com/1384528/Content/RPTA/Overview.html" rel="noopener noreferrer" target="_blank">Standard Application Reports solution</a> lists Workflow Status, Metadata Changes and Journal Detail among its predefined reports, so check whether it is already installed.</li>
+        <li><strong>Scenarios that hold data.</strong> Check each scenario at the top entity for the last few years. An old scenario with data in it may still feed a prior-year or prior-forecast column on a board report.</li>
+        <li><strong>The people.</strong> Send each finance team its list of cube views and dashboards and ask them to mark what they opened in the last close, the last quarter end and the last year end.</li>
+      </ul>
+      <p>Ask about year end because activity is seasonal. Year-end disclosures, audit support and the annual budget run once a year, and they look dead in a March log. Anything in doubt stays.</p>
+
+      <h2>Find the single points of failure</h2>
+      <p>These are the items that work today and fail on a date nobody wrote down.</p>
+      <ul>
+        <li><strong>Encrypted rules.</strong> Check the Is Encrypted property on every business rule. The guide warns that without the password <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=770" rel="noopener noreferrer" target="_blank">a rule cannot be decrypted for further changes without the assistance of OneStream Support</a>. If a departed contractor set that password, find it now.</li>
+        <li><strong>Hardcoded periods, entities and scenarios.</strong> Search rule text and member formulas for literal years, period names and entity names. A year inside a condition means the rule quietly stops doing its job at the next year boundary. A rule that names entities one by one will skip the entity you acquire next quarter.</li>
+        <li><strong>Jobs tied to a named person.</strong> Task Scheduler records the user who created each task and can carry an expiry date. If that user is the contractor whose account IT is about to disable, find out what happens to the task before the account goes.</li>
+        <li><strong>Integrations with expiring credentials.</strong> List every connection, the credential behind it, its expiry date and who can renew it. Our post on <a href="/blogpost5">pulling data from Azure Blobs into OneStream</a> covers token expiry and how to plan for it.</li>
+        <li><strong>Rules only one person understood.</strong> If a rule has no comments and nobody on the team can explain its result for one entity, mark it. Record the risk now. The fix comes later.</li>
+      </ul>
+
+      <h2>Read the rules for risk, not style</h2>
+      <p>Skip the code review. For each rule, answer three questions.</p>
+      <ol>
+        <li><strong>What triggers it?</strong> A cube property, a member formula, a data management step, a dashboard, an event. A rule nothing calls is a retirement candidate.</li>
+        <li><strong>Is the same logic somewhere else?</strong> Duplicated calculations are how a change gets made in one copy and missed in three.</li>
+        <li><strong>Does it compile?</strong> The Business Rules toolbar has <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=775" rel="noopener noreferrer" target="_blank">Compile All Business Rules and Formulas to Check Syntax</a>, available to application administrators. It checks syntax only, so a clean result does not tell you the numbers are right. Run it and keep the list of errors.</li>
+      </ol>
+      <p>That list is also upgrade preparation. OneStream's <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf#page=10" rel="noopener noreferrer" target="_blank">Upgrade Guide (9.4.1 release)</a> lists the same compile among its upgrade requirements, and says applications coming from a platform version earlier than 8.0.0 <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf#page=29" rel="noopener noreferrer" target="_blank">will require business rule maintenance</a> because the compiler's syntax detection changed.</p>
+      <p>For what to look for inside a Finance rule, see <a href="/blogpost4">business rule considerations</a>. For the test that exposes ordering bugs, see <a href="/blogpost3">formula pass prioritization</a>.</p>
+
+      <h2>Check the controls an auditor will ask about</h2>
+      <p>If your company reports on internal control over financial reporting, expect the consolidation system to come up. The <a href="https://www.govinfo.gov/content/pkg/FR-2007-06-27/html/E7-12299.htm" rel="noopener noreferrer" target="_blank">SEC's interpretive guidance for management</a> says an evaluation would ordinarily consider controls over the period-end financial reporting process. It also says management only needs to evaluate the IT general controls that are necessary for the proper and consistent operation of other controls, and it gives program changes and access to programs and data as example areas. In a OneStream application that becomes three questions.</p>
+      <ul>
+        <li><strong>Who can change metadata and rules?</strong> Look at which group holds the <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=759" rel="noopener noreferrer" target="_blank">Manage Metadata application security role</a>, who is in the Administrators group, and which maintenance group sits on each business rule. The Upgrade Guide notes that from platform version 8.0.0 <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf#page=34" rel="noopener noreferrer" target="_blank">the default for new business rule access or maintenance groups</a> is the Administrators group, so look hard at any rule where someone chose a different group.</li>
+        <li><strong>Who can post journals?</strong> Each workflow profile has a <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=493" rel="noopener noreferrer" target="_blank">Journal Process Group, Journal Approval Group and Journal Post Group</a>, plus a <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=494" rel="noopener noreferrer" target="_blank">Prevent Self-Post setting</a> whose default is False. Check whether the same people sit in all three groups, and whether that matches your documented segregation of duties.</li>
+        <li><strong>Does a locked period reject writes?</strong> The guide describes <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf#page=515" rel="noopener noreferrer" target="_blank">an explicit lock when a workflow unit is locked and an implicit lock when its parent workflow is certified</a>. Test it under a preparer's login rather than an administrator's: attempt a load and a journal against a period locked each way and confirm both are refused. Run the test in a copy of production where you can. Where you cannot, agree it with the controller first. The test design is in our <a href="/blogpost6">UAT best practices post</a>.</li>
+      </ul>
+      <p>While you are in the role list, note who holds Unlock and UnCertify Ancestors and Unlock Workflow Unit. If the Application Control Manager solution is installed (OneStream describes it as <a href="https://documentation.onestream.com/1384528/Content/ACM/Overview.html" rel="noopener noreferrer" target="_blank">a MarketPlace solution for change requests with multi-level approval and audit reports</a>), check whether changes still go through it or around it. Your auditor decides what is in scope.</p>
+
+      <h2>Write the one-page map</h2>
+      <p>Condense the spreadsheet into one page a controller will read. One line per area (consolidation rules, each data load, each reporting pack, planning, security), with four columns:</p>
+      <ul>
+        <li><strong>What it does</strong>, in a sentence finance would recognize.</li>
+        <li><strong>Who owns it</strong>: a named person in accounting, FP&amp;A or systems.</li>
+        <li><strong>Status</strong>: keep, retire after sign-off, or unknown.</li>
+        <li><strong>What it depends on</strong>: the rule, job, credential or person it cannot run without.</li>
+      </ul>
+      <p>Unknown is a legitimate status, and it is your work list. Nothing moves from unknown to retire on your judgment alone. Accounting and FP&amp;A approve the retirement list, every approved object is exported and archived before it is removed, and a closed period is rerun and tied to the baseline afterward. That is the sequence we follow in <a href="/taper">Application Cleanup</a>.</p>
+
+      <h2>What not to do in the first quarter</h2>
+      <p>Hold off on three things until you have a full quarter behind you.</p>
+      <ul>
+        <li><strong>Mass deletion.</strong> A long list of cube views is untidy. A deleted cube view that fed the audit committee pack is an incident.</li>
+        <li><strong>Rewriting working rules.</strong> A rule that is hard to read but ties to the ledger is an asset with a documentation problem. Rewrite it only with a before-and-after tie-out on a closed period, which is how <a href="/rulewright">Rule Refactoring</a> is run.</li>
+        <li><strong>Upgrading before you have a baseline.</strong> An upgrade changes the platform underneath rules you do not yet understand. If a number moves afterward, you cannot tell whether the upgrade moved it or it was always wrong. Get the saved closed period and the compile result first.</li>
+      </ul>
+
+      <h2>What to verify before your first close as owner</h2>
+      <p>If close arrives before the inventory is finished, these six checks are the minimum.</p>
+      <ol>
+        <li><strong>The build is saved.</strong> A dated application zip extract sits outside OneStream, and you know in writing what data backup exists and how to request a restore.</li>
+        <li><strong>The baseline is saved.</strong> Reports for the last closed period that tied are on file, with the consolidated figures you will compare against.</li>
+        <li><strong>Every close-week job has an owner.</strong> Each scheduled task belongs to an active account, and none expires during close.</li>
+        <li><strong>Every credential outlasts the close.</strong> Each integration credential is valid past the last day of close, and a named person can renew it.</li>
+        <li><strong>The compile list exists.</strong> You have run the compile, kept the errors, and know which of them belong to rules attached to something live.</li>
+        <li><strong>A second person can step in.</strong> Someone else can sign in as an administrator, knows where the map is, and knows who certifies and who can unlock each workflow.</li>
+      </ol>
+
+      <footer class="mt-14 border-t border-line pt-8">
+<!-- include:author-bio.html -->
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost4">Business rule considerations for OneStream implementations</a></li>
+            <li><a href="/blogpost3">Formula pass prioritization in OneStream</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Inherited an application nobody fully understands?</h2>
+        <p class="max-w-[52ch] text-ink-soft"><a class="text-burgundy underline underline-offset-2" href="/taper">Application Cleanup</a> traces what your team still uses and retires the rest, only with finance sign-off and a closed-period tie-out.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer.html -->
+</body>
+</html>

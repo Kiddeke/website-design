@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=29">
+    <meta property="og:site_name" content="Full Clear">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost28" />
+    <meta name="description" content="A OneStream upgrade checklist for any version jump: .NET runtime, solution compatibility, business rules, integrations, sign-on and the finance tie-out.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="What to verify before a OneStream platform upgrade | Full Clear">
+    <meta property="og:description" content="A OneStream upgrade checklist for any version jump: .NET runtime, solution compatibility, business rules, integrations, sign-on and the finance tie-out.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost28">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:title" content="What to verify before a OneStream platform upgrade | Full Clear">
+    <meta name="twitter:description" content="A OneStream upgrade checklist for any version jump: .NET runtime, solution compatibility, business rules, integrations, sign-on and the finance tie-out.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <!-- seo:meta:end -->
+    <title>What to verify before a OneStream upgrade | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "What to verify before a OneStream platform upgrade",
+      "datePublished": "2026-12-15",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
+      "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost28"
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+  <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+      </svg>
+      <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
+    </a>
+
+    <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
+    </nav>
+
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
+        </svg>
+      </summary>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+
+<main id="main" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <article class="article mx-auto max-w-[720px]">
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 8 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">What to verify before a OneStream platform upgrade</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p class="lead">A platform upgrade is a regression test of your close. Before anyone schedules a window, decide what "the same numbers, in the same time" means for your application, and who signs off that it held.</p>
+
+      <p>OneStream's <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf" rel="noopener noreferrer" target="_blank">Upgrade Guide</a> tells IT how to install the new version. It says far less about what a controller should have in hand before the request goes in. The link carries no version number: quotes here come from the 9.4.1 edition and the <a href="https://documentation.onestream.com/docs/Content/PDFs/OneStream_Version_9.4.0_Release_Notes.pdf" rel="noopener noreferrer" target="_blank">9.4.0 release notes</a>, so open the current copies before you act.</p>
+
+      <h2>Know which jump you are making</h2>
+      <p>The work depends on which version lines sit between where you are and where you are going. The guide and the release notes mark six.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="OneStream version lines and what changes at each">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Line you cross</th>
+              <th scope="col">What changes</th>
+              <th scope="col">Who checks it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>8.0.0</strong></td>
+              <td>Smart Integration Connector replaces VPN for cloud, OneStream IdentityServer is required for cloud, the Client API is no longer provided, and the rule compiler's syntax detection is updated</td>
+              <td>Administrator, integration, security</td>
+            </tr>
+            <tr>
+              <td><strong>8.1.0</strong></td>
+              <td>The SQL Server driver moves from <code>System.Data.SqlClient</code> to <code>Microsoft.Data.SqlClient</code></td>
+              <td>Rule developers</td>
+            </tr>
+            <tr>
+              <td><strong>8.2.0</strong></td>
+              <td>.NET 8 is required</td>
+              <td>IT and desktop support</td>
+            </tr>
+            <tr>
+              <td><strong>9.0.0</strong></td>
+              <td>A streamlined stage table implementation arrives, the environment's IP address changes, and SaaS instances sit behind a web application firewall</td>
+              <td>Administrator, network</td>
+            </tr>
+            <tr>
+              <td><strong>9.2.0</strong></td>
+              <td>The Administrators group loses its default rights to the ancillary table security roles, and Database page access moves to a Database Server security role</td>
+              <td>Security administrator</td>
+            </tr>
+            <tr>
+              <td><strong>9.3.0</strong></td>
+              <td>.NET 10 is required on servers and on every desktop that runs the Windows client</td>
+              <td>IT and desktop support</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>From 8.0.0 or later, the guide says upgrades "follow traditional OneStream best practices". From anything earlier, it sends you to the Platform v8+ Upgrade Resource on OneStream Community first. Both upgrades listed on <a href="/about">our about page</a> (7.3 to 8.2 and 7.4 to 9.4) crossed the 8.0.0 line, and most of the items below sit there.</p>
+      <p>A move from 7.4 to 9.4 crosses every row. A move from 9.1 to 9.4 crosses two. Size the test plan by the rows you cross.</p>
+
+      <h2>Runtime and client prerequisites</h2>
+      <p>Platform 9.3.0 or later requires Microsoft .NET 10. Servers need the ASP.NET Core Runtime Hosting Bundle and the .NET Desktop Runtime. Clients need the Desktop Runtime. The 9.4.1 edition names v10.0.5 and warns: "Do not install the .NET SDK package."</p>
+      <p>On cloud, the client half is easy to miss. The upgrade request covers the servers. The desktops are yours. The release notes say the .NET 10 Desktop Runtime "must be installed to local desktops and laptops" to run the Windows client on 9.3.0 or later. Before the window:</p>
+      <ul>
+        <li>List who uses the Windows client, including virtual desktop images and the machines the close team uses from home.</li>
+        <li>Give the desktop team the runtime version and a date before production cutover.</li>
+        <li>Check one machine per build with <code>dotnet --info</code>, the guide's command for confirming installed runtimes.</li>
+      </ul>
+      <p>One caution: the 9.4.1 edition disagrees with itself. Step 10 of "Before Upgrading" still lists the 8.0.x runtimes, while the Requirements section calls for .NET 10. Go by Requirements and the release notes for your target.</p>
+      <p>This item will come back. The guide says OneStream stays on Microsoft's Long-Term Support .NET versions, and <a href="https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core" rel="noopener noreferrer" target="_blank">Microsoft's support policy</a> lists .NET 8 as out of support since November 10, 2026 and .NET 10 as supported until November 14, 2028.</p>
+
+      <h2>Solution compatibility</h2>
+      <p>The guide puts this ahead of the installation steps: "Before upgrading, confirm that installed solutions support the target Platform version." The reference is OneStream's <a href="https://documentation.onestream.com/docs/Content/Solution_Compatibility/Solution_Compatibility.html" rel="noopener noreferrer" target="_blank">Solution Compatibility page</a>: a row per solution version, a column per recent platform version. Green cells are compatible. Yellow cells are compatible with a recommended upgrade.</p>
+      <p>List every solution installed in every application, including the ones nobody opens, with its exact version. Against each, write one action: leave, upgrade, or uninstall.</p>
+      <p>Then read the notes, because order matters. The <a href="https://documentation.onestream.com/docs/Content/PDFs/OneStream_Version_9.4.0_Release_Notes.pdf" rel="noopener noreferrer" target="_blank">9.4.0 release notes</a> say Standard Application Reports PV6.4.0 SV1.0.1 must be uninstalled before upgrading to 9.0.0 or later, or it "will result in business rule compilation errors". Its reports now come with Navigation Center, installed after the upgrade.</p>
+      <p>The page also lists solutions moving to community status or being sunset, with dates. If a close task depends on one, what replaces it is the controller's decision, not IT's. If a partner-built or in-house solution is not on the page, get its compatibility in writing from whoever built it.</p>
+
+      <h2>Business rules and custom DLLs</h2>
+      <p><a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf" rel="noopener noreferrer" target="_blank">The guide's</a> requirement is short: in each application, complete "Compile all Business Rules and Formulas". Do it twice. Compile on your current version first, so an error that already existed is not counted as an upgrade defect. Compile again in the upgraded non-production environment and export the errors to Excel.</p>
+      <p>The guide says users upgrading from 8.0.0 or later "are not expected to require Business Rule maintenance". Users on earlier versions will, because the compiler changed. Errors must be resolved. Warnings "identify line items that will function, but you should update them". Clear them in this cycle, while the code is open.</p>
+      <p>A clean compile proves syntax, not numbers. A rule can compile and still post a different balance. The finance baseline catches that.</p>
+      <p>Then text-search an export of your rules and member formulas for five things the guide and the release notes call out:</p>
+      <ul>
+        <li><strong><code>System.Data.SqlClient</code>.</strong> The switch to <code>Microsoft.Data.SqlClient</code> is automatic during the database upgrade to 8.1.0, but not for an application migrated afterwards through Application Copy or a BACPAC file. Self-hosted customers run Upgrade SqlClient Namespace References in the Database Configuration Utility. SaaS customers ask Support.</li>
+        <li><strong><code>BRApi.Utilities.EncryptText</code> and <code>DecryptText</code>.</strong> Listed as removed in the 9.4.0 release notes.</li>
+        <li><strong><code>BinaryFormatter</code>.</strong> No longer supported in business rules or member formulas.</li>
+        <li><strong>WinSCP.</strong> No longer included as a natively referenced DLL. OneStream recommends SSH.Net for SFTP.</li>
+        <li><strong>SQL against stage tables.</strong> Coming from before 9.0.0, the new stage tables "may require you to change stage-related queries and rules".</li>
+      </ul>
+      <p>Last, list every DLL your rules reference that OneStream did not provide. Each must be compatible with the target .NET version, and each needs an owner and source code. A DLL compiled years ago by a contractor who has left can set your upgrade date by itself.</p>
+      <p>If the same fix repeats across dozens of rules, run it as a rules project with its own tie-out. That is the scope of <a href="/rulewright">Rule Refactoring</a>.</p>
+
+      <h2>Integration and authentication</h2>
+      <p>Interactive logins get tested on day one. Unattended processes get found when they fail. Inventory everything that touches OneStream without a person watching: scheduled jobs, scripts, Excel macros, BI refreshes, REST callers. Record the owner, the connection and the authentication method for each, then check it against these changes from the guide and the release notes:</p>
+      <ul>
+        <li><strong>Connectivity.</strong> Smart Integration Connector is required for cloud integration with local data sources on 8.0.0 or later. VPN is not supported there and reached end of service for earlier versions on August 31, 2024. If you already run the connector, the 9.4.0 notes say custom database connections and drivers must be reconfigured when it is upgraded, because of .NET 10 DLL changes.</li>
+        <li><strong>SAP.</strong> ERPConnect45.dll is not available on 8.0.0 or later. Self-hosted customers move rules to ERPConnectStandard20.dll. Cloud customers use ERPConnect through Smart Integration Connector.</li>
+        <li><strong>Network rules.</strong> The release notes say the IP address of your OneStream environment changes on upgrade to 9.0.0 or later, and recommend allowing your <code>onestreamcloud.com</code> domains instead of IP addresses. SaaS instances also gain a web application firewall, so rerun every automated API call.</li>
+        <li><strong>Sign-on.</strong> Cloud customers on 8.0.0 or later must use OneStream IdentityServer. The guide says self-hosted customers need no change.</li>
+        <li><strong>Automation.</strong> The Client API is not provided from 8.0.0, and OneStream recommends Task Scheduler or the REST API. <code>ProcessSSOAuthenticationAndCreateToken</code> is no longer supported from VBA, so find the workbooks that sign on with a macro.</li>
+      </ul>
+      <p>The <a href="https://documentation.onestream.com/docs/Content/PDFs/OneStream_Version_9.4.0_Release_Notes.pdf" rel="noopener noreferrer" target="_blank">9.4.0 notes</a> also look ahead: OneStream "intends to deprecate native authentication starting in the Platform Version 10.0.0 release", and it "will no longer provide support for authentication using MSAD and LDAP", although existing configurations continue to function. List the accounts that use either, service accounts first.</p>
+
+      <h2>Capture a finance baseline first</h2>
+      <p>Capture it on the current version, before non-production is upgraded. <a href="/blogpost9">Our 9.1 notes</a> give the short list. For a jump that crosses several lines, go further:</p>
+      <ul>
+        <li><strong>Period.</strong> A closed, locked period that exercises FX translation, intercompany eliminations and any ownership logic. Add a year-end if your rules branch on it.</li>
+        <li><strong>Balances.</strong> Trial balance by entity in local and translated currency, consolidated statements, elimination and CTA lines, and the intercompany differences report. Export data, not PDFs, so the comparison is mechanical.</li>
+        <li><strong>Timings.</strong> Each data load, each calculation step, the full consolidation, and your heaviest cube views. Run each twice and note who else was on the system.</li>
+        <li><strong>Volumes.</strong> Rows loaded and journals posted, so a timing change can be separated from a volume change.</li>
+        <li><strong>Freeze.</strong> No rule or metadata changes between baseline and retest, or you cannot say what caused a difference.</li>
+      </ul>
+      <p>Write the pass criteria before testing starts, as <a href="/blogpost6">our UAT article</a> describes: balances match to a named tolerance, and timings stay inside a limit agreed in advance. The controller signs the baseline. Whoever performs the upgrade should not also decide that the numbers still tie.</p>
+
+      <h2>Schedule around the close</h2>
+      <p>Cloud customers start with a Software Upgrade request in the Service Catalog. Self-hosted customers download the platform from Solution Exchange.</p>
+      <p>Work back from the close calendar. Non-production goes first, with time for a full rerun of the closed period, fixes, and a second rerun. Production goes in the gap between one close and pre-close work for the next. Avoid quarter-end, year-end and audit fieldwork. Never test under close-week load: the timings mean nothing and the close team pays for it. Our <a href="/camber">Readiness Check</a> runs on the same rule: ahead of the change, never during close.</p>
+      <p>Confirm the way back. <a href="https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf" rel="noopener noreferrer" target="_blank">The guide</a> requires a full backup of all OneStream databases and says database upgrade steps are sequential: users "cannot skip steps or stop updates once started." Ask whoever hosts the environment how long a restore takes. It has to fit inside the window.</p>
+
+      <h2>After the upgrade</h2>
+      <p>The guide's own verification is brief. Among its steps: confirm the Windows client and Modern Browser Experience logins, confirm each application server is active, and compile all business rules. Finance verification starts where that list ends.</p>
+      <ol>
+        <li>Rerun the closed period end to end: load, calculate, translate, consolidate.</li>
+        <li>Compare balances line by line and timings step by step. Trace every difference to a cause before accepting it.</li>
+        <li>Test as real roles: a preparer, a reviewer, an entity-restricted analyst. If you crossed 9.2.0, confirm who can reach the Database page and ancillary tables.</li>
+        <li>Open the dashboards the close depends on. The 9.4.0 notes warn that some components with bound parameters "may behave differently after refresh".</li>
+        <li>Run every job on the unattended inventory once and check its output.</li>
+      </ol>
+      <p>Keep the signed comparison as evidence that the change was tested, and check the baseline timings again during the first live close.</p>
+
+      <h2>What an administrator should verify before requesting the window</h2>
+      <p>Eight things, in writing:</p>
+      <ol>
+        <li><strong>The jump.</strong> Current version, target version, and the lines crossed between them.</li>
+        <li><strong>Runtime.</strong> The .NET version the target requires, with a desktop deployment owner and date.</li>
+        <li><strong>Solutions.</strong> Every installed solution checked against the compatibility page, with an action for each.</li>
+        <li><strong>Rules.</strong> A compile result from the current version, the text-search results, and a custom DLL list with owners.</li>
+        <li><strong>Integrations.</strong> The unattended inventory, with connector, SAP, SFTP and allow-list items marked.</li>
+        <li><strong>Authentication.</strong> Native, MSAD and LDAP accounts listed. Client API and VBA sign-on usage found.</li>
+        <li><strong>Baseline.</strong> Closed-period balances and timings, a written tolerance, and the controller's signature.</li>
+        <li><strong>Calendar.</strong> A non-production date, a production window between closes, a restore time, a change freeze, and a named sign-off.</li>
+      </ol>
+      <p>If any line is blank, the request is early.</p>
+
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost9">OneStream Platform 9.1: what is new and how to plan your upgrade</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+            <li><a href="/blogpost4">Business rule considerations for OneStream implementations</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Upgrade on the calendar?</h2>
+        <p class="max-w-[52ch] text-ink-soft">A <a class="text-burgundy underline underline-offset-2" href="/camber">Readiness Check</a> times a closed period before the change and reruns it after. Book an assessment to scope yours.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line py-10">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting#offers">Fixed scope</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/company/full-clear/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="/script.js?v=7" defer></script>
+
+</body>
+</html>
