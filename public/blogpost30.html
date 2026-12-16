@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=29">
+    <meta property="og:site_name" content="Full Clear">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost30" />
+    <meta name="description" content="Excel consolidation for small groups: when a workbook is still fine, the five conditions that change the answer, and six tests to run on your own file.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="When spreadsheet consolidation stops being safe | Full Clear">
+    <meta property="og:description" content="Excel consolidation for small groups: when a workbook is still fine, the five conditions that change the answer, and six tests to run on your own file.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost30">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:title" content="When spreadsheet consolidation stops being safe | Full Clear">
+    <meta name="twitter:description" content="Excel consolidation for small groups: when a workbook is still fine, the five conditions that change the answer, and six tests to run on your own file.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <!-- seo:meta:end -->
+    <title>When spreadsheet consolidation stops being safe | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "When spreadsheet consolidation stops being safe",
+      "datePublished": "2026-12-15",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
+      "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost30"
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+  <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+      </svg>
+      <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
+    </a>
+
+    <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
+    </nav>
+
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
+        </svg>
+      </summary>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+
+<main id="main" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <article class="article mx-auto max-w-[720px]">
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Consulting &middot; 9 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">When spreadsheet consolidation stops being safe</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p class="lead">A spreadsheet consolidation is not wrong. For two or three wholly owned entities in one currency, with one preparer who knows the file, a workbook is often the right tool. Most advice on this question comes from vendors with a product to sell, and we build one too (disclosed below). So the useful question is narrower: which specific conditions make a workbook unsafe, and has yours met them?</p>
+
+      <h2>What a workbook does well</h2>
+      <ul>
+        <li><strong>Flexibility.</strong> A new entity or one-time adjustment takes minutes and needs no administrator.</li>
+        <li><strong>Transparency to its author.</strong> Every figure is a formula the builder can click into and explain. Anyone else has a harder time.</li>
+        <li><strong>No implementation.</strong> No project, no mapping workshop, no contract.</li>
+        <li><strong>One-off analysis.</strong> A pro forma for an acquisition belongs in a spreadsheet, whatever system runs the monthly close.</li>
+      </ul>
+      <p>None of that expires as the group grows. What changes is how much rides on the file.</p>
+
+      <h2>What the research says about spreadsheet errors</h2>
+      <p>Raymond Panko of the University of Hawaii summarized the evidence in <a href="https://arxiv.org/abs/0802.3457" rel="noopener noreferrer" target="_blank">"Spreadsheet Errors: What We Know. What We Think We Can Do"</a>, from the July 2000 symposium of the European Spreadsheet Risks Interest Group (EuSpRIG). Its abstract says fifteen years of studies "have concluded unanimously that spreadsheet errors are both common and non-trivial."</p>
+      <p>In <a href="https://arxiv.org/pdf/0802.3457" rel="noopener noreferrer" target="_blank">the full paper</a>, seven field audits of real organizational spreadsheets found errors in 24% of the 367 spreadsheets audited. Panko notes that most older audits used techniques unlikely to catch a majority of errors, and that the most recent ones "found errors in at least 86% of the spreadsheets audited." Where three large spreadsheets were audited with methods likely to catch most errors, the cell error rate (the share of cells containing an original error, not an inherited one) was 1.1%, 2.2% and 2.5%.</p>
+      <p>Treat those figures as a base rate, not a verdict on your file: the paper dates from 2000, some samples are small, and it does not single out consolidation workbooks. Two other findings bear directly on a close. Builders are overconfident: in one experiment with student subjects, the median developer put the chance of having made an error at 10%, and 86% had made one. Review is also weaker than it feels. People inspecting a spreadsheet cell by cell, working alone, caught about half of the errors, and Panko calls looking over the results for reasonableness a "whiskey cure": popular and largely ineffective.</p>
+      <p>EuSpRIG also keeps <a href="https://eusprig.org/research-info/horror-stories/" rel="noopener noreferrer" target="_blank">a list of public reports of spreadsheet errors</a>. One entry can be checked against an SEC filing. In February 2019 Canopy Growth <a href="https://www.sec.gov/Archives/edgar/data/1737927/000156459019003576/cgc-6ka_20190215.htm" rel="noopener noreferrer" target="_blank">re-filed its management's discussion and analysis</a> to correct a nine-month adjusted EBITDA loss that more than doubled, citing "a formula error in the spreadsheet supporting the year to date Adjusted EBITDA loss calculation." The filing says the financial statements were unaffected, and it does not describe a consolidation workbook. A close workbook carries the same exposure: one formula in one supporting sheet.</p>
+
+      <h2>The five conditions that change the answer</h2>
+      <p>A workbook stops being proportionate when the accounting gets harder or more people depend on it. We cite IFRS below because the text is free to read online. Under US GAAP or a local framework, confirm the equivalents with your auditor.</p>
+      <ol>
+        <li><strong>A second currency.</strong> <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html" rel="noopener noreferrer" target="_blank">IAS 21</a> (paragraphs 39 and 40, for currencies that are not hyperinflationary) requires assets and liabilities to be translated at the closing rate and income and expenses at the rates on the transaction dates, with the differences going to other comprehensive income. An average rate is often used in practice, unless rates fluctuate significantly. The workbook now needs at least two rates per currency per period and a translation reserve. That reserve is usually built as a residual, so a translation mistake falls into it without tripping a balance check.</li>
+        <li><strong>Intercompany trade in both directions.</strong> <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html" rel="noopener noreferrer" target="_blank">IFRS 10</a> (paragraph B86) requires intragroup assets, liabilities, equity, income, expenses and cash flows to be eliminated in full. A management fee charged from the top is a few matching lines. Once entities trade with each other, every transaction is booked twice, by different people, often in different currencies, and five entities can form ten pairs.</li>
+        <li><strong>An entity owned at less than 100%.</strong> Paragraph B94 of IFRS 10 requires profit or loss and each component of other comprehensive income to be attributed between the owners of the parent and the non-controlling interests. Profit, equity and the translation reserve all have to be split, every period.</li>
+        <li><strong>More than one preparer.</strong> Once two people edit the file, you need to know who changed a cell and when. A file passed around by email cannot tell you.</li>
+        <li><strong>An audit or a lender that needs evidence.</strong> The question changes from "is the number right" to "show how it was produced, who reviewed it, and that it has not changed since." A correct number with no evidence fails that test.</li>
+      </ol>
+      <p>Our rule of thumb, which is not a research finding: with none or one of these, stay in the workbook and tighten it. With two, the controls below stop being optional. With three or more, you are running a consolidation system without system controls. Compare alternatives.</p>
+
+      <h2>Where the workbook fails first</h2>
+      <ul>
+        <li><strong>The elimination tab that plugs.</strong> Somewhere a cell forces eliminations to net to zero, often labeled "rounding" or "IC difference." It held a few dollars when it was built. Now it absorbs whatever it is given, and nobody has to explain it.</li>
+        <li><strong>The rate tab someone overwrote.</strong> A rate typed over a lookup, last month's average copied forward, or closing and average swapped. Panko's paper calls typing a number into a formula cell hardwiring, and notes that cell protection prevents it.</li>
+        <li><strong>The prior period that changed after sign-off.</strong> If the consolidation links to live entity tabs, a late adjustment posted to March in May changes the March you already reported. Opening balances drift and the retained earnings rollforward stops tying.</li>
+        <li><strong>The formula range that missed a new entity.</strong> The new entity's column sits outside a sum range. The consolidation still balances, because a trial balance left out in full is balanced on its own, and the plug absorbs the unmatched intercompany.</li>
+      </ul>
+
+      <h2>Four controls if you stay in the workbook</h2>
+      <ul>
+        <li><strong>Locked prior-period copies.</strong> At sign-off, save a values-only copy of the consolidation and each entity tab to a folder preparers cannot write to. Link next period's opening balances to that copy and add a check row comparing the two.</li>
+        <li><strong>A differences line instead of a plug.</strong> Eliminate each side of a pair from its own entity's balance and let whatever does not cancel land on a labeled line, by pair, with an owner and a threshold. Zero should be a result, never a formula.</li>
+        <li><strong>A rate table with a source.</strong> One tab, one row per currency per period, closing and average, with the source, the date and who entered it. Every translation formula points to it, and formula cells are protected.</li>
+        <li><strong>Review by someone who did not build it.</strong> The reviewer should re-perform, not read: trace one elimination, recompute one entity's translation, and pick a different entity each month.</li>
+      </ul>
+
+      <h2>What a purpose-built tool changes, and what it does not</h2>
+      <p>Disclosure first. Full Clear builds <a href="/basin">Basin</a>, a consolidation and close tool for a holding company and a handful of entities (about five), and we implement <a href="/onestream">OneStream</a> for much larger groups. We are not neutral, so treat this as a list to verify in any demo, ours included, with your own trial balances. A purpose-built tool should change four things:</p>
+      <ul>
+        <li><strong>Fixed calculation order.</strong> Translation, elimination, adjustments and the ownership split run in the same sequence every time.</li>
+        <li><strong>Period lock.</strong> A signed-off period refuses changes, and reopening it is a deliberate, recorded act.</li>
+        <li><strong>Append-only audit trail.</strong> Changes are logged with who made them and when, and the log itself cannot be edited.</li>
+        <li><strong>Drill to source.</strong> A consolidated figure opens into each entity's local amount, the rate applied, the eliminations and the journals behind it.</li>
+      </ul>
+      <p>In Basin, sign-off locks the period and stores the figures as signed off, intercompany mismatches sit on a visible differences line with nothing plugged, and rate edits are audited. You can inspect each in the <a href="https://basin.finance/demo" rel="noopener noreferrer" target="_blank">read-only demo</a>, which runs on seeded data and needs no account.</p>
+      <p>No tool fixes what sits upstream. A chart of accounts that maps inconsistently will consolidate inconsistently. Entities that close late still close late. Intercompany disagreements become visible, but people still have to resolve them.</p>
+      <p>The alternatives, from least change to most (the order is not a ranking): the multi-entity features in the ledger or ERP you already own, consolidation add-ons that sit above small-business ledgers, standalone mid-market close and consolidation tools, and enterprise CPM platforms such as OneStream, which in our view are premature for five entities. Start with the first. Ask what your ledger handles for currency translation, eliminations and partial ownership, then test it on one closed period.</p>
+
+      <h2>There is no bright line</h2>
+      <p>Analyst Robert Kugel said as much in <a href="https://isg-one.com/analyst-perspective/consolidation-software-builds-staff-effectiveness-in-midsize-companies" rel="noopener noreferrer" target="_blank">a May 2021 analyst perspective</a> published on ISG's site. Unless an acquisition immediately complicates the close, he wrote, "there usually is no bright line that indicates it is time to consider using consolidation software." He offers two signs: a close that takes more than one business week, or extensive use of spreadsheets in the process.</p>
+      <p>The research he cites found that 5% of midsize companies (defined as 100 to 999 employees) used consolidation software, 30% used their ERP system, and 51% used desktop spreadsheets completely or to a significant degree. The figures are from 2021 or earlier, and those companies may be larger than your group. Even so, spreadsheets were the most common of the three. Being in a workbook is not evidence of a problem.</p>
+      <p>The danger is the drift. Each new entity or currency adds a tab, and no single addition feels like the moment to stop. So set the tripwires in advance: write down that any of the five conditions above triggers a review of the workbook, and who runs it.</p>
+
+      <h2>What to check in your own workbook this month</h2>
+      <p>Six tests, ideally run by someone other than the builder.</p>
+      <ol>
+        <li><strong>Reopen last quarter.</strong> Open the file for the last quarter you reported, recalculate, and compare it with what went to the board or the lender. If the numbers differ, or you cannot say which file was reported, you have no period lock.</li>
+        <li><strong>Trace one eliminated balance to both entities.</strong> Take the largest intercompany pair. Find the receivable in one trial balance and the payable in the other, confirm those amounts were eliminated, and find where the difference went.</li>
+        <li><strong>Find who last changed a rate.</strong> For one currency in the last period, establish the source, who entered it and when. Then check whether any translation cell holds a typed number.</li>
+        <li><strong>Zero the plug.</strong> On a copy, find every cell that forces a balance (in the balance sheet check, the elimination tab or equity) and replace it with zero. The amount the workbook is then out by is what the plug has been hiding.</li>
+        <li><strong>Count the entities.</strong> Compare the legal entity list with the columns inside every consolidation sum range, and the sum of the entity totals with the pre-elimination total.</li>
+        <li><strong>Recompute one residual by hand.</strong> For one foreign entity, rebuild the movement in the translation reserve from opening net assets, profit, any dividends or capital movements, and the rates. For one partly owned entity, rebuild the non-controlling share of profit and equity.</li>
+      </ol>
+      <p>If all six pass, the workbook is doing its job: keep it and retest once a year. If one or two fail, fix them, add the controls above where they apply, and retest at the next close. If the first and fourth both fail and two or more of the five conditions apply, the group has outgrown the file.</p>
+
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
+
+      </footer>
+    </article>
+  </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Outgrowing the consolidation workbook?</h2>
+        <p class="max-w-[52ch] text-ink-soft">See what <a class="text-burgundy underline underline-offset-2" href="/basin">Basin</a> does for a small group, open the <a class="text-burgundy underline underline-offset-2" href="https://basin.finance/demo" rel="noopener noreferrer" target="_blank">live demo</a> on seeded data, or book an assessment.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line py-10">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting#offers">Fixed scope</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/company/full-clear/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="/script.js?v=7" defer></script>
+
+</body>
+</html>

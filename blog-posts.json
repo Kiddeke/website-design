@@ -2,6 +2,292 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "How to tell when a group has reached OneStream scale, and what carries over",
+      "date": "2026-12-15",
+      "page": "blogpost32",
+      "category": "Consulting",
+      "summary": "OneStream's own 10-K sets no minimum company size, so here are the structural signals that a growing group has outgrown a small-group close, what owning an enterprise platform costs, and what carries over.",
+      "topics": [
+        "OneStream",
+        "platform selection",
+        "financial consolidation",
+        "month-end close",
+        "Basin",
+        "mid-market finance",
+        "EPM ownership",
+        "intercompany"
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1889956/000119312526076771/ck0001889956-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1889956/000119312526151965/d126711d1512g.htm",
+        "https://tei.forrester.com/go/onestream/finance",
+        "https://isg-one.com/analyst-perspective/consolidation-software-builds-staff-effectiveness-in-midsize-companies",
+        "https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf",
+        "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/",
+        "https://www.sec.gov/rules-regulations/2003/03/managements-report-internal-control-over-financial-reporting-certification-disclosure-exchange-act"
+      ]
+    },
+    {
+      "title": "What a controller should demand of any consolidation tool",
+      "date": "2026-12-15",
+      "page": "blogpost31",
+      "category": "Consulting",
+      "summary": "Eight demands to make of any consolidation tool, each with a ten-minute demo test, from drill-down and FX translation to period locks and the audit trail.",
+      "topics": [
+        "consolidation software selection",
+        "vendor demo tests",
+        "drill-down to source",
+        "FX translation",
+        "intercompany eliminations",
+        "non-controlling interest",
+        "journal segregation of duties",
+        "period lock",
+        "audit trail",
+        "cash flow reconciliation",
+        "IFRS 10",
+        "IAS 21",
+        "IAS 7",
+        "SEC ICFR guidance",
+        "Basin"
+      ],
+      "sources": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html",
+        "https://www.govinfo.gov/content/pkg/FR-2007-06-27/html/E7-12299.htm",
+        "https://www.icaew.com/technical/audit-and-assurance/audit/risk-assessment-internal-control-and-response/efficient-journals-testing",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html",
+        "https://basin.finance/demo"
+      ]
+    },
+    {
+      "title": "When spreadsheet consolidation stops being safe",
+      "date": "2026-12-15",
+      "page": "blogpost30",
+      "category": "Consulting",
+      "summary": "When an Excel consolidation is still the right tool for a small group, the five conditions that change the answer, and six tests to run on your own workbook.",
+      "topics": [
+        "spreadsheet consolidation",
+        "Excel close risk",
+        "spreadsheet error research",
+        "intercompany eliminations",
+        "FX translation",
+        "non-controlling interest",
+        "period lock",
+        "audit trail",
+        "small multi-entity groups",
+        "Basin"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/0802.3457",
+        "https://arxiv.org/pdf/0802.3457",
+        "https://eusprig.org/research-info/horror-stories/",
+        "https://www.sec.gov/Archives/edgar/data/1737927/000156459019003576/cgc-6ka_20190215.htm",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html",
+        "https://basin.finance/demo",
+        "https://isg-one.com/analyst-perspective/consolidation-software-builds-staff-effectiveness-in-midsize-companies"
+      ]
+    },
+    {
+      "title": "You inherited a OneStream application: what to check first",
+      "date": "2026-12-15",
+      "page": "blogpost29",
+      "category": "Consulting",
+      "summary": "What to inventory, what to leave alone and six checks to run before your first close as the owner of a OneStream application someone else built.",
+      "topics": [
+        "inherited OneStream application",
+        "application inventory",
+        "application handover",
+        "business rules",
+        "encrypted business rules",
+        "Task Scheduler",
+        "Task Activity",
+        "workflow locks",
+        "journal security",
+        "IT general controls",
+        "upgrade readiness",
+        "Application Cleanup"
+      ],
+      "sources": [
+        "https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf",
+        "https://documentation.onestream.com/1384528/Content/RPTA/Overview.html",
+        "https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf",
+        "https://www.govinfo.gov/content/pkg/FR-2007-06-27/html/E7-12299.htm",
+        "https://documentation.onestream.com/1384528/Content/ACM/Overview.html"
+      ]
+    },
+    {
+      "title": "What to verify before a OneStream platform upgrade",
+      "date": "2026-12-15",
+      "page": "blogpost28",
+      "category": "Technical",
+      "summary": "A checklist for any OneStream version jump: .NET runtime, solution compatibility, business rules, integrations, sign-on and the finance tie-out.",
+      "topics": [
+        "OneStream platform upgrade",
+        "upgrade checklist",
+        ".NET 10 runtime",
+        "solution compatibility",
+        "business rules",
+        "custom DLLs",
+        "Smart Integration Connector",
+        "authentication",
+        "finance baseline",
+        "regression testing",
+        "close calendar"
+      ],
+      "sources": [
+        "https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf",
+        "https://documentation.onestream.com/docs/Content/PDFs/OneStream_Version_9.4.0_Release_Notes.pdf",
+        "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+        "https://documentation.onestream.com/docs/Content/Solution_Compatibility/Solution_Compatibility.html"
+      ]
+    },
+    {
+      "title": "Intercompany reconciliation: how to keep differences out of the plug account",
+      "date": "2026-12-15",
+      "page": "blogpost27",
+      "category": "Technical",
+      "summary": "Why intercompany pairs disagree, how OneStream eliminates at the first common parent, and a close routine that keeps differences out of the plug account.",
+      "topics": [
+        "intercompany reconciliation",
+        "intercompany eliminations",
+        "plug account",
+        "intercompany matching",
+        "FX translation",
+        "IAS 21",
+        "IFRS 10",
+        "OneStream",
+        "Transaction Matching",
+        "topside journals",
+        "month-end close",
+        "Basin"
+      ],
+      "sources": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html",
+        "https://www.prnewswire.com/news-releases/intercompany-accounting-activity-poses-corporate-risk-300313029.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html",
+        "https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf",
+        "https://www.onestream.com/blog/easing-the-headache-of-intercompany-eliminations/",
+        "https://documentation.onestream.com/docs/Content/TXM/Rules.html",
+        "https://www.onestream.com/solutions/transaction-matching/",
+        "https://basin.finance/demo"
+      ]
+    },
+    {
+      "title": "A month-end close checklist for a multi-entity group",
+      "date": "2026-12-15",
+      "page": "blogpost26",
+      "category": "Consulting",
+      "summary": "A close checklist for the group half of month-end (load, translate, match and eliminate intercompany, adjust, split ownership, review and lock), with what each step waits on, the evidence it should leave and how it fails.",
+      "topics": [
+        "month-end close",
+        "close checklist",
+        "multi-entity consolidation",
+        "intercompany eliminations",
+        "FX translation",
+        "non-controlling interest",
+        "period lock",
+        "close benchmarks",
+        "Basin"
+      ],
+      "sources": [
+        "https://www.onestream.com/blog/financial-close-checklist/",
+        "https://www.cfo.com/news/metric-of-the-month-cycle-time-for-monthly-close/659297/",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias7.html",
+        "https://isg-one.com/analyst-perspective/consolidation-software-builds-staff-effectiveness-in-midsize-companies"
+      ]
+    },
+    {
+      "title": "Signs a OneStream implementation needs a rescue, and what to do first",
+      "date": "2026-12-15",
+      "page": "blogpost25",
+      "category": "Consulting",
+      "summary": "Six signs a OneStream build needs a rescue, how to trace one closed period through the Consolidation dimension to find the fault, and the evidence for fixing in place or rebuilding.",
+      "topics": [
+        "OneStream rescue",
+        "stalled implementation",
+        "parallel close",
+        "intercompany plug accounts",
+        "Consolidation dimension trace",
+        "fix or rebuild decision",
+        "business rules",
+        "workflow locks and security",
+        "UAT workarounds",
+        "Build Diagnostic"
+      ],
+      "sources": [
+        "https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf",
+        "https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf"
+      ]
+    },
+    {
+      "title": "How to evaluate a OneStream implementation partner",
+      "date": "2026-12-15",
+      "page": "blogpost24",
+      "category": "Consulting",
+      "summary": "A partner tier describes the firm, not your project: how to check named people, credentials, references and the statement of work before you select.",
+      "topics": [
+        "implementation partner selection",
+        "OneStream partner tiers",
+        "Diamond Partner",
+        "OneStream certification",
+        "Credly badges",
+        "named architect",
+        "reference calls",
+        "statement of work",
+        "reconciliation tolerances",
+        "parallel close",
+        "change orders",
+        "independent consultant"
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1889956/000119312526076771/ck0001889956-20251231.htm",
+        "https://www.onestream.com/partners/",
+        "https://www.onestream.com/find-a-partner/",
+        "https://www.consultancy.eu/news/3765/onestream-elevates-agium-epm-to-its-new-top-partner-rank",
+        "https://www.onestream.com/ges/certification/",
+        "https://www.onestream.com/ges/certification/exams/",
+        "https://www.onestream.com/ges/certification/faq/",
+        "https://www.onestream.com/ges/certification/credentials/",
+        "https://www.cpapracticeadvisor.com/2026/12/14/riveron-expands-onestream-capabilities-through-partnership-with-nova-advisory/196064/"
+      ]
+    },
+    {
+      "title": "How to scope a OneStream implementation before you sign the statement of work",
+      "date": "2026-12-15",
+      "page": "blogpost23",
+      "category": "Consulting",
+      "summary": "Scope a OneStream implementation from your close calendar: the six inputs that size the work, what belongs in phase one, and what a statement of work should name before you sign.",
+      "topics": [
+        "OneStream implementation",
+        "scoping",
+        "statement of work",
+        "close calendar",
+        "implementation partner selection",
+        "phasing",
+        "parallel close",
+        "change orders",
+        "Smart Integration Connector",
+        "IFRS 10"
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1889956/000119312526076771/ck0001889956-20251231.htm",
+        "https://www.onestream.com/resources/onestream-implementation-guide/",
+        "https://cdn.sanity.io/files/8riso4ej/production/77b5ae41d37b0bc9a0cd602f3c79b78039af4d71.pdf",
+        "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
+        "https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng",
+        "https://www.ifrs.org/issued-standards/list-of-standards/ias-28-investments-in-associates-and-joint-ventures/",
+        "https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/",
+        "https://tei.forrester.com/go/onestream/finance",
+        "https://documentation.onestream.com/docs/Content/PDFs/Upgrade_Guide.pdf",
+        "https://documentation.onestream.com/docs/Content/SIC/Installation%20and%20Setup/Setup%20Overview.html",
+        "https://documentation.onestream.com/docs/Content/SIC/Requirements.html",
+        "https://documentation.onestream.com/docs/Content/IDM/OneStream%20IdentityServer.html"
+      ]
+    },
+    {
       "title": "Riveron acquires OneStream partner Nova Advisory",
       "date": "2026-12-15",
       "page": "blogpost22",

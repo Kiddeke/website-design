@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=29">
+    <meta property="og:site_name" content="Full Clear">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://www.fullclearsolutions.com/blogpost27" />
+    <meta name="description" content="Why intercompany pairs disagree, how OneStream eliminates at the first common parent, and a close routine that keeps differences out of the plug account.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="Intercompany reconciliation in practice | Full Clear">
+    <meta property="og:description" content="Why intercompany pairs disagree, how OneStream eliminates at the first common parent, and a close routine that keeps differences out of the plug account.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/blogpost27">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:title" content="Intercompany reconciliation in practice | Full Clear">
+    <meta name="twitter:description" content="Why intercompany pairs disagree, how OneStream eliminates at the first common parent, and a close routine that keeps differences out of the plug account.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/og.png">
+    <!-- seo:meta:end -->
+    <title>Intercompany reconciliation in practice | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Intercompany reconciliation: how to keep differences out of the plug account",
+      "datePublished": "2026-12-15",
+      "author": { "@type": "Person", "name": "Grant Deker" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "logo": { "@type": "ImageObject", "url": "https://www.fullclearsolutions.com/images/apple-touch-icon.png" } },
+      "mainEntityOfPage": "https://www.fullclearsolutions.com/blogpost27"
+    }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="sticky top-0 z-20 border-b border-line bg-paper/92 backdrop-blur-[8px]">
+  <div class="mx-auto flex h-[68px] max-w-[1120px] items-center justify-between px-6">
+    <a class="flex shrink-0 items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+        <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+        <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+        <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+      </svg>
+      <span class="font-display text-xl font-semibold tracking-[-0.01em]">Full Clear</span>
+    </a>
+
+    <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
+      <a class="nav-link" href="/consulting">Services</a>
+      <a class="nav-link" href="/onestream">OneStream</a>
+      <a class="nav-link" href="/ai">AI</a>
+      <a class="nav-link" href="/basin">Basin</a>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+      <a class="btn btn-primary whitespace-nowrap !px-[18px] !py-[9px]" href="/contact">Book an assessment</a>
+    </nav>
+
+    <details id="mobile-nav" class="relative md:hidden">
+      <summary class="btn btn-ghost !px-3 !py-[7px] list-none [&::-webkit-details-marker]:hidden" aria-label="Navigation menu">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
+        </svg>
+      </summary>
+      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+        <a class="mobile-nav-link" href="/consulting">Services</a>
+        <a class="mobile-nav-link" href="/onestream">OneStream</a>
+        <a class="mobile-nav-link" href="/ai">AI</a>
+        <a class="mobile-nav-link" href="/basin">Basin</a>
+        <a class="mobile-nav-link" href="/about">About</a>
+        <a class="mobile-nav-link is-active" href="/blog" data-active-section="true">Blog</a>
+        <a class="mobile-nav-link" href="/partners">For firms (C2C)</a>
+        <a class="btn btn-primary mt-2 text-center" href="/contact">Book an assessment</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+
+<main id="main" class="py-12 lg:py-16">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <article class="article mx-auto max-w-[720px]">
+      <header class="mb-10 border-b border-line pb-8">
+        <a href="/blog" class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline">&larr; All articles</a>
+        <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-burgundy">Technical &middot; 10 min read</p>
+        <h1 class="mt-2 mb-4 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.15] tracking-[-0.015em] text-ink">Intercompany reconciliation: how to keep differences out of the plug account</h1>
+        <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-soft">By <a href="/about" rel="author" class="text-ink no-underline hover:text-burgundy">Grant Deker</a> &middot; <time datetime="2026-12-15">Dec 15, 2026</time></p>
+      </header>
+
+      <p class="lead">The arithmetic of an intercompany elimination is easy: remove both sides and nothing is left. The work is getting two controllers to agree on one balance before consolidation day. When they do not, the difference lands in a plug account, the balance sheet still balances, and the question of who was right waits until someone asks.</p>
+
+      <p>The accounting requirement leaves no room. Under <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html" rel="noopener noreferrer" target="_blank">IFRS 10, paragraph B86(c)</a>, consolidated statements eliminate in full the intragroup assets, liabilities, equity, income, expenses and cash flows from transactions between group entities. (This article cites IFRS. US GAAP reporters should confirm the equivalent treatment.)</p>
+      <p>The practice is harder. In a <a href="https://www.prnewswire.com/news-releases/intercompany-accounting-activity-poses-corporate-risk-300313029.html" rel="noopener noreferrer" target="_blank">Deloitte poll published in 2016</a>, taken during a webcast with more than 3,800 participants, respondents named their greatest challenge in implementing intercompany accounting. Disparate software systems led (21.4%), followed by intercompany settlement (16.8%), complex intercompany agreements (16.7%) and transfer pricing compliance (13.3%). Only 9.2% said their organization had a "holistic, efficient and well-communicated" framework. The poll is ten years old and a webcast audience is not a scientific sample. The list will still look familiar.</p>
+
+      <h2>Why pairs disagree</h2>
+      <p>Almost every intercompany difference has one of five causes. They need different fixes, so name the cause before anyone posts an entry.</p>
+      <ul>
+        <li><strong>Timing and cutoff.</strong> The seller invoices on the last day of the month. The buyer books the invoice when it arrives, in the next period.</li>
+        <li><strong>Wrong account or partner.</strong> One side books to an intercompany account with the correct partner. The other books to third-party payables, or tags the parent when the invoice came from a subsidiary. The amounts agree and the pair still fails to eliminate.</li>
+        <li><strong>FX.</strong> Two functional currencies, an invoice in one of them, income translated at an average rate and balances at the closing rate.</li>
+        <li><strong>Disputed charges.</strong> A management fee or recharge that the receiving entity has not accepted, so it books part of it or none.</li>
+        <li><strong>One-sided entries.</strong> A late accrual, a correction or a topside adjustment that only one party knows about.</li>
+      </ul>
+      <p>The first two are data problems. The last two are agreement problems. FX is the odd one, because part of it is not a problem at all.</p>
+
+      <h2>The exchange difference that is not an error</h2>
+      <p>Suppose a US entity invoices its Singapore sister company in US dollars. Singapore's functional currency is the Singapore dollar, so it holds a foreign currency payable. Under <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html" rel="noopener noreferrer" target="_blank">IAS 21</a> (paragraphs 23 and 28), it retranslates that payable at each closing rate and books the exchange difference in its own profit or loss. On consolidation into US dollars, the payable translates back to the same amount as the receivable and the balances eliminate. The exchange gain or loss stays.</p>
+      <p>It is meant to. Paragraph 45 of the same standard says an intragroup monetary asset or liability, short-term or long-term, cannot be eliminated against the corresponding intragroup balance without showing the results of currency fluctuations in the consolidated statements, because the item is a commitment to convert one currency into another. The difference is recognized in profit or loss, or in other comprehensive income when the item forms part of a net investment in a foreign operation (paragraph 32).</p>
+      <p>In practice:</p>
+      <ul>
+        <li><strong>Do not chase that gain or loss as a mismatch,</strong> and do not let anyone "fix" it with an entry.</li>
+        <li><strong>Compare pairs in the transaction currency.</strong> IAS 21 translates a foreign operation's assets and liabilities at the closing rate and accepts a period average as a practical rate for income and expenses unless exchange rates fluctuate significantly (paragraphs 39 and 40). A charge booked at a spot rate and translated back at an average rarely returns the exact invoice amount, so a small translated difference on an income statement pair can be rate noise. In invoice currency, the two sides either agree or they do not.</li>
+        <li><strong>Watch for balance sheet differences that move with the exchange rate.</strong> A receivable and payable that drift apart each month with no new transactions usually mean one entity is not retranslating its balance. That is a real error, and the fix belongs in that entity's ledger.</li>
+      </ul>
+
+      <h2>How OneStream eliminates</h2>
+      <p>OneStream's <a href="https://documentation.onestream.com/1384528/Content/PDFs/Design_and_Reference_Guide.pdf" rel="noopener noreferrer" target="_blank">Design and Reference Guide</a> (8.0.1 release, a large PDF; check your own version) lists three prerequisites for a transaction to eliminate. Both entities have Is IC Entity set to True. The accounts have Is IC Account set to True and a Plug Account pointing to a third account. Each entry names its partner in the Intercompany (IC) dimension member. The guide describes that third account as the "Intercompany Plug Account to handle any non-eliminating transactions."</p>
+      <p>Nothing eliminates at the entities themselves. In the guide's words, eliminations "occur once the values roll up to a common Parent," with any discrepancies posted to the plug account at that level. OneStream's own summary is that <a href="https://www.onestream.com/blog/easing-the-headache-of-intercompany-eliminations/" rel="noopener noreferrer" target="_blank">eliminations "automatically occur at the first common parent in every alternate hierarchy."</a></p>
+      <p>What that means for report readers:</p>
+      <ul>
+        <li>A sub-consolidation below the common parent still shows the gross balance, and the same pair can eliminate at different parents in legal and management hierarchies.</li>
+        <li>The plug keeps the consolidated balance sheet in balance. A balanced consolidation therefore says nothing about whether intercompany agreed.</li>
+        <li>The plug balance at a parent is the net of every pair that eliminates there. Two wrong pairs can offset each other to a small number.</li>
+      </ul>
+      <p>Treat the plug account as a report. It tells you what did not agree, at which parent, and by how much. Someone still has to decide which side was wrong.</p>
+
+      <h2>Give every pair an owner and a rule</h2>
+      <p>List every pair that traded in the last twelve months. For each, write down four things.</p>
+      <ol>
+        <li><strong>Who is right by default.</strong> A workable default: the seller's invoice (or the lender's statement) stands and the buyer books to it. A buyer that disagrees raises a dispute but still books the charge. The reverse also works. Having no convention is what fails.</li>
+        <li><strong>A tolerance,</strong> set per pair in transaction currency. Keep it small enough that all tolerated differences together are clearly immaterial.</li>
+        <li><strong>A deadline.</strong> Set an intercompany invoicing cutoff ahead of period end and a confirmation deadline before entities certify, so the buyer has time to book what the seller issued.</li>
+        <li><strong>An escalation.</strong> Name the person who decides when the two sides have not agreed by the deadline, and record the decision against the pair.</li>
+      </ol>
+      <p>The guide's matching example shows an entity marked as balanced because it is within a $1 tolerance, with its $0.59 discrepancy still booked to the plug account. Tolerance decides what people chase. It does not decide what posts.</p>
+
+      <h2>Match before consolidation day</h2>
+      <p>The cheapest moment to fix a difference is while both entity ledgers are still open. According to the same guide, intercompany matching is enabled on a Workflow Profile, at any of its channels, with parameters that include a plug account filter, a matching tolerance, and entity and partner filters. Preparers see each counterparty's difference in reporting, entity and partner currency. They can set a status (Not Started, Loaded, Adjusting, Disputed, Finalized) and leave comments the counterparty can read.</p>
+      <p>If matching appears only on a corporate review profile, the first person to see a difference is the one least able to fix it. Put it in each entity's own workflow, make it part of what a controller certifies, and put a deadline on "Disputed."</p>
+      <p>Balance matching tells you a pair is off by 30, not which invoice. That is the job of transaction-level matching. OneStream's <a href="https://documentation.onestream.com/docs/Content/TXM/Rules.html" rel="noopener noreferrer" target="_blank">Transaction Matching documentation</a> describes ordered rules that match one to one, one to many or many to many, with tolerances on amount and date fields. OneStream <a href="https://www.onestream.com/solutions/transaction-matching/" rel="noopener noreferrer" target="_blank">lists intercompany among its use cases</a>. The 8.0.1 guide lists a Financial Close user type for the Account Reconciliation and Transaction Matching MarketPlace solutions, so check what your licenses cover. Transaction matching earns its place when invoice volume is high and most differences are timing. A group with a few recurring recharges per pair can usually work from the balance report and a shared invoice listing.</p>
+
+      <h2>What to do with a real difference</h2>
+      <p>In order of preference:</p>
+      <ol>
+        <li><strong>Correct at source.</strong> The entity in error books the entry in its own ledger and reloads. Local books and group books then agree.</li>
+        <li><strong>Post a documented topside.</strong> If the ledger is closed, post a journal in the consolidation system against the entity in error, tagged with the partner so it eliminates. Give it a reason code, and have one person prepare it and another post it. Decide up front whether it reverses: if the entity books the correction next month and the journal stays, you have counted it twice.</li>
+        <li><strong>Leave it visible.</strong> An immaterial or unresolved difference can stay open at sign-off, with an owner and an explanation. A listed difference is defensible. An unknown one is not.</li>
+      </ol>
+      <p>Never post a parent-level entry to the plug account to make it zero. That hides the difference from the only report built to show it.</p>
+      <p>Here is a visible difference. <a href="/basin">Basin</a>, the close platform we build for small groups, ships with a seeded five-entity demo in which the US entity charged Singapore for shared services and Singapore booked less.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Basin seeded demo: US and Singapore intercompany differences in USD thousands">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">US and Singapore pair</th>
+              <th scope="col">US</th>
+              <th scope="col">Singapore</th>
+              <th scope="col">Difference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Income statement:</strong> revenue vs expense</td>
+              <td>430</td>
+              <td>400</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td><strong>Balance sheet:</strong> receivable vs payable</td>
+              <td>430</td>
+              <td>401</td>
+              <td>29</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="font-mono text-[0.72rem] text-ink-soft">Seeded demo data from Basin, USD thousands. Not client data.</p>
+      <p>There is one booking error here, not two. Singapore carries the same Singapore dollar amount on both lines. The expense translates at the year-to-date average rate and the payable at the closing rate, which is why the differences are 30 and 29. (The demo data is simplified: a US dollar payable retranslated at the closing rate would also differ by 30.) Basin removes both sides at the first parent that owns both entities and puts what does not cancel on an intercompany differences line, where it stays until someone fixes the trial balance or posts a journal. You can open the pair in the <a href="https://basin.finance/demo" rel="noopener noreferrer" target="_blank">read-only demo</a>.</p>
+
+      <h2>Design choices that prevent differences</h2>
+      <ul>
+        <li><strong>One intercompany chart.</strong> Define reciprocal account pairs for the whole group (receivable and payable, revenue and cost, loan receivable and loan payable) and give each pair its own plug account. A plug balance then tells you what kind of difference it is.</li>
+        <li><strong>A mandatory partner at load.</strong> A line on an intercompany account with no partner should fail the load. If it loads anyway, it sits outside elimination and nobody is told.</li>
+        <li><strong>Reject unknown partners.</strong> The OneStream guide describes an IC Constraint and an IC Member Filter that restrict an entity to a defined list of partners. Basin's import classifies every row, flags an unknown partner, and loads nothing until every row resolves.</li>
+        <li><strong>Keep intercompany accounts simple.</strong> The guide notes that using Extensible Dimensionality to extend accounts used in intercompany matching "is not a recommended practice."</li>
+      </ul>
+
+      <h2>What to verify in your next close</h2>
+      <p>Four checks, all from data you already have.</p>
+      <ul>
+        <li><strong>Plug balance by pair at each parent.</strong> Review it in every hierarchy you report, never as a single net total.</li>
+        <li><strong>Age of open differences.</strong> The same difference on a pair for two or more periods is a dispute nobody escalated or a correction nobody booked.</li>
+        <li><strong>Topsides touching intercompany accounts.</strong> Count them, and count how many repeat every month. A repeating topside is a source fix that never happened.</li>
+        <li><strong>One-sided pairs.</strong> Entity A reports a balance with B and B reports nothing with A: usually a wrong account or partner tag.</li>
+      </ul>
+      <p>If the plug is small by pair, differences are young, and topsides are rare and documented, the process is working. If the plug is small only in total, look again.</p>
+
+      <footer class="mt-14 border-t border-line pt-8">
+        <div class="flex items-start gap-4">
+          <img src="/images/grant-deker-96.jpg" alt="" class="h-12 w-12 shrink-0 rounded-full object-cover" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <p class="font-display text-[1.05rem] font-semibold text-ink"><a href="/about" class="no-underline hover:text-burgundy">Grant Deker</a></p>
+            <p class="mt-0.5 text-[0.9rem] text-ink-soft">Founder of Full Clear and OneStream Solution Architect. Enterprise OneStream implementations, migrations, and upgrades across Capital One, GDIT, Mattress Firm, and Penske.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 border-t border-line pt-6">
+          <p class="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft">Related reading</p>
+          <ul class="rule-list">
+            <li><a href="/blogpost18">What building a consolidation engine taught us about the close</a></li>
+            <li><a href="/basin">Basin: Full Clear's consolidation platform</a></li>
+            <li><a href="/blogpost6">UAT best practices for OneStream implementations</a></li>
+          </ul>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <section class="mt-16 border-t border-line pt-16">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[30ch] text-[clamp(1.7rem,3vw,2.3rem)]">Intercompany differences holding up the close?</h2>
+        <p class="max-w-[52ch] text-ink-soft">We review partner tagging, plug accounts, matching settings and close sequencing in a live OneStream application and tell you plainly what we would change. See our <a class="text-burgundy underline underline-offset-2" href="/consulting#optimize">Optimize work</a> or book an assessment.</p>
+      </div>
+      <a class="btn btn-primary shrink-0 max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line py-10">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+      <div>
+        <a class="inline-flex items-center gap-2.5 text-ink no-underline" href="/" aria-label="Full Clear home">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" class="stroke-burgundy" stroke-width="3" stroke-linecap="round"/>
+            <rect x="12" y="21" width="4.5" height="7" rx="1" class="fill-ink"/>
+            <rect x="18" y="16" width="4.5" height="12" rx="1" class="fill-ink"/>
+            <rect x="24" y="11" width="4.5" height="17" rx="1" class="fill-burgundy"/>
+          </svg>
+          <span class="font-display text-base font-semibold tracking-[-0.01em]">Full Clear</span>
+        </a>
+        <p class="mt-3 font-mono text-[0.7rem] tracking-[0.06em] text-ink-soft">&copy; 2026 FULL CLEAR SOLUTIONS &middot; INDEPENDENT ONESTREAM CONSULTANCY</p>
+      </div>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.08em] md:max-w-[580px] md:justify-end" aria-label="Footer">
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting">Services</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/consulting#offers">Fixed scope</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/onestream">OneStream</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/ai">AI</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/basin">Basin</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/about">About</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/blog">Blog</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/partners">For firms</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/dashboard">Dashboard demo</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/contact">Contact</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="/privacy">Privacy</a>
+        <a class="inline-block py-1.5 text-ink-soft no-underline transition-colors duration-150 hover:text-burgundy" href="https://www.linkedin.com/company/full-clear/" target="_blank" rel="noopener noreferrer">LinkedIn&nbsp;&#8599;</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="/script.js?v=7" defer></script>
+
+</body>
+</html>
