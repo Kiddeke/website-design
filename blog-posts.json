@@ -2,6 +2,26 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "OneStream and Deloitte France form a finance AI alliance",
+      "date": "2026-12-17",
+      "page": "blogpost23",
+      "category": "Industry news",
+      "summary": "A France-only alliance built on Deloitte's OneStream work since 2019; three stated priorities, no terms, products, or team size disclosed.",
+      "topics": [
+        "Deloitte France",
+        "strategic alliance",
+        "France",
+        "finance AI",
+        "implementation partners",
+        "partner news"
+      ],
+      "sources": [
+        "https://www.prnewswire.com/fr/communiques-de-presse/onestream-et-deloitte-france-sallient-pour-accelerer-la-transformation-de-la-finance-a-lere-de-lia-302968366.html",
+        "https://ffnews.com/news/onestream-and-deloitte-france-join-forces-to-accelerate-finance-transformation-i-b8ef79fd",
+        "https://www.onestream.com/news/onestream-software-and-kpmg-in-france-announce-their-partnership-to-help-organizations-conquer-complexity-and-drive-finance-transformation-in-france/"
+      ]
+    },
+    {
       "title": "Riveron acquires OneStream partner Nova Advisory",
       "date": "2026-12-15",
       "page": "blogpost22",
