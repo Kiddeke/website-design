@@ -2,6 +2,28 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "Hg says OneStream's AI revenue reached $30M in ARR",
+      "date": "2026-12-19",
+      "page": "blogpost24",
+      "category": "Industry news",
+      "summary": "Hg's year-end review puts OneStream's AI product ARR at $30M across 150 customer accounts, with a 12-point EBITDA margin gain forecast for 2026.",
+      "topics": [
+        "Hg",
+        "HgCapital Trust",
+        "AI revenue",
+        "ARR",
+        "SensibleAI",
+        "EBITDA margin",
+        "renewals",
+        "private equity"
+      ],
+      "sources": [
+        "https://www.fmp-tv.co.uk/2026/12/17/hg-2026-review-private-equity-ai-software/",
+        "https://www.hgcapitaltrust.com/~/media/Files/H/Hgcapital-Trust-V2/documents/investors/publications/2026/capital-markets-day-2026/portco-profile-onestream.pdf",
+        "https://www.prnewswire.com/news-releases/onestream-announces-completion-of-acquisition-by-hg-for-6-4-billion-302731460.html"
+      ]
+    },
+    {
       "title": "OneStream and Deloitte France form a finance AI alliance",
       "date": "2026-12-17",
       "page": "blogpost23",
