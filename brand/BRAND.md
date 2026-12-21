@@ -15,11 +15,11 @@ Use CSS custom properties (or the Tailwind v4 `@theme` block below). Never intro
 
 | Token | Hex | Use |
 |---|---|---|
-| `--color-paper` | `#FAF8F5` | Page background (warm off-white, never pure white pages) |
+| `--color-paper` | `#FAF8F2` | Page background (warm off-white, never pure white pages) |
 | `--color-card` | `#FFFFFF` | Card/surface background |
 | `--color-ink` | `#1C171A` | Headings, primary text, dark band backgrounds |
 | `--color-ink-soft` | `#4E4549` | Body text, secondary text |
-| `--color-burgundy` | `#7A1F31` | Brand color: primary CTAs, links, accents, logo |
+| `--color-burgundy` | `#8C1833` | Brand color: primary CTAs, links, accents, logo |
 | `--color-burgundy-deep` | `#5C1624` | Hover state for burgundy |
 | `--color-slate` | `#3E5C76` | Secondary accent, focus rings, charts |
 | `--color-line` | `#E5DFD7` | Hairline rules, borders, dividers |
@@ -29,12 +29,12 @@ On dark (`--color-ink`) backgrounds: text `#F1ECEE`, muted text `#C9C2C5`, burgu
 
 ### 2.1 Product exception: Basin
 
-Basin is Full Clear's own close platform, with its own identity (light by default with neutral surfaces and one teal accent, an optional dark mode, and the watershed mark). On the Basin page only, two things may appear outside the palette above, because they *are* the product:
+Basin is Full Clear's own close platform, with its own identity (light by default with neutral surfaces and one blue accent, an optional dark mode, and the watershed mark). On the Basin page only, two things may appear outside the palette above, because they *are* the product:
 
 - **Product screenshots** of Basin in its default light mode, shown as-is, framed by Full Clear's focus brackets (Full Clear's frame, Basin's content), captioned "seeded demo data — not client data."
-- **The Basin mark**, in `--color-basin-teal` (`#0A766D`, Basin's light-mode `accent`, about 5:1 on paper).
+- **The Basin mark**, in `--color-basin-blue` (`#195EA0`, about 6:1 on paper). The focus brackets around the Basin screenshot use the same blue.
 
-Never use Basin teal for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
+Never use Basin blue for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
 
 ### 2.2 Named offers
 
@@ -48,14 +48,16 @@ Full Clear sells a small set of named, fixed-scope offers. Each is a page of its
 | Camber | `/camber` | Optimize | `#F4F2ED` | `#181A1B` | `#9E5A1E` bronze | `#D98B43` |
 | First Chair | `/first-chair` | For firms | `#FBF7EC` | `#1A1512` | ink | `#F2C230` gold |
 
+Visitors see descriptive names; the names above survive only in URLs, tokens and class names: Sounding Line is **Build Diagnostic**, Rulewright is **Rule Refactoring**, Taper is **Application Cleanup**, Camber is **Readiness Check**, First Chair is **Lead Architect**.
+
 The values live as tokens in `src/style.css` (`--color-<offer>-paper`, `-ink`, accent, lift).
 
 Rules:
 
 - The scheme applies inside `<main>` of that offer's own page, through the `offer-theme offer-<slug>` classes, which remap the core tokens (paper, ink, burgundy, line, on-dark). Components are unchanged: use the normal classes and they take the scheme. The header and footer stay Full Clear.
-- The accent takes burgundy's role on the page (buttons, eyebrows, links, the italic hero phrase). The lift color is for the dark band only, where it replaces the accent.
+- The accent takes burgundy's role on the page (buttons, eyebrows, links, the hero underline). The lift color is for the dark band only, where it replaces the accent.
 - First Chair has no accent of its own: ink does that job, the hero sits on gold, and gold is the lift on the dark band.
-- Outside its own page, an offer's scheme appears in two places only: its small mark in an offer list, and its tile in the homepage "Named offers" grid (each tile carries `offer-theme offer-<slug>`).
+- Outside its own page, an offer's scheme appears in two places only: its small mark in an offer list, and the top rule and mark of its tile in the fixed-scope catalog on `/consulting#offers`.
 - Type, layout, the ledger card and the one dark band are standard Full Clear on every offer page.
 - Offer pages carry no prices, durations, or client results until the owner supplies real ones.
 
@@ -63,11 +65,11 @@ Rules:
 
 ```css
 @theme {
-  --color-paper: #FAF8F5;
+  --color-paper: #FAF8F2;
   --color-card: #FFFFFF;
   --color-ink: #1C171A;
   --color-ink-soft: #4E4549;
-  --color-burgundy: #7A1F31;
+  --color-burgundy: #8C1833;
   --color-burgundy-deep: #5C1624;
   --color-slate: #3E5C76;
   --color-line: #E5DFD7;
@@ -86,13 +88,14 @@ Google Fonts import: `Spectral:wght@400;500;600`, `Public+Sans:wght@400;500;600`
 
 | Role | Face | Rules |
 |---|---|---|
-| Display / headings | **Spectral** 500–600 | Letter-spacing −0.01 to −0.015em, line-height 1.1–1.2. One emphasized phrase per hero carries the total rule (`.total`, see §5.4), e.g. "in full clarity." No italic or accent-colored headline phrases |
+| Page titles and section headings | **Public Sans** 600 | Tight tracking (about −0.03 to −0.07em, tighter at larger sizes), line-height 1.03–1.1 |
+| Display contrast | **Spectral** 400–600 | The emphasized hero phrase (`.total`, see §5.4), row titles, ledger titles, dark-band headings, the featured article title, and headings in the AI guide and articles. No italic or accent-colored headline phrases, except the burgundy second line of the homepage hero |
 | Body | **Public Sans** 400–600 | 16–17px base, line-height 1.6, max width ~60ch |
 | Labels / data / eyebrows | **IBM Plex Mono** 400–500 | 11–12px, uppercase, letter-spacing 0.08–0.16em. Used for eyebrows, table figures, captions, footer |
 
-Type scale: hero `clamp(2.4rem, 4.6vw, 3.6rem)`; section h2 `clamp(1.7rem, 3vw, 2.3rem)`; card titles ~1.25rem Spectral 600.
+Type scale: homepage hero `clamp(3rem, 6.5vw, 4.95rem)`, with interior heroes set per page in `src/style.css`; section h2 `clamp(2rem, 3.5vw, 3rem)` on the homepage and `clamp(1.9rem, 3.35vw, 2.7rem)` on interior pages; row titles ~1.25rem Spectral 600.
 
-Never use Spectral for body copy or Public Sans for headlines. All numbers/data use Plex Mono.
+Never use Spectral for body copy (an article's lead paragraph and pull quotes are the exceptions). All numbers/data use Plex Mono.
 
 ## 4. Logo
 
@@ -102,11 +105,11 @@ Mark = focus brackets (burgundy) framing three rising bars (two ink, tallest bar
 
 ```svg
 <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
-  <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#7A1F31" stroke-width="3" stroke-linecap="round"/>
+  <path d="M4 13 V8 a4 4 0 0 1 4-4 h5" stroke="#8C1833" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 27 v5 a4 4 0 0 1 -4 4 h-5" stroke="#8C1833" stroke-width="3" stroke-linecap="round"/>
   <rect x="12" y="21" width="4.5" height="7" rx="1" fill="#1C171A"/>
   <rect x="18" y="16" width="4.5" height="12" rx="1" fill="#1C171A"/>
-  <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#7A1F31"/>
+  <rect x="24" y="11" width="4.5" height="17" rx="1" fill="#8C1833"/>
 </svg>
 ```
 
@@ -119,18 +122,19 @@ Rules: minimum 24px render size; clear space = height of one bar on all sides; n
 These make the site recognizably Full Clear. Use them; don't invent competing motifs.
 
 1. **Focus brackets:** two corner brackets (top-left, bottom-right, 2.5px burgundy) framing a photo or product screenshot. Max one framed element per screen. Not used on the homepage hero.
-2. **Resolve animation:** the hero's featured element (the homepage line field) animates `filter: blur(7px) → blur(0)`, opacity 0.55 → 1, over 1.6s ease-out, once on load. Always wrap in `@media (prefers-reduced-motion: reduce)` to disable.
+2. **Resolve animation:** the featured element (the Basin screenshot on `/basin`) animates `filter: blur(7px) → blur(0)`, opacity 0.55 → 1, over 1.6s ease-out, once on load. Always wrap in `@media (prefers-reduced-motion: reduce)` to disable.
 3. **Ledger statements:** content presented as close-checklist tables on a flat sheet (2px ink rule on top, double rule below, no shadow, no rounded corners) — Spectral title, hairline `--color-line` row rules, Plex Mono right-aligned figures, green "✓ Day N" statuses, mono caption bottom-right (e.g., "close cycle: 8 days → 3 days").
-4. **The total rule:** the accountant's double underline that marks a final figure. It underlines one phrase in each hero headline (`.total`, burgundy) and closes ledgers and ruled tables (3px double ink border under the last row).
-5. **Statement layout:** the homepage reads as a financial statement, not a landing page. The hero is the page's one dark ink band: a mono header strip, a centered headline (up to 6.2rem), and a full-bleed line field in which many burgundy strands (entities, currencies, intercompany) converge into one clear line (one consolidated close). The field is inline SVG colored only from tokens. Below it: sections with the label in a left margin column (`.sheet` / `.sheet-label`), the close calendar as a flat workday grid (`.cal`), and named offers as stacked full-width bands in their own schemes. Because the hero is dark, the closing assessment section on the homepage is light. No floating cards, no card grids, no split text-plus-mock-UI heroes.
+4. **The total rule:** the accountant's double underline that marks a final figure. It underlines one phrase in each interior hero headline (`.total`, burgundy; not used on the homepage hero) and closes ledgers and ruled tables (3px double ink border under the last row).
+5. **Print Studio layout:** the homepage reads as a printed statement, not a landing page. The hero is light: headline and actions on the left, and on the right a line engraving in which many strands (local ledgers) pass through eliminations and converge into one group close (`public/images/close-study.svg`). Below it: a tinted strip introducing Grant, sections with the label in a left margin column (`.sheet` / `.sheet-label`), the close calendar as a flat workday grid (`.cal`), and fixed-scope offers as ruled rows. The page's one dark ink band is the closing assessment section. No floating cards and no split text-plus-mock-UI heroes. The one sanctioned card grid is the fixed-scope catalog on `/consulting#offers`: flat, shadowless tiles with a top rule in each offer's accent.
+6. **Plates:** interior heroes pair the headline with a bespoke line engraving (`src/partials/plate-*.svg`) on a dot grid, captioned "Illustrative, not client data." Plates take their colors from the tokens, so they follow each offer's scheme.
 
 Motion elsewhere: minimal. Hover transitions 150ms ease on background/color only. No scroll-jacking, no parallax.
 
 ## 6. Components
 
-- **Buttons:** radius 4px, 12px/22px padding, Public Sans 600. Primary: burgundy bg, white text, hover burgundy-deep. Secondary: 1px ink border, transparent bg, hover inverts to ink bg / paper text. Focus-visible: 2px slate outline, 3px offset.
-- **Nav:** sticky, paper at 92% opacity + backdrop blur, 1px line border-bottom, 68px tall. Lockup left; Services / Approach / Results / primary CTA right.
-- **Sections:** 80px vertical padding, max-width 1120px, 24px side padding. Separate with 1px `--color-line` rules, not background color changes — except one dark ink band per page (testimonial/CTA) with a burgundy-left-border pull quote.
+- **Buttons:** radius 2px, 12px/22px padding, Public Sans 600. Primary: burgundy bg, white text, hover burgundy-deep. Secondary: 1px ink border, transparent bg, hover inverts to ink bg / paper text. The header CTA is ink rather than burgundy. Focus-visible: 2px slate outline, 3px offset.
+- **Nav:** sticky, paper at 92% opacity + backdrop blur, 1px line border-bottom, 68px tall. Lockup left; Services / OneStream / AI / Basin / About / Blog / primary CTA right.
+- **Sections:** 80px vertical padding, max-width 1120px, 24px side padding. Separate with 1px `--color-line` rules, not background color changes. Exceptions: one dark ink band per page, and the warm tints on the homepage founder strip and close calendar and the `/consulting` catalog.
 - **Service rows:** ruled list rows (not cards): Spectral name column, body description, mono uppercase link with → arrow. Grid `220px 1fr auto`, collapsing to stacked on mobile.
 - **Eyebrows:** every section may open with a mono uppercase burgundy eyebrow label, followed by a hairline that runs to the edge of its column.
 - **Footer:** small lockup + mono legal line: `© 2026 FULL CLEAR SOLUTIONS · INDEPENDENT ONESTREAM CONSULTANCY`.
