@@ -148,7 +148,7 @@ Quality floor: responsive to 360px, visible keyboard focus everywhere, reduced m
 - Candid-advisor tone: "no discovery theater, no 40-slide deck." Confidence through specificity (close days, cycle times), never through superlatives ("world-class," "leading," "cutting-edge" are banned).
 - Finance vocabulary, used correctly: close, consolidation, intercompany eliminations, FX translation, cube views, workflows, planning, reporting.
 - The three services are always named **Implement / Optimize / Rescue**, in that order.
-- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities." Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)." `/first-chair` speaks to the same audience and uses the same pair.
+- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities," which always links to `/consulting`; in-page jumps say what they reveal ("See the scope," "See core modules"). On `/basin` the primary is "Try live demo" and "Book an assessment" is secondary. Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)." `/first-chair` speaks to the same audience and uses the same pair.
 - Placeholder stats and quotes in mockups (e.g., "8 days → 3 days") must be replaced with real client numbers before launch — never ship invented results.
 
 ## 8. Stack recommendation
