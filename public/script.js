@@ -67,7 +67,7 @@
       } else {
         heroEyebrow.textContent = 'Contact';
         heroTitle.innerHTML = 'Book an <em class="italic text-burgundy">assessment.</em>';
-        heroLead.textContent = 'Share what you are working on. Grant replies within one business day to schedule an introductory 45-minute working session.';
+        heroLead.textContent = 'Share what you are working on. Grant replies within one business day to schedule a free 45-minute working session, and you get a written read on what to fix first.';
         document.title = 'Book an assessment | Full Clear';
       }
     }
