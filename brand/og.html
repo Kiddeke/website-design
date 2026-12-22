@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Full Clear | Share image</title>
+<!--
+  Source for public/images/og.png (1200x630). Mirrors the homepage hero; colors follow BRAND.md §2.
+  Regenerate with Chrome headless: chrome --headless=new --hide-scrollbars - -window-size=1200,630 - -screenshot=public/images/og.png brand/og.html
+  (remove the space inside each "- -")
+-->
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400&family=Public+Sans:wght@600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #FAF8F2; color: #1C171A; font-family: "Public Sans", sans-serif; position: relative; }
+  .copy { position: absolute; left: 80px; top: 72px; }
+  .lockup { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 600; letter-spacing: -0.055em; }
+  h1 { margin-top: 84px; font-size: 92px; font-weight: 600; line-height: 1.04; letter-spacing: -0.068em; white-space: nowrap; }
+  h1 span { display: block; color: #8C1833; font: 400 1.36em/0.99 "Spectral", serif; letter-spacing: -0.067em; }
+  p { margin-top: 48px; font: 500 21px/1 "IBM Plex Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #8C1833; }
+  .study { position: absolute; right: 40px; top: 0; height: 630px; width: auto; }
+</style>
+</head>
+<body>
+<img class="study" src="../public/images/close-study.svg" alt="">
+<div class="copy">
+  <div class="lockup"><img src="../public/images/mark.svg" width="66" height="66" alt="">Full Clear</div>
+  <h1>Many entities.<span>One close.</span></h1>
+  <p>Independent OneStream consulting</p>
+</div>
+</body>
+</html>

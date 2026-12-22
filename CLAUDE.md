@@ -39,6 +39,7 @@
 - `public/style.css` -- Tailwind build output (do not edit directly)
 - `public/script.js` -- dashboard AI demo JS
 - `public/images/mark.svg`, `mark-dark.svg` -- logo mark (light/dark); `og.png`, `apple-touch-icon.png` -- generated brand images
+- `brand/og.html` -- source for `public/images/og.png` (1200x630 share image; regenerate with headless Chrome, command in the file)
 - `build-html.js` -- 28-line build script for partial includes
 - `brand/capability-statement.html` -- source for `public/files/full-clear-capability-statement.pdf` (one Letter page, linked from `/partners`); after editing run `node brand/build-capability-statement.js` (needs Playwright/Chromium)
 

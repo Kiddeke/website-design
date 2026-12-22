@@ -376,7 +376,7 @@
       grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
     }
     .cal-day {
-      font-size: 0.62rem;
+      font-size: 0.69rem;
       letter-spacing: 0.06em;
       padding-left: 6px;
     }
@@ -505,7 +505,7 @@
   }
   .ledger-tag {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--color-success);
     background: var(--color-success-tint);
@@ -515,7 +515,7 @@
   }
   .ledger-tag-neutral {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--color-ink-soft);
     background: var(--color-paper);
@@ -588,7 +588,7 @@
   }
   .ledger-note {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     color: var(--color-ink-soft);
     margin-top: 14px;
     text-align: right;
@@ -1101,7 +1101,7 @@
   .ai-views:has([data-vendor="core"][aria-pressed="true"]) + .ai-matrix table { min-width: 928px }
   .ai-views:has([data-vendor="challengers"][aria-pressed="true"]) + .ai-matrix table { min-width: 516px }
   .ai-matrix :is(th, td) { padding: 14px 10px }
-  .ai-matrix .ai-axis { width: 104px; font-size: .66rem; letter-spacing: .04em }
+  .ai-matrix .ai-axis { width: 104px; font-size: .69rem; letter-spacing: .04em }
   .ai-views:has([data-vendor="all"][aria-pressed="true"]) + .ai-matrix {
     & table { min-width: 1340px }
     & .ai-axis { width: 104px }
@@ -1242,7 +1242,7 @@ header .btn-primary { background-color:var(--color-ink) }
   background-size:16px 16px;
 }
 .study img { width:100%; height:auto; display:block }
-.study figcaption { font-size:clamp(.52rem,.82vw,.66rem); color:var(--color-ink-soft) }
+.study figcaption { font-size:.69rem; color:var(--color-ink-soft) }
 .study figcaption span { position:absolute; background:var(--color-paper) }
 .study span:first-child { left:6%; bottom:83.6% }
 .study span:nth-child(2) { right:7%; bottom:50% }
@@ -1275,7 +1275,7 @@ header .btn-primary { background-color:var(--color-ink) }
 @media(max-width:760px) {
   .studio { grid-template-columns:1fr; max-width:560px }
   .studio-copy { padding:48px 0 36px }
-  .practice { font-size:clamp(.53rem,2.55vw,.7rem); gap:9px }
+  .practice { font-size:.69rem; gap:9px }
   .close-hero h1 { margin:24px 0 16px; font-size:clamp(2.5rem,12.6vw,4.25rem) }
   .intro { padding:0 }
   .hero-actions { margin-top:24px }
@@ -1283,7 +1283,7 @@ header .btn-primary { background-color:var(--color-ink) }
   .hero-actions { gap:14px }
   .hero-actions a { font-size:clamp(.75rem,3.6vw,.84rem) }
   .study { width:min(100%,360px); justify-self:center }
-  .study figcaption { font-size:clamp(.46rem,2.2vw,.56rem) }
+  .study figcaption { font-size:.69rem }
   .architect > div { grid-template-columns:1fr; gap:16px }
   .experience { grid-column:auto }
   .close-hero ~ section.py-20 { padding-block:48px }
@@ -1342,7 +1342,7 @@ header .btn-primary { background-color:var(--color-ink) }
   background:var(--color-paper);
   padding-top:10px;
   border-top:1px solid var(--color-line);
-  font-size:clamp(.54rem,.8vw,.625rem);
+  font-size:.69rem;
   color:var(--color-ink-soft);
 }
 .plate figcaption span, .edition-index a, .summary-heading p, .scope-summary dt, .provenance span { color:var(--color-burgundy) }
@@ -1408,7 +1408,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .ai-intro h1 span { font-size:.94em; letter-spacing:-.045em }
 .ai-intro .total { text-decoration-thickness:.023em; text-underline-offset:.09em }
 .ai-copy .btn { padding:11px 15px; font-size:.84rem }
-.ai-copy .btn ~ a:last-child { font-size:.66rem; letter-spacing:.025em }
+.ai-copy .btn ~ a:last-child { font-size:.7rem; letter-spacing:.025em }
 .launch, .journal-name, .spotlight, .contact-edition, .report, .policy-body {
   display:grid;
   grid-template-columns:1.2fr 1fr;
@@ -1498,7 +1498,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .report h1 { font-size:clamp(2.6rem,5.4vw,4.15rem); margin-block:16px 20px }
 .report h1 .total { font-size:1em }
 .report .deck { max-width:61ch; font-size:1rem }
-.report figure { border-block:1px solid; padding-block:12px; color:var(--color-ink-soft); font-size:.66rem }
+.report figure { border-block:1px solid; padding-block:12px; color:var(--color-ink-soft); font-size:.7rem }
 .report-plot { display:flex; gap:12px; align-items:center; margin-block:14px }
 .report-plot svg { min-width:0; flex:1; color:var(--color-line) }
 .report-plot strong { color:var(--color-burgundy); font:500 2rem/1 var(--font-mono); letter-spacing:-.07em }
@@ -1509,6 +1509,7 @@ header .btn-primary { background-color:var(--color-ink) }
   .ai-intro, .launch, .contact-edition { grid-template-columns:1fr; max-width:620px; margin-inline:auto }
   .launch .deck, .contact-edition #contact-lead { max-width:none }
   .edition .hero-actions { gap:14px }
+  .engraving text { font-size:18px; letter-spacing:.03em }
   .report { grid-template-columns:1fr 34% }
   .scope-summary dl { grid-template-columns:1fr }
   .scope-summary dl div:last-child:nth-child(odd) { grid-template-columns:28% 1fr }
@@ -1525,18 +1526,18 @@ header .btn-primary { background-color:var(--color-ink) }
   .offer-edition h1, .cycle-edition h1 { font-size:clamp(2.15rem,9.8vw,3.5rem) }
   .cycle-edition .practice { margin-top:26px }
   .plate, .print-grid { max-width:365px; margin-inline:auto }
-  .plate figcaption { font-size:clamp(.5rem,2.1vw,.6rem); letter-spacing:.045em; gap:6px }
-  .engraving text { font-size:14px }
+  .plate figcaption { font-size:.69rem; letter-spacing:.045em; gap:6px }
+  .engraving text { font-size:19px; letter-spacing:.02em }
   .edition-index, .provenance { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px }
   .edition-index { padding-block:14px }
   .credentials { display:grid; gap:16px }
   .credentials b { margin-bottom:0 }
   .provenance li:nth-child(odd) { padding-left:0; border:none }
-  .provenance span { font-size:.62rem }
+  .provenance span { font-size:.69rem }
   .portrait { max-width:380px; margin:auto }
   .profile-note { font-size:.95rem }
   .scope-summary dl div { font-size:.86rem }
-  .scope-summary dt { overflow-wrap:anywhere; font-size:.63rem }
+  .scope-summary dt { overflow-wrap:anywhere; font-size:.69rem }
   .edition ~ section.py-20, .basin-edition ~ section.py-20, #news { padding-block:48px }
   .journal-name { padding-block:28px; gap:14px }
   .journal-name h1 { font-size:clamp(3.1rem,15.5vw,5rem) }
@@ -1545,10 +1546,10 @@ header .btn-primary { background-color:var(--color-ink) }
   .spotlight .print-grid { grid-row:1; width:100% }
   .spotlight .engraving { max-height:180px }
   .article > header { gap:14px; margin-bottom:24px }
-  .article > header > a, .article > header p:first-of-type { font-size:.63rem; letter-spacing:.04em }
+  .article > header > a, .article > header p:first-of-type { font-size:.69rem; letter-spacing:.04em }
   .article > header p:first-of-type { gap:12px }
   .article > header h1 { overflow-wrap:normal; hyphens:auto }
-  .article > header p:last-child { font-size:.68rem }
+  .article > header p:last-child { font-size:.7rem }
   .article { font-size:1rem }
   .report { padding-block:32px }
   .report figure { border:none; padding:0 }

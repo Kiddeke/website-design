@@ -1150,18 +1150,6 @@
   .text-\[0\.9rem\] {
     font-size: 0.9rem;
   }
-  .text-\[0\.64rem\] {
-    font-size: 0.64rem;
-  }
-  .text-\[0\.65rem\] {
-    font-size: 0.65rem;
-  }
-  .text-\[0\.66rem\] {
-    font-size: 0.66rem;
-  }
-  .text-\[0\.68rem\] {
-    font-size: 0.68rem;
-  }
   .text-\[0\.72rem\] {
     font-size: 0.72rem;
   }
@@ -2117,7 +2105,7 @@
       grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
     }
     .cal-day {
-      font-size: 0.62rem;
+      font-size: 0.69rem;
       letter-spacing: 0.06em;
       padding-left: 6px;
     }
@@ -2240,7 +2228,7 @@
   }
   .ledger-tag {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--color-success);
     background: var(--color-success-tint);
@@ -2250,7 +2238,7 @@
   }
   .ledger-tag-neutral {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--color-ink-soft);
     background: var(--color-paper);
@@ -2328,7 +2316,7 @@
   }
   .ledger-note {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     color: var(--color-ink-soft);
     margin-top: 14px;
     text-align: right;
@@ -2998,7 +2986,7 @@
   }
   .ai-matrix .ai-axis {
     width: 104px;
-    font-size: .66rem;
+    font-size: .69rem;
     letter-spacing: .04em;
   }
   .ai-views:has([data-vendor="all"][aria-pressed="true"]) + .ai-matrix table {
@@ -3228,7 +3216,7 @@ header .btn-primary {
   display: block;
 }
 .study figcaption {
-  font-size: clamp(.52rem,.82vw,.66rem);
+  font-size: .69rem;
   color: var(--color-ink-soft);
 }
 .study figcaption span {
@@ -3336,7 +3324,7 @@ header .btn-primary {
     padding: 48px 0 36px;
   }
   .practice {
-    font-size: clamp(.53rem,2.55vw,.7rem);
+    font-size: .69rem;
     gap: 9px;
   }
   .close-hero h1 {
@@ -3363,7 +3351,7 @@ header .btn-primary {
     justify-self: center;
   }
   .study figcaption {
-    font-size: clamp(.46rem,2.2vw,.56rem);
+    font-size: .69rem;
   }
   .architect > div {
     grid-template-columns: 1fr;
@@ -3469,7 +3457,7 @@ header .btn-primary {
   background: var(--color-paper);
   padding-top: 10px;
   border-top: 1px solid var(--color-line);
-  font-size: clamp(.54rem,.8vw,.625rem);
+  font-size: .69rem;
   color: var(--color-ink-soft);
 }
 .plate figcaption span, .edition-index a, .summary-heading p, .scope-summary dt, .provenance span {
@@ -3659,7 +3647,7 @@ header .btn-primary {
   font-size: .84rem;
 }
 .ai-copy .btn ~ a:last-child {
-  font-size: .66rem;
+  font-size: .7rem;
   letter-spacing: .025em;
 }
 .launch, .journal-name, .spotlight, .contact-edition, .report, .policy-body {
@@ -3935,7 +3923,7 @@ header .btn-primary {
   border-block: 1px solid;
   padding-block: 12px;
   color: var(--color-ink-soft);
-  font-size: .66rem;
+  font-size: .7rem;
 }
 .report-plot {
   display: flex;
@@ -3971,6 +3959,10 @@ header .btn-primary {
   }
   .edition .hero-actions {
     gap: 14px;
+  }
+  .engraving text {
+    font-size: 18px;
+    letter-spacing: .03em;
   }
   .report {
     grid-template-columns: 1fr 34%;
@@ -4020,12 +4012,13 @@ header .btn-primary {
     margin-inline: auto;
   }
   .plate figcaption {
-    font-size: clamp(.5rem,2.1vw,.6rem);
+    font-size: .69rem;
     letter-spacing: .045em;
     gap: 6px;
   }
   .engraving text {
-    font-size: 14px;
+    font-size: 19px;
+    letter-spacing: .02em;
   }
   .edition-index, .provenance {
     display: grid;
@@ -4047,7 +4040,7 @@ header .btn-primary {
     border: none;
   }
   .provenance span {
-    font-size: .62rem;
+    font-size: .69rem;
   }
   .portrait {
     max-width: 380px;
@@ -4061,7 +4054,7 @@ header .btn-primary {
   }
   .scope-summary dt {
     overflow-wrap: anywhere;
-    font-size: .63rem;
+    font-size: .69rem;
   }
   .edition ~ section.py-20, .basin-edition ~ section.py-20, #news {
     padding-block: 48px;
@@ -4092,7 +4085,7 @@ header .btn-primary {
     margin-bottom: 24px;
   }
   .article > header > a, .article > header p:first-of-type {
-    font-size: .63rem;
+    font-size: .69rem;
     letter-spacing: .04em;
   }
   .article > header p:first-of-type {
@@ -4103,7 +4096,7 @@ header .btn-primary {
     hyphens: auto;
   }
   .article > header p:last-child {
-    font-size: .68rem;
+    font-size: .7rem;
   }
   .article {
     font-size: 1rem;
