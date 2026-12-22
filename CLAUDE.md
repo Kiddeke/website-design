@@ -3,7 +3,7 @@
 ## Brand
 - **`/brand/BRAND.md` is the single source of truth** for colors, typography, logo, components, motion, and copy voice. Read it before styling anything.
 - Display name is **"Full Clear"** — "Full Clear Solutions" (legal name) appears only in the footer copyright line, the privacy page, and JSON-LD `legalName`.
-- CTAs site-wide: primary **"Book an assessment"**, secondary **"See capabilities"**. "See capabilities" always links to `/consulting`; in-page jumps say what they reveal ("See the scope", "See core modules"). On `/basin` the primary is **"Try live demo"**, with "Book an assessment" as its secondary. No "Get Started" / "Learn More". One audience-specific exception: `/partners` and `/first-chair` (for SIs, consulting firms and staffing partners) use **"Send a role"** → `./contact#form`, with **"Capability statement (PDF)"** as its secondary. The homepage Basin section also carries a **"Download for Windows"** ghost button for the Basin desktop app (source in the Basin repo under `desktop/`); bump its version, size and URL together when a new installer ships.
+- CTAs site-wide: primary **"Book an assessment"**, secondary **"See capabilities"**. "See capabilities" always links to `/consulting`; in-page jumps say what they reveal ("See the scope", "See core modules"). On `/basin` the primary is **"Try live demo"**, with "Book an assessment" as its secondary. No "Get Started" / "Learn More". One audience-specific exception: `/partners` and `/first-chair` (for SIs, consulting firms and staffing partners) use **"Send a role"** → `./contact#form`, with **"Capability statement (PDF)"** as its secondary. The homepage partner strip carries the same "Send a role" as a ghost button → `/contact?type=c2c#form`. The homepage Basin section also carries a **"Download for Windows"** ghost button for the Basin desktop app (source in the Basin repo under `desktop/`); bump its version, size and URL together when a new installer ships.
 - Services are always **Implement / Optimize / Rescue**, in that order.
 - **No em dashes** anywhere on the site (no `—`, `&mdash;`, or ` -- `): use a comma, colon, parentheses or a period. Page titles use `Page | Full Clear`. En dashes only for list markers and ranges (`2024 &ndash; present`).
 - The site contains **no client stats or testimonials** — never add invented results or quotes. Illustrative visuals (e.g. the hero ledger) must be labeled as such ("not client data").
@@ -29,7 +29,7 @@
 - Signature component classes (defined in `src/style.css`): `.btn/.btn-primary/.btn-ghost`, `.eyebrow`, `.total`, `.sheet/.sheet-label`, `.cal*`, `.focus-frame`, `.ledger*`, `.resolve`, `.quote`, `.field-*`, `.article`, `.on-dark`.
 - Hero headlines emphasize one phrase with `<em class="total">` (Spectral, double underline), never italic or accent-colored text; the homepage hero is the one exception (burgundy Spectral second line, no underline). No floating shadowed cards or card grids: use ruled rows, flat `.ledger` sheets and margin-label `.sheet` sections (BRAND.md §5). The one sanctioned grid is the fixed-scope catalog on `/consulting#offers`.
 - Motion: hero `.resolve` blur-in only, hover transitions <=150ms. Everything wrapped in `prefers-reduced-motion`. No scroll reveals, no counters.
-- No JS framework -- vanilla JS in `public/script.js` (dashboard AI demo only)
+- No JS framework -- vanilla JS in `public/script.js`, loaded on every page that includes `footer.html`
 
 ## Key Files
 - `brand/BRAND.md` -- brand system (tokens, voice, components); `brand/homepage-mockup.html` -- original mockup (superseded by `src/pages/index.html`)
@@ -37,10 +37,10 @@
 - `src/pages/*.html` -- page source files (edit these, not public/)
 - `src/partials/navbar.html`, `head.html`, `footer.html` -- shared fragments
 - `public/style.css` -- Tailwind build output (do not edit directly)
-- `public/script.js` -- dashboard AI demo JS
+- `public/script.js` -- mobile nav, contact form (partner mode via `?type=c2c`, inline submit), AI page comparison switcher, dashboard sample Q&A (edit directly; not built from `src/`)
 - `public/images/mark.svg`, `mark-dark.svg` -- logo mark (light/dark); `og.png`, `apple-touch-icon.png` -- generated brand images
 - `brand/og.html` -- source for `public/images/og.png` (1200x630 share image; regenerate with headless Chrome, command in the file)
-- `build-html.js` -- 28-line build script for partial includes
+- `build-html.js` -- build script: partial includes, active nav state per page, and the "Send a role" header CTA on `/partners` and `/first-chair`
 - `brand/capability-statement.html` -- source for `public/files/full-clear-capability-statement.pdf` (one Letter page, linked from `/partners`); after editing run `node brand/build-capability-statement.js` (needs Playwright/Chromium)
 
 ## External Services
