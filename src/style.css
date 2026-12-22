@@ -43,9 +43,11 @@
 }
 
 /* Basin product accent: BRAND.md §2.1 exception. Only for showing Basin's own
-   identity (its mark) on /basin. Never for text, buttons, or Full Clear UI. */
+   identity (its mark and screenshot frame) on /basin. Never for text, buttons,
+   or Full Clear UI. Equals --color-accent (light) in the Basin app. */
 @theme {
-  --color-basin-blue: #195EA0;
+  --color-basin: #2A5A78;
+  --color-basin-level: #93BDD8;
 }
 
 /* Named-offer schemes: BRAND.md §2.2. Each offer page (inside <main>) runs in
@@ -1429,11 +1431,11 @@ header .btn-primary { background-color:var(--color-ink) }
 .basin-edition { padding-block:clamp(36px,5vw,70px) }
 .launch { margin-bottom:42px }
 .launch h1 { display:flex; align-items:center; gap:.12em; font-size:clamp(5rem,10vw,7.8rem); margin:12px 0 }
-.launch h1 svg { width:.98em; margin-left:-.11em }
+.launch h1 svg { width:2.75em; max-width:100%; height:auto }
 .launch h1+p { font:400 clamp(1.7rem,3.15vw,2.45rem)/1.2 var(--font-display); letter-spacing:-.045em }
 .launch h1+p .total { font-size:inherit; letter-spacing:inherit }
 .basin-edition figcaption { border-top:4px double; padding-block:16px }
-.basin-edition .focus-frame::before, .basin-edition .focus-frame::after { border-color:var(--color-basin-blue) }
+.basin-edition .focus-frame::before, .basin-edition .focus-frame::after { border-color:var(--color-basin) }
 .basin-edition + section { border-top:1px solid var(--color-line) }
 
 /* Index and journal */

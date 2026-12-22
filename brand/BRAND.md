@@ -41,12 +41,23 @@ Also: `--color-plate-dot` (`#86645038`) for the dot grid behind plates (§5.6), 
 
 ### 2.1 Product exception: Basin
 
-Basin is Full Clear's own close platform, with its own identity (light by default with neutral surfaces and one blue accent, an optional dark mode, and the watershed mark). On the Basin page only, two things may appear outside the palette above, because they *are* the product:
+Basin is Full Clear's own close platform, with its own identity (light by default with warm paper surfaces and one harbor slate accent, an optional warm dark mode, and the filled b logo). The palette is chosen to sit beside Full Clear's: the accent is a deeper, bluer relative of `--color-slate`. Burgundy is never used inside Basin, because in a finance app it reads as a negative figure. On the Basin page only, two things may appear outside the palette above, because they *are* the product:
 
 - **Product screenshots** of Basin in its default light mode, shown as-is, framed by Full Clear's focus brackets (Full Clear's frame, Basin's content), captioned "seeded demo data — not client data."
-- **The Basin mark**, in `--color-basin-blue` (`#195EA0`, about 6:1 on paper). The focus brackets around the Basin screenshot use the same blue.
+- **The Basin logo**, in `--color-basin` (`#2A5A78`, about 7:1 on paper; the same value as the app's light `--color-accent`). The focus brackets around the Basin screenshot use the same token.
 
-Never use Basin blue for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
+The logo is the name in lowercase, where the opening of the b is a basin filled to a level. The b alone is the symbol, for icons. Walls are `--color-basin`; the level is `--color-basin-level` (`#93BDD8`), and it is never used without the walls. In running text the product is always written "Basin". The source of truth for the full logo is `components/Logo.tsx` in the Basin repo. The symbol:
+
+```svg
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#2A5A78" d="M4 2H8V10H28V21C28 25.97 23.97 30 19 30H13C8.03 30 4 25.97 4 21ZM8 14V21C8 23.76 10.24 26 13 26H19C21.76 26 24 23.76 24 21V14Z"/>
+  <path fill="#93BDD8" d="M24 18V21C24 23.76 21.76 26 19 26H13C10.24 26 8 23.76 8 21V18H24Z"/>
+</svg>
+```
+
+On dark, the walls turn `#F4EFE9` and the level stays `#93BDD8`. The a and s are Instrument Sans outlines (SIL Open Font License 1.1); the b, i and n are drawn for Basin.
+
+Never use the Basin accent for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
 
 ### 2.2 Named offers
 

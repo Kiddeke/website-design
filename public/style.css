@@ -50,7 +50,8 @@
     --color-tint-rule: #CBBCB0;
     --color-plate-dot: #86645038;
     --radius-btn: 2px;
-    --color-basin-blue: #195EA0;
+    --color-basin: #2A5A78;
+    --color-basin-level: #93BDD8;
     --color-sounding-paper: #E6F5F4;
     --color-sounding-ink: #0D3037;
     --color-sounding-teal: #075B62;
@@ -926,6 +927,12 @@
   .bg-success-tint {
     background-color: var(--color-success-tint);
   }
+  .fill-basin {
+    fill: var(--color-basin);
+  }
+  .fill-basin-level {
+    fill: var(--color-basin-level);
+  }
   .fill-burgundy {
     fill: var(--color-burgundy);
   }
@@ -1349,9 +1356,6 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
-  }
-  .text-basin-blue {
-    color: var(--color-basin-blue);
   }
   .text-burgundy {
     color: var(--color-burgundy);
@@ -3677,8 +3681,9 @@ header .btn-primary {
   margin: 12px 0;
 }
 .launch h1 svg {
-  width: .98em;
-  margin-left: -.11em;
+  width: 2.75em;
+  max-width: 100%;
+  height: auto;
 }
 .launch h1+p {
   font: 400 clamp(1.7rem,3.15vw,2.45rem)/1.2 var(--font-display);
@@ -3693,7 +3698,7 @@ header .btn-primary {
   padding-block: 16px;
 }
 .basin-edition .focus-frame::before, .basin-edition .focus-frame::after {
-  border-color: var(--color-basin-blue);
+  border-color: var(--color-basin);
 }
 .basin-edition + section {
   border-top: 1px solid var(--color-line);
