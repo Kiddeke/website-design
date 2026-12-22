@@ -23,7 +23,7 @@
 
 ## Stack
 - **Tailwind CSS v4** (via `@tailwindcss/postcss`). No DaisyUI, no component libraries.
-- Design tokens live in the `@theme` block in `src/style.css` (copied exactly from BRAND.md §2). **Never hardcode hex values, font families, or radii** — any value outside the tokens is a bug. The sanctioned extra tokens are `--color-basin-blue` (Basin's mark and screenshot frame on `/basin` only, see BRAND.md §2.1) and the named-offer scheme tokens (`--color-sounding-*`, `--color-rulewright-*`, `--color-taper-*`, `--color-camber-*`, `--color-chair-*`), which apply only inside `<main class="offer-theme offer-<slug>">` on that offer's page and in its small mark in an offer list (see BRAND.md §2.2). The offer theme remaps the core tokens, so offer pages still use the normal classes (`text-burgundy`, `bg-ink`, `.btn-primary`).
+- Design tokens live in the `@theme` block in `src/style.css` (copied exactly from BRAND.md §2). **Never hardcode hex values, font families, or radii** — any value outside the tokens is a bug. The sanctioned extra tokens are the warm tints (`--color-tint*`), `--color-plate-dot` and `--radius-btn` (2px, buttons only; see BRAND.md §2), `--color-basin-blue` (Basin's mark and screenshot frame on `/basin` only, see BRAND.md §2.1) and the named-offer scheme tokens (`--color-sounding-*`, `--color-rulewright-*`, `--color-taper-*`, `--color-camber-*`, `--color-chair-*`), which apply only inside `<main class="offer-theme offer-<slug>">` on that offer's page and in its small mark in an offer list (see BRAND.md §2.2). The offer theme remaps the core tokens, so offer pages still use the normal classes (`text-burgundy`, `bg-ink`, `.btn-primary`).
 - **Named offers** (`/sounding-line`, `/rulewright`, `/taper`, `/camber`, `/first-chair`) are fixed-scope services, not software. They are listed on `/consulting#offers` and carry no prices, durations, or client results.
 - Fonts: Public Sans (page titles, most section headings, body), Spectral (hero emphasis phrase, row and ledger titles, dark-band headings), IBM Plex Mono (eyebrows/data); see BRAND.md §3. Linked from Google Fonts with `display=swap` + preconnect (in `src/partials/head.html`); Cloudflare Fonts rewrites the link in production so files are served from our domain. Keep `/privacy` in step if this changes.
 - Signature component classes (defined in `src/style.css`): `.btn/.btn-primary/.btn-ghost`, `.eyebrow`, `.total`, `.sheet/.sheet-label`, `.cal*`, `.focus-frame`, `.ledger*`, `.resolve`, `.quote`, `.field-*`, `.article`, `.on-dark`.
@@ -53,7 +53,7 @@
 
 ## Conventions
 - Tailwind utilities for layout/spacing; the component classes above for repeated brand patterns
-- Sections: 80px vertical padding, max-width 1120px (`max-w-[1120px] px-6`), separated by 1px `border-line` rules — not background changes. Max one dark `bg-ink` band per page (`.on-dark`).
+- Sections: 80px vertical padding, max-width 1120px (`max-w-[1120px] px-6`), separated by 1px `border-line` rules — not background changes, except the warm tints listed in BRAND.md §6. Max one dark `bg-ink` band per page (`.on-dark`).
 - Every section may open with a mono uppercase burgundy `.eyebrow` label
 - Quality floor: responsive to 360px, visible keyboard focus (2px slate outline), WCAG AA contrast, semantic HTML
 - Keep pages SEO-friendly: proper `<title>`, meta descriptions, OG tags, structured data (og:image is `images/og.png`)

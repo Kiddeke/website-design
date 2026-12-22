@@ -43,6 +43,13 @@
     --color-ondark-muted: #C9C2C5;
     --color-burgundy-lift: #8E2A3E;
     --color-success-tint: #E8F2EC;
+    --color-tint: #F2EEE6;
+    --color-tint-deep: #EFEAE1;
+    --color-tint-hover: #F4EEE6;
+    --color-tint-line: #DFD8CC;
+    --color-tint-rule: #CBBCB0;
+    --color-plate-dot: #86645038;
+    --radius-btn: 2px;
     --color-basin-blue: #195EA0;
     --color-sounding-paper: #E6F5F4;
     --color-sounding-ink: #0D3037;
@@ -3140,7 +3147,7 @@ header .btn-primary {
   background-color: var(--color-ink);
 }
 .btn {
-  border-radius: 2px;
+  border-radius: var(--radius-btn);
 }
 .studio {
   display: grid;
@@ -3207,7 +3214,7 @@ header .btn-primary {
 }
 .study {
   position: relative;
-  background-image: radial-gradient(#86645038 .8px,transparent .95px);
+  background-image: radial-gradient(var(--color-plate-dot) .8px,transparent .95px);
   background-size: 16px 16px;
 }
 .study img {
@@ -3236,8 +3243,8 @@ header .btn-primary {
   bottom: 12.5%;
 }
 .architect {
-  background: #efeae1;
-  border-block: 1px solid #dfd8cc;
+  background: var(--color-tint-deep);
+  border-block: 1px solid var(--color-tint-line);
 }
 .architect > div {
   display: grid;
@@ -3279,12 +3286,12 @@ header .btn-primary {
   color: var(--color-burgundy);
 }
 .experience span:nth-child(odd) {
-  border-right: 1px solid #cbbcb0;
+  border-right: 1px solid var(--color-tint-rule);
   padding-right: 16px;
 }
 .calendar-section {
   padding-block: 52px;
-  background: #f2eee6;
+  background: var(--color-tint);
 }
 #services h2, #offers h2, #basin h2 {
   font: 600 clamp(2rem,3.5vw,3rem)/1.1 var(--font-body);
@@ -3294,7 +3301,7 @@ header .btn-primary {
   color: var(--color-burgundy);
 }
 #services .grid:has(h3):hover {
-  background-color: #f4eee6;
+  background-color: var(--color-tint-hover);
 }
 @media (max-width:1000px) {
   .architect > div {
@@ -3526,7 +3533,7 @@ header .btn-primary {
   letter-spacing: -.03em;
 }
 .services-catalog {
-  background: #f2eee6;
+  background: var(--color-tint);
 }
 .offer-edition .practice::before {
   display: none;

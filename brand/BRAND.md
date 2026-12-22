@@ -27,6 +27,18 @@ Use CSS custom properties (or the Tailwind v4 `@theme` block below). Never intro
 
 On dark (`--color-ink`) backgrounds: text `#F1ECEE`, muted text `#C9C2C5`, burgundy lifts to `#8E2A3E` for hover.
 
+**Warm tints**, only for the uses below:
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-tint` | `#F2EEE6` | Homepage close calendar and `/consulting` catalog background |
+| `--color-tint-deep` | `#EFEAE1` | Homepage founder strip background |
+| `--color-tint-line` | `#DFD8CC` | Founder strip top and bottom rules |
+| `--color-tint-rule` | `#CBBCB0` | Founder strip column divider |
+| `--color-tint-hover` | `#F4EEE6` | Homepage service row hover |
+
+Also: `--color-plate-dot` (`#86645038`) for the dot grid behind plates (§5.6), and `--radius-btn` (2px) for buttons (§6).
+
 ### 2.1 Product exception: Basin
 
 Basin is Full Clear's own close platform, with its own identity (light by default with neutral surfaces and one blue accent, an optional dark mode, and the watershed mark). On the Basin page only, two things may appear outside the palette above, because they *are* the product:
@@ -79,6 +91,13 @@ Rules:
   --font-mono: "IBM Plex Mono", monospace;
   --radius-sm: 4px;
   --radius-md: 6px;
+  --color-tint: #F2EEE6;
+  --color-tint-deep: #EFEAE1;
+  --color-tint-hover: #F4EEE6;
+  --color-tint-line: #DFD8CC;
+  --color-tint-rule: #CBBCB0;
+  --color-plate-dot: #86645038;
+  --radius-btn: 2px;
 }
 ```
 
@@ -132,7 +151,7 @@ Motion elsewhere: minimal. Hover transitions 150ms ease on background/color only
 
 ## 6. Components
 
-- **Buttons:** radius 2px, 12px/22px padding, Public Sans 600. Primary: burgundy bg, white text, hover burgundy-deep. Secondary: 1px ink border, transparent bg, hover inverts to ink bg / paper text. The header CTA is ink rather than burgundy. Focus-visible: 2px slate outline, 3px offset.
+- **Buttons:** radius 2px (`--radius-btn`), 12px/22px padding, Public Sans 600. Primary: burgundy bg, white text, hover burgundy-deep. Secondary: 1px ink border, transparent bg, hover inverts to ink bg / paper text. The header CTA is ink rather than burgundy. Focus-visible: 2px slate outline, 3px offset.
 - **Nav:** sticky, paper at 92% opacity + backdrop blur, 1px line border-bottom, 68px tall. Lockup left; Services / OneStream / AI / Basin / About / Blog / primary CTA right.
 - **Sections:** 80px vertical padding, max-width 1120px, 24px side padding. Separate with 1px `--color-line` rules, not background color changes. Exceptions: one dark ink band per page, and the warm tints on the homepage founder strip and close calendar and the `/consulting` catalog.
 - **Service rows:** ruled list rows (not cards): Spectral name column, body description, mono uppercase link with → arrow. Grid `220px 1fr auto`, collapsing to stacked on mobile.
@@ -148,7 +167,7 @@ Quality floor: responsive to 360px, visible keyboard focus everywhere, reduced m
 - Candid-advisor tone: "no discovery theater, no 40-slide deck." Confidence through specificity (close days, cycle times), never through superlatives ("world-class," "leading," "cutting-edge" are banned).
 - Finance vocabulary, used correctly: close, consolidation, intercompany eliminations, FX translation, cube views, workflows, planning, reporting.
 - The three services are always named **Implement / Optimize / Rescue**, in that order.
-- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities," which always links to `/consulting`; in-page jumps say what they reveal ("See the scope," "See core modules"). On `/basin` the primary is "Try live demo" and "Book an assessment" is secondary. Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)." `/first-chair` speaks to the same audience and uses the same pair.
+- One CTA verb site-wide: "Book an assessment." Secondary: "See capabilities," which always links to `/consulting`; in-page jumps say what they reveal ("See the scope," "See core modules"). On `/basin` the primary is "Try live demo" and "Book an assessment" is secondary. Exception: the `/partners` page speaks to firms staffing a role (C2C or SOW), where an assessment is the wrong ask — its primary CTA is "Send a role," and its secondary is "Capability statement (PDF)." `/first-chair` speaks to the same audience and uses the same pair. The homepage partner strip carries "Send a role" as a ghost button, linking to `/contact?type=c2c#form`.
 - Placeholder stats and quotes in mockups (e.g., "8 days → 3 days") must be replaced with real client numbers before launch — never ship invented results.
 
 ## 8. Stack recommendation

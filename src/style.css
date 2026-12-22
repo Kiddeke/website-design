@@ -31,6 +31,17 @@
   --color-success-tint: #E8F2EC;
 }
 
+/* Warm tints, plate dot grid and button radius (BRAND.md §2, Warm tints). */
+@theme static {
+  --color-tint: #F2EEE6;
+  --color-tint-deep: #EFEAE1;
+  --color-tint-hover: #F4EEE6;
+  --color-tint-line: #DFD8CC;
+  --color-tint-rule: #CBBCB0;
+  --color-plate-dot: #86645038;
+  --radius-btn: 2px;
+}
+
 /* Basin product accent: BRAND.md §2.1 exception. Only for showing Basin's own
    identity (its mark) on /basin. Never for text, buttons, or Full Clear UI. */
 @theme {
@@ -1202,7 +1213,7 @@ header [aria-label="Full Clear home"] span, footer [aria-label="Full Clear home"
   letter-spacing:-.055em;
 }
 header .btn-primary { background-color:var(--color-ink) }
-.btn { border-radius:2px }
+.btn { border-radius:var(--radius-btn) }
 .studio {
   display:grid;
   grid-template-columns:1.06fr 1fr;
@@ -1238,7 +1249,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .hero-actions a+a:hover { text-decoration:underline; text-underline-offset:5px }
 .study {
   position:relative;
-  background-image:radial-gradient(#86645038 .8px,transparent .95px);
+  background-image:radial-gradient(var(--color-plate-dot) .8px,transparent .95px);
   background-size:16px 16px;
 }
 .study img { width:100%; height:auto; display:block }
@@ -1247,7 +1258,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .study span:first-child { left:6%; bottom:83.6% }
 .study span:nth-child(2) { right:7%; bottom:50% }
 .study span:last-child { left:6%; bottom:12.5% }
-.architect { background:#efeae1; border-block:1px solid #dfd8cc }
+.architect { background:var(--color-tint-deep); border-block:1px solid var(--color-tint-line) }
 .architect > div { display:grid; grid-template-columns:auto 1fr auto; gap:5%; align-items:center; padding-block:32px }
 .architect a { display:flex; align-items:center; gap:16px; font-size:.8rem; color:var(--color-ink-soft) }
 .architect img { width:68px; height:76px; object-fit:cover; filter:grayscale(1); mix-blend-mode:multiply }
@@ -1260,11 +1271,11 @@ header .btn-primary { background-color:var(--color-ink) }
   gap:8px 20px;
   color:var(--color-burgundy);
 }
-.experience span:nth-child(odd) { border-right:1px solid #cbbcb0; padding-right:16px }
-.calendar-section { padding-block:52px; background:#f2eee6 }
+.experience span:nth-child(odd) { border-right:1px solid var(--color-tint-rule); padding-right:16px }
+.calendar-section { padding-block:52px; background:var(--color-tint) }
 #services h2, #offers h2, #basin h2 { font:600 clamp(2rem,3.5vw,3rem)/1.1 var(--font-body); letter-spacing:-.03em }
 #services h3 { color:var(--color-burgundy) }
-#services .grid:has(h3):hover { background-color:#f4eee6 }
+#services .grid:has(h3):hover { background-color:var(--color-tint-hover) }
 @media(max-width:1000px) {
   .architect > div { grid-template-columns:auto 1fr; row-gap:8px }
   .experience { grid-column:2; justify-self:start }
@@ -1374,7 +1385,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .edition ~ section .ledger-title, .contact-body .ledger-title { font:500 1.45rem/1.2 var(--font-display); letter-spacing:-.03em }
 
 /* Services fixed-scope catalog band */
-.services-catalog { background:#f2eee6 }
+.services-catalog { background:var(--color-tint) }
 
 /* Offer covers and terms */
 .offer-edition .practice::before { display:none }
