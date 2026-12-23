@@ -1782,9 +1782,9 @@ header .btn-primary { background-color:var(--color-ink) }
   border-top:2px solid var(--color-ink);
   visibility:hidden;
   opacity:0;
-  transition:opacity .15s ease, visibility 0s .15s;
+  /* Closing waits a moment so the pointer can cut a corner on its way to the panel */
+  transition:opacity .15s ease .15s, visibility 0s .3s;
 }
-.services-panel::before { content:""; position:absolute; inset:-20px 0 100% }
 @media (hover:hover) {
   .services-menu:not(.is-dismissed):hover .services-panel { visibility:visible; opacity:1; transition-delay:0s }
   .services-menu:not(.is-dismissed):hover .services-toggle svg { rotate:180deg }
@@ -1812,6 +1812,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .services-lines a { color:var(--color-burgundy); padding-block:4px }
 .services-lines a:hover { text-decoration:underline; text-underline-offset:4px }
 .mobile-offers { margin:0 0 6px 12px; padding-left:8px; border-left:1px solid var(--color-line) }
+.mobile-menu-cta { position:sticky; bottom:0; flex-shrink:0 }
 .mobile-offers .mobile-nav-link { padding-block:7px; font-size:.86rem }
 
 /* ---- Page pieces (motion layer, continued) ---- */

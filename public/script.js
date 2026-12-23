@@ -142,7 +142,8 @@
       .then(function (res) {
         if (!res.ok) throw new Error('Submission failed');
         form.reset();
-        if (isPartner && typeSelect) typeSelect.value = 'c2c';
+        if (typeSelect && isPartner) typeSelect.value = 'c2c';
+        else if (typeSelect && service) typeSelect.value = service[1];
         syncFormMode();
         statusBox.className = 'mt-4 rounded-sm border border-success/40 bg-success-tint px-4 py-3 text-sm text-ink';
         statusBox.textContent = isPartner
