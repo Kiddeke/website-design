@@ -29,7 +29,7 @@
     var busy = false;
     last = now;
     scenes.forEach(function (s) {
-      if (!s.visible || (paused && !s.intro)) return;
+      if (!s.visible || ((paused || (s.resting && s.resting())) && !s.intro)) return;
       s.t += dt;
       s.intro = s.t < s.introLength;
       s.draw(s.t, dt);
@@ -40,7 +40,7 @@
   }
   function wake() {
     scenes.forEach(function (s) {
-      (s.loops || []).forEach(function (a) { if (s.visible && !paused) a.play(); else a.pause(); });
+      (s.loops || []).forEach(function (a) { if (s.visible && (!paused || s.resting)) a.play(); else a.pause(); });
     });
     if (ticking) return;
     ticking = true;
@@ -52,6 +52,7 @@
     scenes.push(s);
     new IntersectionObserver(function (entries) {
       s.visible = entries[entries.length - 1].isIntersecting;
+      if (s.visible && s.enter) { s.enter(); s.enter = null; }
       wake();
     }).observe(el);
     return s;
@@ -270,7 +271,16 @@
 
   /* ---- 2. Interior plates: each engraving draws itself, then moves like its subject ---- */
   $$('svg.engraving').forEach(function (svg) {
-    var figure = svg.parentNode;
+    // Posters (offer-posters.html) draw once on arrival, then move only while pointed at
+    var poster = svg.closest('.poster');
+    var figure = poster || svg.parentNode;
+    var entrances = [];
+    var enter = function (el, frames, options) {
+      var a = el.animate(frames, options);
+      a.pause();
+      entrances.push(a);
+      return a;
+    };
     var kids = Array.prototype.slice.call(svg.children);
     var plain = function (el) {
       return /^(path|ellipse|circle)$/.test(el.tagName) && !el.closest('defs') && !el.closest('[data-seat]') &&
@@ -296,13 +306,13 @@
     // Draw in, strand by strand
     lines.forEach(function (el, i) {
       el.setAttribute('pathLength', '1');
-      el.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], {
+      enter(el, [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], {
         duration: 1100, delay: 900 * i / lines.length, fill: 'backwards', easing: 'cubic-bezier(.3,0,.2,1)'
       }).onfinish = function () { el.removeAttribute('pathLength'); };
     });
     rest.forEach(function (el) {
       var to = getComputedStyle(el).opacity;
-      el.animate([{ opacity: 0 }, { opacity: to }], { duration: 600, delay: el.hasAttribute('opacity') ? 0 : el.getAttribute('href') === '#cube-slice' ? 150 : 1200, fill: 'backwards' });
+      enter(el, [{ opacity: 0 }, { opacity: to }], { duration: 600, delay: el.hasAttribute('opacity') ? 0 : el.getAttribute('href') === '#cube-slice' ? 150 : 1200, fill: 'backwards' });
     });
 
     // Postings along a set of paths
@@ -325,8 +335,13 @@
     var move = function () {}, loops = [];
     var groups = $$('g', svg);
     var hover = 0, hoverTo = 0, px = 0;
-    figure.addEventListener('pointerenter', function () { hoverTo = 1; });
-    figure.addEventListener('pointerleave', function () { hoverTo = 0; px = 0; });
+    var over = function () { hoverTo = 1; wake(); }, out = function () { hoverTo = 0; px = 0; };
+    figure.addEventListener('pointerenter', over);
+    figure.addEventListener('pointerleave', out);
+    if (poster) {
+      poster.addEventListener('focus', over);
+      poster.addEventListener('blur', out);
+    }
     figure.addEventListener('pointermove', function (e) {
       var r = svg.getBoundingClientRect();
       px = (e.clientX - r.left) / r.width * 2 - 1;
@@ -368,7 +383,7 @@
         var p = leader.cloneNode(false);
         p.setAttribute('d', 'M' + d);
         leader.parentNode.insertBefore(p, leader);
-        p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1200, fill: 'backwards' });
+        enter(p, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1200, fill: 'backwards' });
         return [p, dots[n], names[n]];
       });
       leader.remove();
@@ -479,7 +494,7 @@
       // The room answers the lead: seats light in waves from the center chair
       var seats = $$('[data-seat]', svg).map(function (g, n) {
         var m = /translate\(([\d.]+) ([\d.]+)\)/.exec(g.getAttribute('transform'));
-        g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 500 + n * 16, fill: 'backwards' });
+        enter(g, [{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 500 + n * 16, fill: 'backwards' });
         return { box: g.firstElementChild, r: Math.hypot(m[1] - 260, m[2] - 284), a: Math.atan2(m[2] - 284, m[1] - 260) };
       });
       move = function (t) {
@@ -501,8 +516,10 @@
       move(t, dt);
     }, 3);
     scene.loops = loops;
+    scene.enter = function () { entrances.forEach(function (a) { a.play(); }); };
     move(0, 0);
-    addPauseButton(figure);
+    if (poster) scene.resting = function () { return !hoverTo && hover < 0.02; };
+    else addPauseButton(figure);
   });
 
   /* ---- 3. One close: the hero's line runs down the page to the assessment button ---- */
@@ -628,7 +645,10 @@
   }
   watch('main h2', 'arrive-focus');
   watch('.product-view', 'arrive-focus');
-  watch('.row-card, .offer-row, .service-tile, .ledger tr, .scope-summary dl > div', 'arrive-row', 80);
+  watch('.row-card, .poster, .ledger tr, .scope-summary dl > div, .sibling-offer, .rule-list > li', 'arrive-row', 80);
+  watch('main div.grid.border-b:not(.bg-line), main ol > li.grid.border-b, main .border-t-2.border-ink.pt-5', 'arrive-row', 80);
+  watch('.ai-scenarios article, .ai-index a, #pnl-panel tr, #close-panel tr, .basin-edition ~ section tr', 'arrive-row', 60);
+  watch('.eyebrow', 'arrive-line');
 
   // Close calendar: three days play out once
   var cal = $('.cal');
@@ -642,6 +662,31 @@
       io.disconnect();
       cal.classList.add('is-playing');
     }, { threshold: 0.55 }).observe(cal);
+  }
+
+  // OneStream calculation path: one balance walks from Local to Top
+  var trace = $('.cons-trace');
+  if (trace) {
+    new IntersectionObserver(function (entries, io) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      io.disconnect();
+      trace.classList.add('is-playing');
+    }, { threshold: 0.6 }).observe(trace);
+  }
+
+  // Articles: the header rule fills as you read
+  var article = $('.article'), header = $('body > header');
+  if (article && header && !article.closest('.policy')) {
+    var read = document.createElement('i');
+    read.className = 'read-line';
+    header.appendChild(read);
+    var measure = function () {
+      var r = article.getBoundingClientRect();
+      read.style.transform = 'scaleX(' + clamp((header.offsetHeight - r.top) / Math.max(1, r.height - innerHeight * 0.7), 0, 1).toFixed(4) + ')';
+    };
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
   }
 
   // Executive dashboard: bars grow to their figures and the ring draws

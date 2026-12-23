@@ -18,6 +18,30 @@
   });
 })();
 
+// 1b. Services menu: hover opens it in CSS; the arrow button opens it for keyboard and touch.
+(function () {
+  var menu = document.querySelector('.services-menu');
+  if (!menu) return;
+  var btn = menu.querySelector('.services-toggle');
+
+  function set(open) {
+    menu.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(!menu.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (menu.classList.contains('is-open') && menu.contains(document.activeElement)) btn.focus();
+    set(false);
+    menu.classList.add('is-dismissed');
+  });
+  menu.addEventListener('pointerleave', function () { menu.classList.remove('is-dismissed'); });
+  menu.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) set(false);
+  });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
+})();
+
 // 2. Contact form: partner C2C mode (?type=c2c), budget disabling, header sync, and inline AJAX submit.
 (function () {
   var form = document.getElementById('form');

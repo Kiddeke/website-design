@@ -10,7 +10,9 @@ const partialCache = {};
 function getPartial(name) {
   if (!partialCache[name]) {
     const filePath = path.join(PARTIALS_DIR, name);
-    partialCache[name] = fs.readFileSync(filePath, 'utf8');
+    // Partials can include other partials.
+    partialCache[name] = fs.readFileSync(filePath, 'utf8')
+      .replace(/<!-- include:(\S+) -->/g, (_, nested) => getPartial(nested).trim());
   }
   return partialCache[name];
 }
@@ -21,7 +23,7 @@ function getNavTarget(fileName) {
     return { href: '/blog', exact: false };
   }
   // Named offers (BRAND.md §2.2) sit under Services.
-  if (['sounding-line.html', 'rulewright.html', 'taper.html', 'camber.html'].includes(fileName)) {
+  if (['sounding-line.html', 'rulewright.html', 'taper.html', 'camber.html', 'first-chair.html'].includes(fileName)) {
     return { href: '/consulting', exact: false };
   }
   const map = {
@@ -51,6 +53,9 @@ function decorateNavbar(html, fileName) {
       return `${prefix}${cls} is-active${suffix}${activeAttr}`;
     });
   }
+
+  // Mark the current offer in the Services menu.
+  out = out.replace(`href="/${fileName.replace('.html', '')}" class="menu-offer"`, m => `${m} aria-current="page"`);
 
   // Carry the partner-audience exception (/partners and /first-chair) into the
   // sticky header CTA (BRAND.md §7).

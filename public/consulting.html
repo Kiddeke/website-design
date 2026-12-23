@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=33">
+    <link rel="stylesheet" href="/style.css?v=34">
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,21 @@
     </a>
 
     <nav class="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
-      <a class="nav-link is-active" href="/consulting" aria-current="page">Services</a>
+      <div class="services-menu">
+        <a class="nav-link is-active" href="/consulting" aria-current="page">Services</a>
+        <button type="button" class="services-toggle" aria-expanded="false" aria-controls="services-panel" aria-label="Show fixed-scope services">
+          <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg>
+        </button>
+        <div id="services-panel" class="services-panel">
+          <p>Fixed-scope services</p>
+          <a href="/sounding-line" class="menu-offer"><span class="menu-swatch offer-theme offer-sounding-line"><svg class="" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6v17M13 7h14" class="stroke-ink" stroke-width="3.5" stroke-linecap="round"/><path d="m20 19 8 8-8 8-8-8z" class="fill-sounding-teal"/></svg></span><span><b>Build Diagnostic</b><span>Find the fault before you rebuild</span></span><i>Rescue</i></a>
+          <a href="/rulewright" class="menu-offer"><span class="menu-swatch offer-theme offer-rulewright"><svg class="" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 27 16 9h6l-9 18zM17 31l9-18h7l-9 18z" class="fill-ink"/><path d="m16 9 10 4-3 6-10-4z" class="fill-rulewright-violet"/></svg></span><span><b>Rule Refactoring</b><span>Rules your team can read</span></span><i>Optimize</i></a>
+          <a href="/taper" class="menu-offer"><span class="menu-swatch offer-theme offer-taper"><svg class="" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 9 34 18v4L7 31z" class="fill-ink"/><path d="m7 16 17 4-17 4z" class="fill-taper-lime"/></svg></span><span><b>Application Cleanup</b><span>Keep what earns its place</span></span><i>Optimize</i></a>
+          <a href="/camber" class="menu-offer"><span class="menu-swatch offer-theme offer-camber"><svg class="" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 10 H34 V21.5 Q20 15.5 6 21.5 Z" class="fill-ink"/><rect x="6" y="25.5" width="28" height="4.5" rx=".5" class="fill-camber-bronze"/></svg></span><span><b>Readiness Check</b><span>Test before close week</span></span><i>Optimize</i></a>
+          <a href="/first-chair" class="menu-offer"><span class="menu-swatch offer-theme offer-first-chair"><svg class="" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g transform="translate(-0.5 0)"><polygon points="8,4 14,4 17,20 11,20" class="fill-ink"/><polygon points="11,20 32,20 32,26 12,26" class="fill-ink"/><polygon points="12,26 18,26 15,36 9,36" class="fill-ink"/><polygon points="25,26 31,26 32,36 26,36" class="fill-ink"/></g></svg></span><span><b>Lead Architect</b><span>A senior seat on your project</span></span><i>For firms</i></a>
+          <p class="services-lines"><a href="/consulting#implement">Implement</a><a href="/consulting#optimize">Optimize</a><a href="/consulting#rescue">Rescue</a></p>
+        </div>
+      </div>
       <a class="nav-link" href="/onestream">OneStream</a>
       <a class="nav-link" href="/ai">AI</a>
       <a class="nav-link" href="/basin">Basin</a>
@@ -58,8 +72,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16m-16 5h16" />
         </svg>
       </summary>
-      <nav class="absolute right-0 z-30 mt-3 flex w-60 flex-col gap-1 rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
+      <nav class="absolute right-0 z-30 mt-3 flex max-h-[calc(100dvh-92px)] w-64 flex-col gap-1 overflow-y-auto rounded-md border border-line bg-card p-3 shadow-lg" aria-label="Main mobile">
         <a class="mobile-nav-link is-active" href="/consulting" aria-current="page">Services</a>
+        <div class="mobile-offers">
+          <a href="/sounding-line" class="mobile-nav-link">Build Diagnostic</a>
+          <a href="/rulewright" class="mobile-nav-link">Rule Refactoring</a>
+          <a href="/taper" class="mobile-nav-link">Application Cleanup</a>
+          <a href="/camber" class="mobile-nav-link">Readiness Check</a>
+          <a href="/first-chair" class="mobile-nav-link">Lead Architect</a>
+        </div>
         <a class="mobile-nav-link" href="/onestream">OneStream</a>
         <a class="mobile-nav-link" href="/ai">AI</a>
         <a class="mobile-nav-link" href="/basin">Basin</a>
@@ -224,67 +245,792 @@
         <p class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Implement &middot; Optimize &middot; Rescue</p>
       </div>
 
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <a class="service-tile group flex flex-col justify-between border border-line border-t-[3px] border-t-sounding-teal bg-card p-6 no-underline transition-colors duration-150 hover:border-ink" href="/sounding-line">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              <svg class="h-8 w-8 flex-none" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6v17M13 7h14" class="stroke-ink" stroke-width="3.5" stroke-linecap="round"/><path d="m20 19 8 8-8 8-8-8z" class="fill-sounding-teal"/></svg>
-              <span class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Rescue</span>
-            </div>
-            <h3 class="mb-2 font-display text-[1.45rem] font-semibold leading-tight text-ink group-hover:text-burgundy">Build Diagnostic</h3>
-            <p class="text-[0.93rem] leading-[1.55] text-ink-soft">Diagnose a stalled or untrusted OneStream build across one closed period before you spend money rebuilding.</p>
-          </div>
-          <span class="mt-6 inline-block border-t border-line pt-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy">View scope &amp; deliverables &rarr;</span>
-        </a>
+<!-- Fixed-scope services as posters, each in its own scheme (BRAND.md §2.2). Used on / and /consulting. -->
+<div class="posters">
+  <a class="poster offer-theme offer-sounding-line" href="/sounding-line">
+    <span class="poster-meta"><svg class="poster-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 6v17M13 7h14" class="stroke-ink" stroke-width="3.5" stroke-linecap="round"/><path d="m20 19 8 8-8 8-8-8z" class="fill-sounding-teal"/></svg><span>Rescue</span></span>
+    <span class="poster-plate"><svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="sounding-line" viewBox="0 0 520 526" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M30 60H490 M260 15V474" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M236 54H284M260 54V309" stroke-width="3"/>
+<circle cx="260" cy="54" r="7" class="plate-paper"/>
+<path d="M28 145C110 95 170 145 260 185S398 145 492 157"/>
+<path d="M28 150.5C110 100.3 170 156.8 260 188.6S398 143.4 492 160.8"/>
+<path d="M28 156.1C110 105.6 170 168.6 260 191.9S398 141.8 492 164.6"/>
+<path d="M28 161.5C110 110.9 170 180.3 260 194.7S398 140.2 492 168.5"/>
+<path d="M28 166.9C110 116.2 170 191.8 260 197.2S398 138.8 492 172.3"/>
+<path d="M28 172.2C110 121.5 170 203.1 260 199.4S398 137.4 492 176.1"/>
+<path d="M28 177.5C110 126.8 170 214.2 260 201.2S398 136.1 492 179.9"/>
+<path d="M28 182.5C110 132.1 170 224.9 260 202.6S398 135 492 183.7"/>
+<path d="M28 187.5C110 137.4 170 235.3 260 203.8S398 134 492 187.6"/>
+<path d="M28 192.3C110 142.7 170 245.3 260 204.7S398 133.2 492 191.4"/>
+<path d="M28 196.9C110 148 170 254.8 260 205.4S398 132.6 492 195.2"/>
+<path d="M28 201.3C110 153.2 170 263.9 260 205.8S398 132.2 492 199"/>
+<path d="M28 205.6C110 158.5 170 272.4 260 206.1S398 132.1 492 202.8"/>
+<path d="M28 209.6C110 163.8 170 280.4 260 206.2S398 132.2 492 206.7"/>
+<path d="M28 213.5C110 169.1 170 287.8 260 206.2S398 132.5 492 210.5"/>
+<path d="M28 217.1C110 174.4 170 294.6 260 206.1S398 133.2 492 214.3"/>
+<path d="M28 220.6C110 179.7 170 300.8 260 206S398 134.2 492 218.1"/>
+<path d="M28 223.9C110 185 170 306.4 260 205.9S398 135.4 492 221.9"/>
+<path d="M28 227C110 190.3 170 311.3 260 205.8S398 137 492 225.8"/>
+<path d="M28 229.9C110 195.6 170 315.6 260 205.8S398 138.9 492 229.6"/>
+<path d="M28 232.6C110 200.9 170 319.2 260 206S398 141.2 492 233.4"/>
+<path d="M28 235.2C110 206.2 170 322.1 260 206.2S398 143.8 492 237.2"/>
+<path d="M28 237.7C110 211.5 170 324.4 260 206.7S398 146.7 492 241"/>
+<path d="M28 240.1C110 216.8 170 326.1 260 207.4S398 150 492 244.9"/>
+<path d="M28 242.3C110 222.1 170 327.1 260 208.3S398 153.7 492 248.7"/>
+<path d="M28 244.5C110 227.4 170 327.5 260 209.5S398 157.7 492 252.5"/>
+<path d="M28 246.7C110 232.7 170 327.3 260 211S398 162.1 492 256.3"/>
+<path d="M28 248.8C110 238 170 326.6 260 212.8S398 166.8 492 260.1"/>
+<path d="M28 250.9C110 243.3 170 325.4 260 214.9S398 171.9 492 264"/>
+<path d="M28 253C110 248.6 170 323.6 260 217.4S398 177.3 492 267.8"/>
+<path d="M28 255.2C110 253.9 170 321.4 260 220.3S398 183 492 271.6"/>
+<path d="M28 257.4C110 259.2 170 318.8 260 223.6S398 189.1 492 275.4"/>
+<path d="M28 259.7C110 264.5 170 315.8 260 227.2S398 195.5 492 279.2"/>
+<path d="M28 262C110 269.7 170 312.5 260 231.3S398 202.2 492 283.1"/>
+<path d="M28 264.5C110 275 170 308.9 260 235.7S398 209.2 492 286.9"/>
+<path d="M28 267.2C110 280.3 170 305.1 260 240.5S398 216.5 492 290.7"/>
+<path d="M28 270C110 285.6 170 301.1 260 245.7S398 224.1 492 294.5"/>
+<path d="M28 272.9C110 290.9 170 297 260 251.2S398 231.9 492 298.3"/>
+<path d="M28 276.1C110 296.2 170 292.8 260 257.1S398 239.9 492 302.2"/>
+<path d="M28 279.4C110 301.5 170 288.6 260 263.2S398 248.2 492 306"/>
+<path d="M28 282.9C110 306.8 170 284.4 260 269.7S398 256.7 492 309.8"/>
+<path d="M28 286.6C110 312.1 170 280.3 260 276.5S398 265.3 492 313.6"/>
+<path d="M28 290.5C110 317.4 170 276.4 260 283.5S398 274.1 492 317.4"/>
+<path d="M28 294.6C110 322.7 170 272.6 260 290.7S398 283 492 321.3"/>
+<path d="M28 298.9C110 328 170 269.1 260 298.1S398 292 492 325.1"/>
+<path d="M28 303.4C110 333.3 170 265.9 260 305.6S398 301.2 492 328.9"/>
+<path d="M28 308.1C110 338.6 170 263.1 260 313.3S398 310.4 492 332.7"/>
+<path d="M28 312.9C110 343.9 170 260.6 260 321S398 319.6 492 336.5"/>
+<path d="M28 317.9C110 349.2 170 258.6 260 328.7S398 328.9 492 340.4"/>
+<path d="M28 323C110 354.5 170 257 260 336.5S398 338.1 492 344.2"/>
+<path d="M28 328.2C110 359.8 170 255.9 260 344.2S398 347.3 492 348"/>
+<path d="M28 333.6C110 365.1 170 255.4 260 351.8S398 356.5 492 351.8"/>
+<path d="M28 339C110 370.4 170 255.4 260 359.3S398 365.6 492 355.6"/>
+<path d="M28 344.5C110 375.7 170 256 260 366.7S398 374.7 492 359.5"/>
+<path d="M28 350C110 381 170 257.3 260 373.8S398 383.6 492 363.3"/>
+<path d="M28 355.5C110 386.2 170 259.1 260 380.8S398 392.3 492 367.1"/>
+<path d="M28 361.1C110 391.5 170 261.7 260 387.5S398 400.9 492 370.9"/>
+<path d="M28 366.6C110 396.8 170 264.8 260 393.9S398 409.3 492 374.7"/>
+<path d="M28 372C110 402.1 170 268.6 260 400.1S398 417.6 492 378.6"/>
+<path d="M28 377.4C110 407.4 170 273.1 260 405.9S398 425.6 492 382.4"/>
+<path d="M28 382.7C110 412.7 170 278.3 260 411.3S398 433.3 492 386.2"/>
+<path d="M28 387.9C110 418 170 284 260 416.4S398 440.8 492 390"/>
+<g class="plate-ink">
+<path d="M260 235l42 68 -42 64 -42 -64Z" class="plate-paper" stroke-width="4"/>
+<path d="M260 235L218 303 260 367"/>
+<path d="M260 235L223.5 303 260 367"/>
+<path d="M260 235L229 303 260 367"/>
+<path d="M260 235L234.5 303 260 367"/>
+<path d="M260 235L240 303 260 367"/>
+<path d="M260 235L245.5 303 260 367"/>
+<path d="M260 235L251 303 260 367"/>
+<path d="M260 235L256.5 303 260 367"/>
+<path d="M260 235L262 303 260 367"/>
+<path d="M260 235L267.5 303 260 367"/>
+<path d="M260 235L273 303 260 367"/>
+<path d="M260 235L278.5 303 260 367"/>
+<path d="M260 235L284 303 260 367"/>
+<path d="M260 235L289.5 303 260 367"/>
+<path d="M260 235L295 303 260 367"/>
+<path d="M260 235L300.5 303 260 367"/>
+<path d="M218 303h84"/>
+<circle cx="260" cy="367" r="5" fill="currentColor" stroke="none"/>
+</g>
+<path d="M27 60h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 75h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 90h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 105h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 120h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 135h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 150h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 165h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 180h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 195h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 210h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 225h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 240h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 255h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 270h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 285h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 300h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 315h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 330h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 345h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 360h14" stroke-width=".8" opacity=".55"/>
+<path d="M27 375h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 390h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 405h6" stroke-width=".8" opacity=".55"/>
+<path d="M27 420h14" stroke-width=".8" opacity=".55"/>
+<text x="55" y="65" text-anchor="start">Surface</text>
+<text x="485" y="476" text-anchor="end">Fault line</text>
+<path d="M260 367l85 86H485"/>
+</svg></span>
+    <h3>Build Diagnostic</h3>
+    <p>Diagnose a stalled or untrusted OneStream build across one closed period before you spend money rebuilding.</p>
+    <span class="poster-go">See the scope <span aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a class="poster offer-theme offer-rulewright" href="/rulewright">
+    <span class="poster-meta"><svg class="poster-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 27 16 9h6l-9 18zM17 31l9-18h7l-9 18z" class="fill-ink"/><path d="m16 9 10 4-3 6-10-4z" class="fill-rulewright-violet"/></svg><span>Optimize</span></span>
+    <span class="poster-plate"><svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="rulewright" viewBox="-14 0 548 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M315 36V464 M354 36V464" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M309 250h12m-6 -6v12" stroke-width=".8" opacity=".55"/>
+<path d="M348 250h12m-6 -6v12" stroke-width=".8" opacity=".55"/>
+<g>
+<path d="M22 92.5C127 92.5 301 480 65 285C6 180 63 16 180 112S271 92.5 354 92.5H490"/>
+<path d="M22 95C132 95 295 478 68 289C8 186 75 19 185 114S271 95 354 95H490"/>
+<path d="M22 97.5C137 97.5 289 476 71 293C10 192 87 22 190 116S271 97.5 354 97.5H490"/>
+<path d="M22 100C142 100 283 474 74 297C12 198 99 25 195 118S271 100 354 100H490"/>
+<path d="M22 102.5C147 102.5 277 472 77 301C14 204 111 28 200 120S271 102.5 354 102.5H490"/>
+<path d="M22 105C152 105 271 470 80 305C16 210 123 31 205 122S271 105 354 105H490"/>
+<path d="M22 107.5C157 107.5 265 468 83 309C18 216 135 34 210 124S271 107.5 354 107.5H490"/>
+<path d="M22 110C162 110 259 466 86 313C20 222 147 37 215 126S271 110 354 110H490"/>
+<path d="M22 112.5C167 112.5 253 464 89 317C22 228 159 40 220 128S271 112.5 354 112.5H490"/>
+<path d="M22 115C172 115 247 462 92 321C24 234 171 43 225 130S271 115 354 115H490"/>
+<path d="M22 117.5C177 117.5 241 460 95 325C26 240 183 46 230 132S271 117.5 354 117.5H490"/>
+<path d="M22 120C182 120 235 458 98 329C28 246 195 49 235 134S271 120 354 120H490"/>
+<path d="M22 122.5C187 122.5 229 456 101 333C30 252 207 52 240 136S271 122.5 354 122.5H490"/>
+<path d="M22 125C192 125 223 454 104 337C32 258 219 55 245 138S271 125 354 125H490"/>
+<path d="M22 127.5C197 127.5 217 452 107 341C34 264 231 58 250 140S271 127.5 354 127.5H490"/>
+<path d="M22 130C202 130 211 450 110 345C36 270 243 61 255 142S271 130 354 130H490"/>
+<path d="M22 132.5C207 132.5 205 448 113 349C38 276 255 64 260 144S271 132.5 354 132.5H490"/>
+<path d="M22 135C212 135 199 446 116 353C40 282 267 67 265 146S271 135 354 135H490"/>
+<path d="M22 137.5C217 137.5 193 444 119 357C42 288 279 70 270 148S271 137.5 354 137.5H490"/>
+<circle cx="490" cy="115" r="7" class="plate-paper"/>
+<circle cx="490" cy="115" r="3" fill="currentColor" stroke="none"/>
+</g>
+<g class="plate-ink">
+<path d="M22 227.5C127 227.5 301 347 65 227C6 115 63 64 180 212S271 227.5 354 227.5H490"/>
+<path d="M22 230C132 230 295 345 68 231C8 121 75 67 185 214S271 230 354 230H490"/>
+<path d="M22 232.5C137 232.5 289 343 71 235C10 127 87 70 190 216S271 232.5 354 232.5H490"/>
+<path d="M22 235C142 235 283 341 74 239C12 133 99 73 195 218S271 235 354 235H490"/>
+<path d="M22 237.5C147 237.5 277 339 77 243C14 139 111 76 200 220S271 237.5 354 237.5H490"/>
+<path d="M22 240C152 240 271 337 80 247C16 145 123 79 205 222S271 240 354 240H490"/>
+<path d="M22 242.5C157 242.5 265 335 83 251C18 151 135 82 210 224S271 242.5 354 242.5H490"/>
+<path d="M22 245C162 245 259 333 86 255C20 157 147 85 215 226S271 245 354 245H490"/>
+<path d="M22 247.5C167 247.5 253 331 89 259C22 163 159 88 220 228S271 247.5 354 247.5H490"/>
+<path d="M22 250C172 250 247 329 92 263C24 169 171 91 225 230S271 250 354 250H490"/>
+<path d="M22 252.5C177 252.5 241 327 95 267C26 175 183 94 230 232S271 252.5 354 252.5H490"/>
+<path d="M22 255C182 255 235 325 98 271C28 181 195 97 235 234S271 255 354 255H490"/>
+<path d="M22 257.5C187 257.5 229 323 101 275C30 187 207 100 240 236S271 257.5 354 257.5H490"/>
+<path d="M22 260C192 260 223 321 104 279C32 193 219 103 245 238S271 260 354 260H490"/>
+<path d="M22 262.5C197 262.5 217 319 107 283C34 199 231 106 250 240S271 262.5 354 262.5H490"/>
+<path d="M22 265C202 265 211 317 110 287C36 205 243 109 255 242S271 265 354 265H490"/>
+<path d="M22 267.5C207 267.5 205 315 113 291C38 211 255 112 260 244S271 267.5 354 267.5H490"/>
+<path d="M22 270C212 270 199 313 116 295C40 217 267 115 265 246S271 270 354 270H490"/>
+<path d="M22 272.5C217 272.5 193 311 119 299C42 223 279 118 270 248S271 272.5 354 272.5H490"/>
+<circle cx="490" cy="250" r="7" class="plate-paper"/>
+<circle cx="490" cy="250" r="3" fill="currentColor" stroke="none"/>
+</g>
+<g>
+<path d="M22 362.5C127 362.5 301 214 65 169C6 50 63 112 180 312S271 362.5 354 362.5H490"/>
+<path d="M22 365C132 365 295 212 68 173C8 56 75 115 185 314S271 365 354 365H490"/>
+<path d="M22 367.5C137 367.5 289 210 71 177C10 62 87 118 190 316S271 367.5 354 367.5H490"/>
+<path d="M22 370C142 370 283 208 74 181C12 68 99 121 195 318S271 370 354 370H490"/>
+<path d="M22 372.5C147 372.5 277 206 77 185C14 74 111 124 200 320S271 372.5 354 372.5H490"/>
+<path d="M22 375C152 375 271 204 80 189C16 80 123 127 205 322S271 375 354 375H490"/>
+<path d="M22 377.5C157 377.5 265 202 83 193C18 86 135 130 210 324S271 377.5 354 377.5H490"/>
+<path d="M22 380C162 380 259 200 86 197C20 92 147 133 215 326S271 380 354 380H490"/>
+<path d="M22 382.5C167 382.5 253 198 89 201C22 98 159 136 220 328S271 382.5 354 382.5H490"/>
+<path d="M22 385C172 385 247 196 92 205C24 104 171 139 225 330S271 385 354 385H490"/>
+<path d="M22 387.5C177 387.5 241 194 95 209C26 110 183 142 230 332S271 387.5 354 387.5H490"/>
+<path d="M22 390C182 390 235 192 98 213C28 116 195 145 235 334S271 390 354 390H490"/>
+<path d="M22 392.5C187 392.5 229 190 101 217C30 122 207 148 240 336S271 392.5 354 392.5H490"/>
+<path d="M22 395C192 395 223 188 104 221C32 128 219 151 245 338S271 395 354 395H490"/>
+<path d="M22 397.5C197 397.5 217 186 107 225C34 134 231 154 250 340S271 397.5 354 397.5H490"/>
+<path d="M22 400C202 400 211 184 110 229C36 140 243 157 255 342S271 400 354 400H490"/>
+<path d="M22 402.5C207 402.5 205 182 113 233C38 146 255 160 260 344S271 402.5 354 402.5H490"/>
+<path d="M22 405C212 405 199 180 116 237C40 152 267 163 265 346S271 405 354 405H490"/>
+<path d="M22 407.5C217 407.5 193 178 119 241C42 158 279 166 270 348S271 407.5 354 407.5H490"/>
+<circle cx="490" cy="385" r="7" class="plate-paper"/>
+<circle cx="490" cy="385" r="3" fill="currentColor" stroke="none"/>
+</g>
+<text x="22" y="472" text-anchor="start">Dependencies</text>
+<text x="490" y="472" text-anchor="end">Rule order</text>
+<path d="M315 60h39m-39 -9v18m39 -18v18"/>
+</svg></span>
+    <h3>Rule Refactoring</h3>
+    <p>Profile, clean up, and document slow or fragile business rules and member formulas so your team can own them.</p>
+    <span class="poster-go">See the scope <span aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a class="poster offer-theme offer-taper" href="/taper">
+    <span class="poster-meta"><svg class="poster-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 9 34 18v4L7 31z" class="fill-ink"/><path d="m7 16 17 4-17 4z" class="fill-taper-lime"/></svg><span>Optimize</span></span>
+    <span class="poster-plate"><svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="taper" viewBox="0 0 520 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M18 250H504M38 50l443 152M38 450l443 -152" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M40 80l62.9 54.4v227.8L40 420Z"/>
+<path d="M48.5 85.6l60.8 52.6v220.3L48.5 414.4Z"/>
+<path d="M57 91.1l58.8 50.8v212.9L57 408.9Z"/>
+<path d="M65.6 96.5l56.8 49.1v205.7L65.6 403.5Z"/>
+<path d="M74.1 101.80000000000001l54.8 47.4v198.6L74.1 398.2Z"/>
+<path d="M82.6 106.9l52.9 45.8v191.8L82.6 393.1Z"/>
+<path d="M91.1 111.9l51.1 44.2v185.1L91.1 388.1Z"/>
+<path d="M99.7 116.80000000000001l49.3 42.6v178.5L99.7 383.2Z"/>
+<path d="M108.2 121.6l47.5 41.1v172.1L108.2 378.4Z"/>
+<path d="M116.7 126.2l45.8 39.6v165.9L116.7 373.8Z"/>
+<path d="M125.2 130.8l44.1 38.1v159.7L125.2 369.2Z"/>
+<path d="M133.7 135.2l42.5 36.7v153.8L133.7 364.8Z"/>
+<path d="M142.3 139.4l40.9 35.4v148.2L142.3 360.6Z"/>
+<path d="M150.8 143.6l39.4 34v142.6L150.8 356.4Z"/>
+<path d="M159.3 147.6l37.9 32.8v137.2L159.3 352.4Z"/>
+<path d="M167.8 151.5l36.4 31.5v132L167.8 348.5Z"/>
+<path d="M176.3 155.3l35 30.3v126.9L176.3 344.7Z"/>
+<path d="M184.9 158.9l33.7 29.2v122.1L184.9 341.1Z"/>
+<path d="M193.4 162.5l32.4 28v117.3L193.4 337.5Z"/>
+<path d="M201.9 165.9l31.1 26.9v112.7L201.9 334.1Z"/>
+<path d="M210.4 169.1l29.9 25.9v108.4L210.4 330.9Z"/>
+<path d="M219 172.3l28.7 24.9v104.1L219 327.7Z"/>
+<path d="M227.5 175.3l27.6 23.9v100.1L227.5 324.7Z"/>
+<path d="M236 178.2l26.6 23v96.2L236 321.8Z"/>
+<path d="M244.5 181l25.5 22.1v92.5L244.5 319Z"/>
+<path d="M253 183.7l24.5 21.2v88.8L253 316.3Z"/>
+<path d="M261.6 186.2l23.6 20.4v85.5L261.6 313.8Z"/>
+<path d="M270.1 188.7l22.7 19.6v82.1L270.1 311.3Z"/>
+<path d="M278.6 190.9l21.9 18.9v79.2L278.6 309.1Z"/>
+<path d="M287.1 193.1l21.1 18.2v76.2L287.1 306.9Z"/>
+<path d="M295.7 195.2l20.3 17.5v73.4L295.7 304.8Z"/>
+<path d="M304.2 197.1l19.6 16.9v70.9L304.2 302.9Z"/>
+<path d="M312.7 198.9l18.9 16.4v68.5L312.7 301.1Z"/>
+<path d="M321.2 200.5l18.3 15.8v66.3L321.2 299.5Z"/>
+<path d="M329.7 202.1l17.7 15.3v64.2L329.7 297.9Z"/>
+<path d="M338.3 203.5l17.2 14.9v62.3L338.3 296.5Z"/>
+<path d="M346.8 204.8l16.7 14.5v60.6L346.8 295.2Z"/>
+<path d="M355.3 206l16.3 14.1v59L355.3 294Z"/>
+<path d="M363.8 207l15.9 13.8v57.6L363.8 293Z"/>
+<path d="M372.3 208l15.5 13.4v56.3L372.3 292Z"/>
+<path d="M380.9 208.8l15.2 13.2v55.2L380.9 291.2Z"/>
+<path d="M389.4 209.5l15 13v54.3L389.4 290.5Z"/>
+<path d="M397.9 210l14.8 12.8v53.6L397.9 290Z"/>
+<path d="M406.4 210.4l14.7 12.7v53.1L406.4 289.6Z"/>
+<path d="M415 210.8l14.5 12.5v52.5L415 289.2Z"/>
+<path d="M423.5 210.9l14.5 12.5v52.4L423.5 289.1Z"/>
+<path d="M432 211l14.4 12.5v52.3L432 289Z"/>
+<g class="plate-ink">
+<path d="M387 206l52 -18 52 18v78l-52 21 -52 -21Z" fill="var(--offer-lift)" stroke-width="3"/>
+<path d="M387 206l52 20 52 -20M439 226v79" stroke-width="3"/>
+<path d="M439 230l52 -20" stroke-width="3"/>
+<path d="M439 235.3l52 -20" stroke-width="3"/>
+<path d="M439 240.6l52 -20" stroke-width="3"/>
+<path d="M439 245.9l52 -20" stroke-width="3"/>
+<path d="M439 251.2l52 -20" stroke-width="3"/>
+<path d="M439 256.5l52 -20" stroke-width="3"/>
+<path d="M439 261.8l52 -20" stroke-width="3"/>
+<path d="M439 267.1l52 -20" stroke-width="3"/>
+<path d="M439 272.4l52 -20" stroke-width="3"/>
+<path d="M439 277.7l52 -20" stroke-width="3"/>
+<path d="M439 283l52 -20" stroke-width="3"/>
+<path d="M439 288.3l52 -20" stroke-width="3"/>
+<path d="M439 293.6l52 -20" stroke-width="3"/>
+<path d="M439 298.9l52 -20" stroke-width="3"/>
+</g>
+<text x="40" y="46" text-anchor="start">Inventory</text>
+<text x="487" y="361" text-anchor="end">Core</text>
+<path d="M40 56h62m-62 0v12M463 297v45"/>
+<circle cx="463" cy="297" r="4" fill="currentColor" stroke="none"/>
+</svg></span>
+    <h3>Application Cleanup</h3>
+    <p>Inventory an overbuilt or inherited application, archive what nobody uses, and tie out a closed period.</p>
+    <span class="poster-go">See the scope <span aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a class="poster offer-theme offer-camber" href="/camber">
+    <span class="poster-meta"><svg class="poster-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 10 H34 V21.5 Q20 15.5 6 21.5 Z" class="fill-ink"/><rect x="6" y="25.5" width="28" height="4.5" rx=".5" class="fill-camber-bronze"/></svg><span>Optimize</span></span>
+    <span class="poster-plate"><svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="camber" viewBox="0 0 520 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M28 399H492 M260 40V442 M35 130H485" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M32 381C32 48 488 48 488 381"/>
+<path d="M33.4 381C33.4 52.3 486.6 52.3 486.6 381"/>
+<path d="M34.8 381C34.8 56.5 485.2 56.5 485.2 381"/>
+<path d="M36.2 381C36.2 60.8 483.8 60.8 483.8 381"/>
+<path d="M37.6 381C37.6 65 482.4 65 482.4 381"/>
+<path d="M39 381C39 69.3 481 69.3 481 381"/>
+<path d="M40.4 381C40.4 73.5 479.6 73.5 479.6 381"/>
+<path d="M41.8 381C41.8 77.8 478.2 77.8 478.2 381"/>
+<path d="M43.2 381C43.2 82 476.8 82 476.8 381"/>
+<path d="M44.6 381C44.6 86.3 475.4 86.3 475.4 381"/>
+<path d="M46 381C46 90.5 474 90.5 474 381"/>
+<path d="M47.4 381C47.4 94.8 472.6 94.8 472.6 381"/>
+<path d="M48.8 381C48.8 99 471.3 99 471.3 381"/>
+<path d="M50.1 381C50.1 103.3 469.9 103.3 469.9 381"/>
+<path d="M51.5 381C51.5 107.5 468.5 107.5 468.5 381"/>
+<path d="M52.9 381C52.9 111.8 467.1 111.8 467.1 381"/>
+<path d="M54.3 381C54.3 116 465.7 116 465.7 381"/>
+<path d="M55.7 381C55.7 120.3 464.3 120.3 464.3 381"/>
+<path d="M57.1 381C57.1 124.5 462.9 124.5 462.9 381"/>
+<path d="M58.5 381C58.5 128.8 461.5 128.8 461.5 381"/>
+<path d="M59.9 381C59.9 133 460.1 133 460.1 381"/>
+<path d="M61.3 381C61.3 137.3 458.7 137.3 458.7 381"/>
+<path d="M62.7 381C62.7 141.5 457.3 141.5 457.3 381"/>
+<path d="M64.1 381C64.1 145.8 455.9 145.8 455.9 381"/>
+<path d="M65.5 381C65.5 150 454.5 150 454.5 381"/>
+<path d="M66.9 381C66.9 154.3 453.1 154.3 453.1 381"/>
+<path d="M68.3 381C68.3 158.5 451.7 158.5 451.7 381"/>
+<path d="M69.7 381C69.7 162.8 450.3 162.8 450.3 381"/>
+<path d="M71.1 381C71.1 167 448.9 167 448.9 381"/>
+<path d="M72.5 381C72.5 171.3 447.5 171.3 447.5 381"/>
+<path d="M73.9 381C73.9 175.5 446.1 175.5 446.1 381"/>
+<path d="M75.3 381C75.3 179.8 444.7 179.8 444.7 381"/>
+<path d="M76.7 381C76.7 184 443.3 184 443.3 381"/>
+<path d="M78.1 381C78.1 188.3 441.9 188.3 441.9 381"/>
+<path d="M79.5 381C79.5 192.5 440.5 192.5 440.5 381"/>
+<path d="M80.9 381C80.9 196.8 439.1 196.8 439.1 381"/>
+<path d="M82.3 381C82.3 201 437.8 201 437.8 381"/>
+<path d="M83.6 381C83.6 205.3 436.4 205.3 436.4 381"/>
+<path d="M85 381C85 209.5 435 209.5 435 381"/>
+<path d="M86.4 381C86.4 213.8 433.6 213.8 433.6 381"/>
+<path d="M87.8 381C87.8 218 432.2 218 432.2 381"/>
+<path d="M89.2 381C89.2 222.3 430.8 222.3 430.8 381"/>
+<path d="M90.6 381C90.6 226.5 429.4 226.5 429.4 381"/>
+<path d="M92 381C92 230.8 428 230.8 428 381"/>
+<path d="M93.4 381C93.4 235 426.6 235 426.6 381"/>
+<path d="M94.8 381C94.8 239.3 425.2 239.3 425.2 381"/>
+<path d="M96.2 381C96.2 243.5 423.8 243.5 423.8 381"/>
+<path d="M97.6 381C97.6 247.8 422.4 247.8 422.4 381"/>
+<path d="M99 381C99 252 421 252 421 381"/>
+<g class="plate-ink">
+<path d="M65 48V184m-6 -9l6 9 6 -9"/>
+<path d="M130 48V144m-6 -9l6 9 6 -9"/>
+<path d="M195 48V120m-6 -9l6 9 6 -9"/>
+<path d="M260 48V112m-6 -9l6 9 6 -9"/>
+<path d="M325 48V120m-6 -9l6 9 6 -9"/>
+<path d="M390 48V144m-6 -9l6 9 6 -9"/>
+<path d="M455 48V184m-6 -9l6 9 6 -9"/>
+<path d="M25 382h87m296 0h87M25 387h87m296 0h87 M46 421H474m-428 -7v14m428 -14v14"/>
+<path d="M30 388l-6 10"/>
+<path d="M35 388l-6 10"/>
+<path d="M40 388l-6 10"/>
+<path d="M45 388l-6 10"/>
+<path d="M50 388l-6 10"/>
+<path d="M55 388l-6 10"/>
+<path d="M60 388l-6 10"/>
+<path d="M65 388l-6 10"/>
+<path d="M70 388l-6 10"/>
+<path d="M75 388l-6 10"/>
+<path d="M80 388l-6 10"/>
+<path d="M85 388l-6 10"/>
+<path d="M90 388l-6 10"/>
+<path d="M95 388l-6 10"/>
+<path d="M100 388l-6 10"/>
+<path d="M105 388l-6 10"/>
+<path d="M414 388l-6 10"/>
+<path d="M419 388l-6 10"/>
+<path d="M424 388l-6 10"/>
+<path d="M429 388l-6 10"/>
+<path d="M434 388l-6 10"/>
+<path d="M439 388l-6 10"/>
+<path d="M444 388l-6 10"/>
+<path d="M449 388l-6 10"/>
+<path d="M454 388l-6 10"/>
+<path d="M459 388l-6 10"/>
+<path d="M464 388l-6 10"/>
+<path d="M469 388l-6 10"/>
+<path d="M474 388l-6 10"/>
+<path d="M479 388l-6 10"/>
+<path d="M484 388l-6 10"/>
+<path d="M489 388l-6 10"/>
+</g>
+<text x="260" y="29" text-anchor="middle">Close-week load</text>
+<text x="260" y="451" text-anchor="middle">Capacity</text>
+<path d="M57 381A203 203 0 0 1 463 381" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+</svg></span>
+    <h3>Readiness Check</h3>
+    <p>Time your close, simulate new entities, planning, or an upgrade, then fix bottlenecks and retest.</p>
+    <span class="poster-go">See the scope <span aria-hidden="true">&rarr;</span></span>
+  </a>
+  <a class="poster offer-theme offer-first-chair" href="/first-chair">
+    <span class="poster-meta"><svg class="poster-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g transform="translate(-0.5 0)"><polygon points="8,4 14,4 17,20 11,20" class="fill-ink"/><polygon points="11,20 32,20 32,26 12,26" class="fill-ink"/><polygon points="12,26 18,26 15,36 9,36" class="fill-ink"/><polygon points="25,26 31,26 32,36 26,36" class="fill-ink"/></g></svg><span>For firms</span></span>
+    <span class="poster-plate"><svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="first-chair" viewBox="0 0 520 500" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<path d="M260 14V486 M22 245H498" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M160 284a100 100 0 1 1 200 0" stroke-width="2.7"/>
+<path d="M155 284a105 105 0 1 1 210 0"/>
+<path d="M150 284a110 110 0 1 1 220 0"/>
+<path d="M145 284a115 115 0 1 1 230 0"/>
+<path d="M140 284a120 120 0 1 1 240 0"/>
+<path d="M135 284a125 125 0 1 1 250 0"/>
+<path d="M130 284a130 130 0 1 1 260 0" stroke-width="2.7"/>
+<path d="M125 284a135 135 0 1 1 270 0"/>
+<path d="M120 284a140 140 0 1 1 280 0"/>
+<path d="M115 284a145 145 0 1 1 290 0"/>
+<path d="M110 284a150 150 0 1 1 300 0"/>
+<path d="M105 284a155 155 0 1 1 310 0"/>
+<path d="M100 284a160 160 0 1 1 320 0" stroke-width="2.7"/>
+<path d="M95 284a165 165 0 1 1 330 0"/>
+<path d="M90 284a170 170 0 1 1 340 0"/>
+<path d="M85 284a175 175 0 1 1 350 0"/>
+<path d="M80 284a180 180 0 1 1 360 0"/>
+<path d="M75 284a185 185 0 1 1 370 0"/>
+<path d="M70 284a190 190 0 1 1 380 0" stroke-width="2.7"/>
+<path d="M65 284a195 195 0 1 1 390 0"/>
+<path d="M60 284a200 200 0 1 1 400 0"/>
+<path d="M55 284a205 205 0 1 1 410 0"/>
+<path d="M50 284a210 210 0 1 1 420 0"/>
+<path d="M45 284a215 215 0 1 1 430 0"/>
+<path d="M40 284a220 220 0 1 1 440 0" stroke-width="2.7"/>
+<path d="M35 284a225 225 0 1 1 450 0"/>
+<path d="M30 284a230 230 0 1 1 460 0"/>
+<path d="M25 284a235 235 0 1 1 470 0"/>
+<g transform="translate(146 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(154.7 240.4) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(179.4 203.4) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(216.4 178.7) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 170) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(303.6 178.7) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(340.6 203.4) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(365.3 240.4) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(374 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(116 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(120.9 246.7) rotate(-75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(135.3 212) rotate(-60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(158.2 182.2) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(188 159.3) rotate(-30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(222.7 144.9) rotate(-15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 140) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(297.3 144.9) rotate(15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(332 159.3) rotate(30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(361.8 182.2) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(384.7 212) rotate(60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(399.1 246.7) rotate(75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(86 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(89.3 250.1) rotate(-78.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(99.2 217.4) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(115.3 187.3) rotate(-56.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(137 161) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(163.3 139.3) rotate(-33.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(193.4 123.2) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(226.1 113.3) rotate(-11.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 110) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(293.9 113.3) rotate(11.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(326.6 123.2) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(356.7 139.3) rotate(33.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(383 161) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404.7 187.3) rotate(56.3)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(420.8 217.4) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(430.7 250.1) rotate(78.8)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(434 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(56 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(58.5 252.1) rotate(-81)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(66 221) rotate(-72)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(78.2 191.4) rotate(-63)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(95 164.1) rotate(-54)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(115.8 139.8) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(140.1 119) rotate(-36)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(167.4 102.2) rotate(-27)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(197 90) rotate(-18)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(228.1 82.5) rotate(-9)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 80) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(291.9 82.5) rotate(9)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(323 90) rotate(18)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(352.6 102.2) rotate(27)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(379.9 119) rotate(36)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(404.2 139.8) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(425 164.1) rotate(54)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(441.8 191.4) rotate(63)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(454 221) rotate(72)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(461.5 252.1) rotate(81)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(464 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(26 284) rotate(-90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(28 253.5) rotate(-82.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(34 223.4) rotate(-75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(43.8 194.5) rotate(-67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(57.4 167) rotate(-60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(74.4 141.5) rotate(-52.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(94.5 118.5) rotate(-45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(117.5 98.4) rotate(-37.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(143 81.4) rotate(-30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(170.5 67.8) rotate(-22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(199.4 58) rotate(-15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(229.5 52) rotate(-7.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(260 50) rotate(0)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(290.5 52) rotate(7.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(320.6 58) rotate(15)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(349.5 67.8) rotate(22.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(377 81.4) rotate(30)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(402.5 98.4) rotate(37.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(425.5 118.5) rotate(45)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(445.6 141.5) rotate(52.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(462.6 167) rotate(60)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(476.2 194.5) rotate(67.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(486 223.4) rotate(75)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(492 253.5) rotate(82.5)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<g transform="translate(494 284) rotate(90)">
+<path d="M-8 8V-6H8V8Z" class="plate-paper"/>
+<path d="M-8 -3H8" stroke-width="3"/>
+</g>
+<path d="M111 448L260 284l149 164M260 284V39" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
+<path d="M40 352H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 361H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 370H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 379H480" stroke-width=".8" opacity=".55"/>
+<path d="M40 388H480" stroke-width=".8" opacity=".55"/>
+<circle cx="260" cy="284" r="58" class="plate-paper"/>
+<circle cx="260" cy="284" r="43"/>
+<circle cx="260" cy="284" r="44.75"/>
+<circle cx="260" cy="284" r="46.5"/>
+<circle cx="260" cy="284" r="48.25"/>
+<circle cx="260" cy="284" r="50"/>
+<circle cx="260" cy="284" r="51.75"/>
+<circle cx="260" cy="284" r="53.5"/>
+<circle cx="260" cy="284" r="55.25"/>
+<circle cx="260" cy="284" r="57"/>
+<path d="M235 252h14l5 34h32v11h-38Zm13 45h9l-5 20h-9Zm26 0h9l5 20h-9Z" fill="currentColor"/>
+<text x="260" y="443" text-anchor="middle">Lead architect</text>
+<path d="M260 345v75"/>
+</svg></span>
+    <h3>Lead Architect</h3>
+    <p>Put Grant in the senior OneStream architect seat on a partner project, on C2C or a fixed-scope SOW.</p>
+    <span class="poster-go">See the seat <span aria-hidden="true">&rarr;</span></span>
+  </a>
+</div>
 
-        <a class="service-tile group flex flex-col justify-between border border-line border-t-[3px] border-t-rulewright-violet bg-card p-6 no-underline transition-colors duration-150 hover:border-ink" href="/rulewright">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              <svg class="h-8 w-8 flex-none" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 27 16 9h6l-9 18zM17 31l9-18h7l-9 18z" class="fill-ink"/><path d="m16 9 10 4-3 6-10-4z" class="fill-rulewright-violet"/></svg>
-              <span class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Optimize</span>
-            </div>
-            <h3 class="mb-2 font-display text-[1.45rem] font-semibold leading-tight text-ink group-hover:text-burgundy">Rule Refactoring</h3>
-            <p class="text-[0.93rem] leading-[1.55] text-ink-soft">Profile, clean up, and document slow or fragile business rules and member formulas so your team can own them.</p>
-          </div>
-          <span class="mt-6 inline-block border-t border-line pt-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy">View scope &amp; deliverables &rarr;</span>
-        </a>
-
-        <a class="service-tile group flex flex-col justify-between border border-line border-t-[3px] border-t-taper-plum bg-card p-6 no-underline transition-colors duration-150 hover:border-ink" href="/taper">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              <svg class="h-8 w-8 flex-none" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 9 34 18v4L7 31z" class="fill-ink"/><path d="m7 16 17 4-17 4z" class="fill-taper-lime"/></svg>
-              <span class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Optimize</span>
-            </div>
-            <h3 class="mb-2 font-display text-[1.45rem] font-semibold leading-tight text-ink group-hover:text-burgundy">Application Cleanup</h3>
-            <p class="text-[0.93rem] leading-[1.55] text-ink-soft">Inventory an overbuilt or inherited application, archive unused cube views and workflows, and tie out a closed period.</p>
-          </div>
-          <span class="mt-6 inline-block border-t border-line pt-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy">View scope &amp; deliverables &rarr;</span>
-        </a>
-
-        <a class="service-tile group flex flex-col justify-between border border-line border-t-[3px] border-t-camber-bronze bg-card p-6 no-underline transition-colors duration-150 hover:border-ink" href="/camber">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              <svg class="h-8 w-8 flex-none" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 10 H34 V21.5 Q20 15.5 6 21.5 Z" class="fill-ink"/><rect x="6" y="25.5" width="28" height="4.5" rx=".5" class="fill-camber-bronze"/></svg>
-              <span class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">Optimize</span>
-            </div>
-            <h3 class="mb-2 font-display text-[1.45rem] font-semibold leading-tight text-ink group-hover:text-burgundy">Readiness Check</h3>
-            <p class="text-[0.93rem] leading-[1.55] text-ink-soft">Baseline close run times, simulate new entities, planning, or a version upgrade, fix bottlenecks, and retest.</p>
-          </div>
-          <span class="mt-6 inline-block border-t border-line pt-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy">View scope &amp; deliverables &rarr;</span>
-        </a>
-
-        <a class="service-tile group flex flex-col justify-between border border-line border-t-[3px] border-t-chair-gold bg-card p-6 no-underline transition-colors duration-150 hover:border-ink md:col-span-2 lg:col-span-2" href="/first-chair">
-          <div>
-            <div class="mb-4 flex items-center justify-between gap-3">
-              <svg class="h-8 w-8 flex-none" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g transform="translate(-0.5 0)"><polygon points="8,4 14,4 17,20 11,20" class="fill-ink"/><polygon points="11,20 32,20 32,26 12,26" class="fill-burgundy"/><polygon points="12,26 18,26 15,36 9,36" class="fill-ink"/><polygon points="25,26 31,26 32,36 26,36" class="fill-ink"/></g></svg>
-              <span class="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-soft">For consulting firms &amp; SIs</span>
-            </div>
-            <h3 class="mb-2 font-display text-[1.45rem] font-semibold leading-tight text-ink group-hover:text-burgundy">Lead Architect</h3>
-            <p class="max-w-[62ch] text-[0.93rem] leading-[1.55] text-ink-soft">Put Grant Deker in the hands-on senior OneStream architect seat on a partner project, from design and core rules through UAT and handover, on C2C or fixed-scope SOW.</p>
-          </div>
-          <span class="mt-6 inline-block border-t border-line pt-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-burgundy">View contract seat details &rarr;</span>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -351,6 +1097,7 @@
           <li>Driver-based budget and forecast models built on the same chart of accounts as actuals</li>
           <li>Automated import/export schedules, Parcel Service distribution, and security cleanup</li>
         </ul>
+        <p class="offer-links">Fixed-scope options: <a href="/rulewright">Rule Refactoring</a>, <a href="/taper">Application Cleanup</a>, <a href="/camber">Readiness Check</a></p>
         <a class="mt-7 inline-block font-mono text-[0.75rem] uppercase tracking-[0.08em] text-burgundy no-underline hover:underline" href="/dashboard">See a sample reporting layout &rarr;</a>
       </div>
 
@@ -385,6 +1132,7 @@
           <li>Workflow lock behavior, security exposure, and rule execution order</li>
           <li>Whether to remediate in place or rebuild the broken cube cleanly</li>
         </ul>
+        <p class="offer-links mb-8">Start with a fixed scope: <a href="/sounding-line">Build Diagnostic</a></p>
         <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact">Book an assessment</a>
       </div>
 
@@ -449,8 +1197,8 @@
     </div>
   </div>
 </footer>
-<script src="/script.js?v=8" defer></script>
-<script src="/motion.js?v=1" defer></script>
+<script src="/script.js?v=9" defer></script>
+<script src="/motion.js?v=2" defer></script>
 
 </body>
 </html>
