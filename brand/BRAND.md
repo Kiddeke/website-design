@@ -158,7 +158,13 @@ These make the site recognizably Full Clear. Use them; don't invent competing mo
 5. **Print Studio layout:** the homepage reads as a printed statement, not a landing page. The hero is light: headline and actions on the left, and on the right a line engraving in which many strands (local ledgers) pass through eliminations and converge into one group close (`public/images/close-study.svg`). Below it: a tinted strip introducing Grant, sections with the label in a left margin column (`.sheet` / `.sheet-label`), the close calendar as a flat workday grid (`.cal`), and fixed-scope offers as ruled rows. The page's one dark ink band is the closing assessment section. No floating cards and no split text-plus-mock-UI heroes. The one sanctioned card grid is the fixed-scope catalog on `/consulting#offers`: flat, shadowless tiles with a top rule in each offer's accent.
 6. **Plates:** interior heroes pair the headline with a bespoke line engraving (`src/partials/plate-*.svg`) on a dot grid, captioned "Illustrative, not client data." Plates take their colors from the tokens, so they follow each offer's scheme.
 
-Motion elsewhere: minimal. Hover transitions 150ms ease on background/color only. No scroll-jacking, no parallax.
+**Motion.** Motion explains the subject; it never decorates. Code: `public/motion.js` and the "Motion layer" block in `src/style.css`.
+
+- **Live close study (homepage hero):** the strands draw in, breathe, and bend like strings under the pointer. Postings travel down them and land in the group close. Same curves and colors (`--color-strand-top` `#C64F32`, `--color-strand-mid` `#A11432`, `--color-strand-deep` `#57142D`) as `close-study.svg`, which stays as the static version.
+- **The one-close line (homepage only):** the hero's single line runs down the left margin with the scroll, marks each section label, and ends at "Book an assessment" in the dark band.
+- **Plates:** each engraving draws itself once, then moves the way its subject does (the plumb bob hangs, the arch takes load, the cube layers separate). A new plate needs a `data-plate` name and its own reason to move.
+- **Arrivals:** section headings come into focus and ruled rows post one after another, once each. Not used inside articles.
+- **Limits:** no scroll-jacking, no parallax, no counting numbers. Color hovers stay at 150ms. Anything that loops has a visible Pause button, and everything is off under `prefers-reduced-motion`.
 
 ## 6. Components
 

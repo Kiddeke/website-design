@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="engraving" viewBox="0 0 520 526" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" class="engraving" data-plate="sounding-line" viewBox="0 0 520 526" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
 <path d="M30 60H490 M260 15V474" stroke-width=".8" opacity=".55" stroke-dasharray="4 5"/>
 <path d="M236 54H284M260 54V309" stroke-width="3"/>
 <circle cx="260" cy="54" r="7" class="plate-paper"/>

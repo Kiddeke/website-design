@@ -42,6 +42,14 @@
   --radius-btn: 2px;
 }
 
+/* Homepage strand gradient, light to deep (BRAND.md §2). Read by motion.js;
+   the same stops as public/images/close-study.svg. */
+@theme static {
+  --color-strand-top: #C64F32;
+  --color-strand-mid: #A11432;
+  --color-strand-deep: #57142D;
+}
+
 /* Basin product accent: BRAND.md §2.1 exception. Only for showing Basin's own
    identity (its mark and screenshot frame) on /basin. Never for text, buttons,
    or Full Clear UI. Equals --color-accent (light) in the Basin app. */
@@ -1577,4 +1585,137 @@ header .btn-primary { background-color:var(--color-ink) }
   .article > header h1 { font-size:25pt }
   .ai-intro { display:block }
   .ai-intro .plate { display:none }
+}
+
+/* ---- Motion layer (BRAND.md §5, Motion) ----
+   Everything here needs html.motion, set in head.html only when the visitor has
+   not asked for reduced motion. public/motion.js drives the rest. */
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  ::view-transition-group(root) { animation-duration:.24s }
+  body > header { view-transition-name:site-header }
+}
+
+/* Hide the static drawing until the live one takes over. If the script never
+   arrives, the drawing appears by itself after 2.5s. */
+@keyframes motion-failsafe { to { visibility:visible } }
+.motion :is(.study img, .engraving):not(.is-live) { visibility:hidden; animation:motion-failsafe 0s 2.5s forwards }
+.motion .study.is-live img { visibility:hidden; animation:none }
+.study canvas { position:absolute; inset:0; width:100%; height:100% }
+.study figcaption { position:static }
+.study figcaption span { z-index:1 }
+.motion .study figcaption span { animation:fade-in .6s 1.3s backwards }
+@keyframes fade-in { from { opacity:0 } }
+
+.plate, .print-grid { position:relative }
+.engraving { overflow:visible }
+.plate-pulse { stroke:var(--color-ink); stroke-width:3.4; stroke-linecap:round; stroke-dasharray:5 101 }
+.plate-ink .plate-pulse { stroke:var(--color-burgundy) }
+.plate-route { transition:opacity .25s ease }
+
+.motion-toggle {
+  min-height:28px;
+  margin-block:-5px;
+  padding:4px 8px;
+  font:500 .69rem/1.5 var(--font-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--color-ink-soft);
+  background:var(--color-paper);
+  cursor:pointer;
+  transition:color .15s ease;
+}
+:is(.study,.print-grid) > .motion-toggle { position:absolute; right:0; bottom:6px; z-index:2; margin:0 }
+.motion-toggle:hover { color:var(--color-burgundy) }
+
+/* Headlines: the second line comes into focus, and the total rule settles under its figure */
+.motion .close-hero h1 span { animation:hero-focus 1.3s .4s cubic-bezier(.2,.7,.2,1) backwards }
+@keyframes hero-focus { from { filter:blur(14px); opacity:0; letter-spacing:-.02em } }
+.motion h1 :is(.total, em) { animation:total-settle .9s .35s cubic-bezier(.2,.8,.2,1) backwards }
+@keyframes total-settle { from { text-decoration-color:transparent; text-underline-offset:.42em } }
+
+/* Focus brackets lock on */
+.motion .focus-frame::before { animation:bracket-lock .9s .2s cubic-bezier(.2,.8,.2,1) backwards; --from:-22px }
+.motion .focus-frame::after { animation:bracket-lock .9s .2s cubic-bezier(.2,.8,.2,1) backwards; --from:22px }
+@keyframes bracket-lock { from { opacity:0; transform:translate(var(--from),var(--from)) } }
+.motion .portrait img { animation:portrait-focus 1.6s ease-out backwards }
+@keyframes portrait-focus { from { filter:grayscale(1) blur(7px); opacity:.55 } }
+
+/* The one-close line */
+#main:has(> .thread) { position:relative }
+.thread { position:absolute; top:0; left:0; width:100%; pointer-events:none; overflow:visible; fill:none }
+.thread-line { stroke-width:2 }
+.thread-light { stop-color:var(--color-burgundy) }
+.thread-dark { stop-color:var(--color-ondark) }
+.thread-tip { fill:var(--color-burgundy) }
+.thread-tip.on-ink { fill:var(--color-ondark) }
+.thread-stop { stroke:var(--color-burgundy) }
+.thread-stop.on-ink { stroke:var(--color-ondark) }
+.thread-stop circle { fill:var(--color-paper); stroke-width:2; transform:scale(0); transition:transform .35s cubic-bezier(.3,1.6,.5,1) }
+.thread-stop.on-ink circle { fill:var(--color-ink) }
+.thread-stop path { stroke-width:1; stroke-dasharray:40; stroke-dashoffset:40; transition:stroke-dashoffset .35s ease }
+.thread-stop.is-passed circle { transform:none }
+.thread-stop.is-passed path { stroke-dashoffset:7 }
+#assessment .btn-primary.is-reached { animation:reached 1.1s ease-out }
+@keyframes reached {
+  from { box-shadow:0 0 0 0 var(--color-ondark) }
+  to { box-shadow:0 0 0 18px transparent }
+}
+
+/* Arrivals */
+.arrive-focus { opacity:0; filter:blur(10px); transition:filter .9s cubic-bezier(.2,.7,.2,1), opacity .7s ease }
+.arrive-focus.is-in { opacity:1; filter:none }
+.arrive-row:not(.is-in) { opacity:0; translate:0 18px }
+.arrive-row.is-in { animation:arrive .6s var(--arrive-delay,0ms) cubic-bezier(.2,.7,.2,1) backwards }
+@keyframes arrive { from { opacity:0; translate:0 18px } }
+
+/* Close calendar playback: one second per day */
+.cal { position:relative }
+.cal-now {
+  position:absolute;
+  inset-block:0;
+  right:0;
+  width:calc(100% * 3 / 4.5);
+  padding:0;
+  border:0;
+  pointer-events:none;
+  opacity:0;
+}
+.cal-now::before { content:""; position:absolute; inset-block:0; left:0; width:2px; background:var(--color-burgundy) }
+.cal.is-waiting .cal-bar { transform:scaleX(0); transform-origin:left }
+.cal.is-playing .cal-bar { transform:none; transition:transform .85s linear var(--day,0s) }
+.cal .cal-day ~ .cal-task + .cal-cell + .cal-cell .cal-bar { --day:1.05s }
+.cal .cal-day ~ .cal-task + .cal-cell + .cal-cell + .cal-cell .cal-bar { --day:2.1s }
+.cal.is-playing .cal-bar-final { transition-timing-function:cubic-bezier(.2,.7,.2,1) }
+.cal.is-playing .cal-now { animation:cal-now 3.15s linear }
+@keyframes cal-now { 0%, 94% { opacity:1 } from { transform:none } to { transform:translateX(100%); opacity:0 } }
+@media (max-width:639.98px) { .cal-now { width:calc(100% * 3 / 4.7) } }
+
+/* Offer marks: each one does its job when you point at it */
+.motion :is(.offer-row,.service-tile) svg { overflow:visible }
+.motion :is(.offer-row,.service-tile) svg * { transform-box:fill-box }
+.motion :is(.offer-row,.service-tile):is(:hover,:focus-visible) {
+  &[href="/sounding-line"] svg > * { transform-box:view-box; transform-origin:50% 17%; animation:mark-swing 1.3s ease-in-out }
+  &[href="/rulewright"] svg > :first-child { animation:mark-from-left .6s cubic-bezier(.2,.8,.2,1) }
+  &[href="/rulewright"] svg > :last-child { animation:mark-from-right .6s cubic-bezier(.2,.8,.2,1) }
+  &[href="/taper"] svg > :last-child { transform-origin:left; animation:mark-narrow .8s cubic-bezier(.2,.8,.2,1) }
+  &[href="/camber"] svg > :first-child { animation:mark-press .8s ease-in-out }
+  &[href="/camber"] svg > :last-child { transform-origin:center; animation:mark-bear .8s ease-in-out }
+  &[href="/first-chair"] svg polygon { animation:mark-drop .5s cubic-bezier(.3,1.4,.5,1) backwards }
+  &[href="/first-chair"] svg polygon:nth-child(2) { animation-delay:.08s }
+  &[href="/first-chair"] svg polygon:nth-child(1) { animation-delay:.16s }
+}
+@keyframes mark-swing { 20% { rotate:20deg } 45% { rotate:-14deg } 70% { rotate:7deg } 88% { rotate:-3deg } }
+@keyframes mark-from-left { from { translate:-9px 6px; opacity:0 } }
+@keyframes mark-from-right { from { translate:9px -8px; opacity:0 } }
+@keyframes mark-narrow { from { scale:0 1.9 } }
+@keyframes mark-press { 45% { translate:0 4px } }
+@keyframes mark-bear { 45% { scale:1.12 .8 } }
+@keyframes mark-drop { from { translate:0 -12px; opacity:0 } }
+
+@media print {
+  .thread, .motion-toggle, .cal-now, .study canvas { display:none }
+  .motion :is(.study img, .engraving) { visibility:visible !important }
+  .arrive-focus, .arrive-row { opacity:1 !important; filter:none !important; translate:none !important }
+  .cal .cal-bar { transform:none !important }
 }
