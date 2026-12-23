@@ -1432,7 +1432,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .deal-bar span { display:block; margin-top:6px; padding-right:12px; font-size:.92rem; line-height:1.45; color:var(--color-ink-soft) }
 
 /* Basin: ledger tables */
-.ledger :is(.map-table,.match-table) thead th {
+.ledger .map-table thead th {
   padding:9px 0;
   border-bottom:1px solid var(--color-ink);
   font:500 .69rem/1.4 var(--font-mono);
@@ -1441,22 +1441,12 @@ header .btn-primary { background-color:var(--color-ink) }
   text-align:left;
   color:var(--color-ink-soft);
 }
-.match-table abbr { text-decoration:none }
 .map-table i, .map-table s { font-style:normal; color:var(--color-ink-soft) }
 .map-table i { font:400 .78rem/1 var(--font-mono); margin-right:6px }
 .map-table s { margin-right:6px }
 .ledger .map-table :is(th,td) { font-size:.92rem; padding-block:12px; padding-right:18px }
 .ledger .map-table td:nth-child(3) { color:var(--color-ink-soft) }
 .ledger .map-table td:last-child, .ledger .map-table thead th:last-child { text-align:right; padding-right:0 }
-.ledger .map-ok { color:var(--color-success) }
-.ledger .map-edit { color:var(--color-burgundy) }
-.ledger .match-table thead th:not(:first-child), .ledger .match-table td:not([colspan]) { text-align:right }
-.ledger .match-table td:not([colspan]) { font:400 .84rem/1.6 var(--font-mono); padding-left:10px; white-space:nowrap }
-.ledger .match-table th[scope="row"] { font-size:.92rem }
-.ledger .match-table .match-ok { color:var(--color-success) }
-.ledger .match-open :is(th,td) { border-bottom:none; padding-bottom:2px }
-.ledger .match-open td:last-child { color:var(--color-burgundy); font-weight:500 }
-.ledger .match-cause td { text-align:left; font:400 .84rem/1.45 var(--font-body); color:var(--color-ink-soft); padding-top:0 }
 
 /* Basin: four steps, three cuts of one total, close index, warnings, questions */
 .basin-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px 28px; margin-top:34px; counter-reset:step }
@@ -1506,9 +1496,6 @@ header .btn-primary { background-color:var(--color-ink) }
   .map-table td:last-child { grid-area:1/2 }
   .ledger .map-table td[data-label] { grid-column:1/-1; padding-left:3.6rem }
   .map-table td[data-label]::before { content:attr(data-label); display:inline-block; width:3.6rem; margin-left:-3.6rem; font:500 .69rem/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--color-ink-soft) }
-  .ledger .match-table td:not([colspan]) { font-size:.76rem; padding-left:7px }
-  .ledger .match-table th[scope="row"] { font-size:.86rem }
-  .ledger .match-table thead th { letter-spacing:0 }
 }
 
 /* Index and journal */

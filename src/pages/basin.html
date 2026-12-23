@@ -61,19 +61,14 @@
     </div>
     <figure>
       <figcaption>
-        <span class="font-mono text-[0.7rem] text-ink-soft">Five companies, one consolidated total &middot; seeded demo data, not client data</span>
+        <span class="font-mono text-[0.7rem] text-ink-soft">Add a company, consolidate, check: under two minutes, no sound &middot; seeded demo data, not client data</span>
         <a class="font-mono text-[0.74rem] text-burgundy no-underline transition-colors duration-150 hover:text-burgundy-deep hover:underline" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Explore live demo (no sign-up)&nbsp;&#8599;</a>
       </figcaption>
       <div class="focus-frame">
-        <!-- SWAP 1, DEMO VIDEO: when public/videos/basin-demo.mp4 and its poster are ready, replace the whole <picture> below with:
-        <video class="block h-auto w-full border border-line" controls playsinline preload="none" poster="/videos/basin-demo-poster.webp" width="1600" height="900" aria-label="Basin demo: add an acquired company, then check the close with the match report">
+        <video class="block h-auto w-full border border-line" controls playsinline preload="none" poster="/videos/basin-demo-poster.webp" width="1920" height="1080" aria-label="Basin demo, no sound: add an acquired company, consolidate the group, then compare it with an export from another system">
           <source src="/videos/basin-demo.mp4" type="video/mp4">
+          <a href="/videos/basin-demo.mp4">Download the demo video</a>
         </video>
-        Set width and height to the real size, and change the caption above to describe the video. END SWAP 1 -->
-        <picture>
-          <source media="(max-width: 640px)" srcset="/images/basin-consolidation-mobile.webp?v=4" width="900" height="756">
-          <img class="resolve block h-auto w-full border border-line" src="/images/basin-consolidation.webp?v=6" width="1600" height="1161" alt="Basin's Consolidation screen in light mode: five entities' revenue streams, translated to USD, converging into one consolidated total of 48,200 thousand net of intercompany, with KPI cards for consolidated revenue ($48.2M), intercompany eliminated ($2.4M across 4 trading relationships), entities reported (5 of 5, with 2 intercompany differences to clear) and gross before eliminations ($50.6M)." fetchpriority="high" decoding="async">
-        </picture>
       </div>
     </figure>
   </section>
@@ -106,24 +101,9 @@
       <div>
         <h2 class="mb-4 max-w-[24ch]">Start from their trial balance, not your template.</h2>
         <p class="mb-9 max-w-[60ch] text-ink-soft">The company you bought keeps its own chart of accounts. Basin suggests which of your accounts each of theirs belongs to, and says why. You accept or change each one.</p>
-        <!-- SWAP 2, ADD A COMPANY SCREENSHOT: when it is ready, replace the whole <figure class="ledger"> below with:
         <figure>
-          <div class="focus-frame basin-frame"><img class="block h-auto w-full border border-line" src="/images/basin-add-company.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="DESCRIBE THE SCREEN"></div>
+          <div class="focus-frame basin-frame"><img class="block h-auto w-full border border-line" src="/images/basin-add-company.webp" width="1264" height="1180" loading="lazy" decoding="async" alt="Basin&rsquo;s matching step for an added company: each of its accounts is listed beside the group account Basin suggests, with the reason and a control to accept or change it"></div>
           <figcaption class="ledger-note">Seeded demo data, not client data</figcaption>
-        </figure>
-        Set width and height to the real size. END SWAP 2 -->
-        <figure class="ledger">
-          <div class="ledger-head"><span class="ledger-title">Their accounts, matched to yours</span><span class="ledger-tag-neutral">3 accepted, 1 changed</span></div>
-          <table class="map-table">
-            <thead><tr><th scope="col">Their account</th><th scope="col">Your account</th><th scope="col">Why</th><th scope="col">You</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><i>4010</i> Product sales</th><td data-label="Yours"><i>40000</i> Revenue</td><td data-label="Why">Similar name, both income</td><td class="map-ok">Accepted</td></tr>
-              <tr><th scope="row"><i>5200</i> Inbound carriage</th><td data-label="Yours"><i>51000</i> Cost of sales</td><td data-label="Why">Sits among their direct costs</td><td class="map-ok">Accepted</td></tr>
-              <tr><th scope="row"><i>6120</i> Van leases</th><td data-label="Yours"><s>Rent</s> <i>63500</i> Vehicle costs</td><td data-label="Why">Suggested from the word &ldquo;leases&rdquo;</td><td class="map-edit">Changed</td></tr>
-              <tr><th scope="row"><i>2190</i> Due to former parent</th><td data-label="Yours"><i>21000</i> Other payables</td><td data-label="Why">Liability, no closer name</td><td class="map-ok">Accepted</td></tr>
-            </tbody>
-          </table>
-          <figcaption class="ledger-note">Illustrative, not client data</figcaption>
         </figure>
         <ol class="basin-steps">
           <li><b>Drop in the file.</b> Their trial balance, with their account codes.</li>
@@ -146,30 +126,9 @@
         <p class="mb-8 max-w-[50ch] text-ondark">Then run a parallel month beside your current system, free of charge.</p>
         <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact?type=basin#form">Book an assessment</a>
       </div>
-      <!-- SWAP 3, MATCH REPORT SCREENSHOT: when it is ready, replace the whole <figure class="ledger"> below with:
       <figure class="min-w-0">
-        <img class="block h-auto w-full border border-ondark-muted/30" src="/images/basin-match-report.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="DESCRIBE THE SCREEN">
+        <img class="block h-auto w-full border border-ondark-muted/30" src="/images/basin-match-report.webp" width="1480" height="1617" loading="lazy" decoding="async" alt="Basin&rsquo;s match report listing two likely causes of differences: trade between two companies that the file does not eliminate, and an amount mapped to operating expenses in Basin but cost of sales in the file, each with the figures from both sides">
         <figcaption class="mt-3 text-right font-mono text-[0.7rem] text-ondark-muted">Seeded demo data, not client data</figcaption>
-      </figure>
-      Set width and height to the real size. END SWAP 3 -->
-      <figure class="ledger min-w-0 text-ink">
-        <div class="ledger-head"><span class="ledger-title">Match report, one closed month</span><span class="ledger-tag">4 of 7 match</span></div>
-        <table class="match-table">
-          <thead><tr><th scope="col">USD thousands</th><th scope="col">Yours</th><th scope="col">Basin</th><th scope="col"><abbr title="Difference">Diff.</abbr></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Revenue</th><td>31,480</td><td>31,480</td><td class="match-ok">&#10003; 0</td></tr>
-            <tr><th scope="row">Cost of sales</th><td>18,905</td><td>18,905</td><td class="match-ok">&#10003; 0</td></tr>
-            <tr class="match-open"><th scope="row">Operating costs</th><td>8,112</td><td>8,074</td><td>38</td></tr>
-            <tr class="match-cause"><td colspan="4">Likely cause: a journal in your figures that is not in Basin</td></tr>
-            <tr><th scope="row">Cash</th><td>4,960</td><td>4,960</td><td class="match-ok">&#10003; 0</td></tr>
-            <tr><th scope="row">Goodwill</th><td>9,300</td><td>9,300</td><td class="match-ok">&#10003; 0</td></tr>
-            <tr class="match-open"><th scope="row">Minority interest</th><td>214</td><td>226</td><td>(12)</td></tr>
-            <tr class="match-cause"><td colspan="4">Likely cause: ownership changed during the month</td></tr>
-            <tr class="match-open"><th scope="row">Translation reserve</th><td>640</td><td>611</td><td>29</td></tr>
-            <tr class="match-cause"><td colspan="4">Likely cause: a different closing rate for EUR</td></tr>
-          </tbody>
-        </table>
-        <figcaption class="ledger-note">Illustrative, not client data</figcaption>
       </figure>
     </div>
   </section>
@@ -306,7 +265,7 @@
     <div class="mx-auto flex max-w-[1120px] flex-col gap-7 px-6 md:flex-row md:items-end md:justify-between">
       <div>
         <h2 class="mb-3 max-w-[20ch]">Look at our figures. Then test it on yours.</h2>
-        <p class="max-w-[54ch] text-ink-soft">The demo is read-only, runs on sample data and needs no sign-up. When you want to see your own group in it, bring one closed month.</p>
+        <p class="max-w-[54ch] text-ink-soft">The demo runs on sample data and needs no sign-up. Add a company to it, right up to the last step: it saves nothing. When you want to see your own group in it, bring one closed month.</p>
       </div>
       <div class="flex flex-none flex-wrap items-center gap-3.5">
         <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">&#8599;</span></a>
