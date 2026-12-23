@@ -26,6 +26,7 @@ function getNavTarget(fileName) {
   if (['sounding-line.html', 'rulewright.html', 'taper.html', 'camber.html', 'first-chair.html'].includes(fileName)) {
     return { href: '/consulting', exact: false };
   }
+  if (fileName === 'basin-security.html') return { href: '/basin', exact: false };
   const map = {
     'consulting.html': '/consulting',
     'onestream.html': '/onestream',

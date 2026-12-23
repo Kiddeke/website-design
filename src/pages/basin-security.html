@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- include:head.html -->
+    <link rel="canonical" href="https://www.fullclearsolutions.com/basin-security" />
+    <meta name="description" content="How Basin handles sign-in, roles, workspace separation, the audit trail, encryption, backups, AI and deletion, and what it does not have yet.">
+    <!-- seo:meta:start -->
+    <meta property="og:title" content="How Basin looks after your figures | Full Clear">
+    <meta property="og:description" content="Sign-in, roles, workspace separation, the audit trail, encryption, backups and AI, and a plain list of what Basin does not have yet.">
+    <meta property="og:url" content="https://www.fullclearsolutions.com/basin-security">
+    <meta property="og:image" content="https://www.fullclearsolutions.com/images/basin-og.png?v=6">
+    <meta property="og:type" content="website">
+    <meta name="twitter:title" content="How Basin looks after your figures | Full Clear">
+    <meta name="twitter:description" content="Sign-in, roles, workspace separation, the audit trail, encryption, backups and AI, and a plain list of what Basin does not have yet.">
+    <meta name="twitter:image" content="https://www.fullclearsolutions.com/images/basin-og.png?v=6">
+    <!-- seo:meta:end -->
+    <title>Basin Security: How It Looks After Your Figures | Full Clear</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "How Basin looks after your figures",
+      "url": "https://www.fullclearsolutions.com/basin-security",
+      "description": "How Basin handles sign-in, roles, workspace separation, the audit trail, encryption, backups, AI and deletion, and what it does not have yet.",
+      "dateModified": "2026-12-23",
+      "about": { "@type": "SoftwareApplication", "name": "Basin", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://basin.finance" },
+      "publisher": { "@type": "Organization", "name": "Full Clear", "legalName": "Full Clear Solutions", "url": "https://www.fullclearsolutions.com" }
+    }
+    </script>
+</head>
+<body>
+<!-- include:navbar.html -->
+
+<main id="main">
+  <!-- Hero -->
+  <section class="basin-edition measure">
+    <div class="basin-lead">
+      <p class="practice">Basin security</p>
+      <h1>How Basin looks after <em class="total">your figures.</em></h1>
+      <div class="basin-pitch !mb-0">
+        <p class="deck">For the people who have to say yes: your IT team, your auditor and your CFO. We checked each statement about Basin against its source code on December 23, 2026. What it does not have yet is on this page too.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contact?type=basin#form">Book an assessment</a>
+          <a href="#not-yet">See what is missing <span aria-hidden="true">&darr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is stored -->
+  <section id="stored" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Your files</p>
+      <div>
+        <h2 class="mb-9 max-w-[24ch]">What we keep, and what never reaches us.</h2>
+        <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <div class="border-t-2 border-ink pt-4">
+            <h3 class="mb-1 text-[1.25rem] font-semibold">Stored in your workspace</h3>
+            <ul class="rule-list">
+              <li>The lines of each trial balance you load: company, account, amount, intercompany partner and any extra columns you keep</li>
+              <li>Accounts, companies, ownership, exchange rates, journals, comments and close tasks</li>
+              <li>The consolidated figures of each month you sign off</li>
+              <li>Each user&rsquo;s name, email address and role</li>
+              <li>The audit trail</li>
+            </ul>
+          </div>
+          <div class="border-t-2 border-ink pt-4">
+            <h3 class="mb-1 text-[1.25rem] font-semibold">Not stored</h3>
+            <ul class="rule-list">
+              <li>The trial balance file itself. It is sent to our server to be read. Its lines are kept, the file is not.</li>
+              <li>Your OneStream export. Your browser reads it, and the files stay on your computer.</li>
+            </ul>
+            <p class="mt-4 text-[0.94rem] text-ink-soft">What the browser works out from a OneStream export is sent: companies, accounts, members, rates, close tasks and balances. The text of your business rules and the names of your OneStream users are not.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign in -->
+  <section id="sign-in" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Sign-in</p>
+      <div>
+        <h2 class="mb-9 max-w-[24ch]">Who gets in, and for how long.</h2>
+        <dl class="close-index">
+          <div><dt>By invitation</dt><dd>An Admin in your company invites each person. The link works once and expires after seven days.</dd></div>
+          <div><dt>Passwords</dt><dd>At least eight characters. We store a salted scrypt hash, never the password.</dd></div>
+          <div><dt>Wrong guesses</dt><dd>The fifth wrong password from one place starts a 30-second wait. Each further one doubles it, up to 15 minutes. Attempts are also limited across accounts.</dd></div>
+          <div><dt>Sessions</dt><dd>A session ends after eight hours. A new password signs out every other session.</dd></div>
+          <div><dt>Leavers and movers</dt><dd>Basin reads the user&rsquo;s record on every request, so a changed role or a deactivated account takes effect on the next click.</dd></div>
+          <div><dt>Microsoft sign-in</dt><dd>Built for Microsoft Entra ID and tied to your company&rsquo;s own directory. It is not switched on at basin.finance yet, so tell us if you need it.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section id="roles" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Roles</p>
+      <div>
+        <h2 class="mb-4 max-w-[24ch]">The person who runs the close does not sign it off.</h2>
+        <p class="mb-9 max-w-[60ch] text-ink-soft">There are five fixed roles. The server checks the role again on every change, not only when a screen opens.</p>
+        <div class="ledger">
+          <div class="ledger-head"><span class="ledger-title">Who can do what</span><span class="ledger-tag-neutral">5 roles</span></div>
+          <table class="ledger-stack">
+            <tbody>
+              <tr><th scope="row" class="lbl">Preparer</th><td>Works close tasks and drafts journals. Cannot post them, load trial balances or sign off.</td></tr>
+              <tr><th scope="row" class="lbl">Reviewer</th><td>Reads the figures and the audit trail. Changes nothing.</td></tr>
+              <tr><th scope="row" class="lbl">Controller</th><td>Loads trial balances, keeps accounts, companies and rates, and posts journals. Cannot sign off a month.</td></tr>
+              <tr><th scope="row" class="lbl">CFO</th><td>Signs off the month. Cannot change the figures behind it.</td></tr>
+              <tr><th scope="row" class="lbl">Admin</th><td>Holds every permission, including users, settings and reopening a month.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-7 max-w-[66ch] text-ink-soft"><b class="font-semibold text-ink">Two limits your auditor should know.</b> A Controller can post a journal that they drafted themselves. Basin records who drafted it and who posted it, but does not stop it. An Admin can do everything, so give that role to someone outside the close.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Record: single dark band on page -->
+  <section id="record" class="on-dark bg-ink py-20 text-ondark">
+    <div class="mx-auto grid max-w-[1120px] gap-12 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div>
+        <p class="sheet-label mb-4 !pt-0">For your auditor</p>
+        <h2 class="max-w-[17ch] text-[clamp(2rem,4vw,3.05rem)] leading-[1.08] tracking-[-0.025em] text-ondark">A closed month stays closed, and the record stays.</h2>
+      </div>
+      <div class="grid gap-6 text-ondark-muted">
+        <p><b class="font-semibold text-ondark">Sign-off locks the month.</b> It needs every close task done and no journal left in draft. After that, Basin refuses new trial balances, journals and rates for the month, and keeps the consolidated figures as they were signed off.</p>
+        <p><b class="font-semibold text-ondark">Reopening leaves a mark.</b> Only an Admin can reopen a month, and later months have to be reopened first. The trail shows who signed off and who reopened.</p>
+        <p><b class="font-semibold text-ondark">The audit trail covers people as well as figures.</b> It records loads, journals, rates, account changes and sign-offs, and also sign-ins, role changes, settings and exports.</p>
+        <p><b class="font-semibold text-ondark">Nothing in Basin edits or deletes an entry.</b> That is a rule in our code. It is not a separate lock in the database, and the trail is not signed or copied to another system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Separation and hosting -->
+  <section id="hosting" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Hosting</p>
+      <div>
+        <h2 class="mb-9 max-w-[24ch]">Where your figures live, and who else is involved.</h2>
+        <dl class="close-index mb-11">
+          <div><dt>Separate workspaces</dt><dd>Each company has its own. Workspaces share one database, and Basin limits every read and write to yours. You do not get a database of your own.</dd></div>
+          <div><dt>Our own access</dt><dd>Our screen for creating workspaces does not show what is in them. We do run the database, so we could reach your data there, and Basin has no log of that for you to read.</dd></div>
+          <div><dt>In transit</dt><dd>Basin is served over HTTPS only. Vercel <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/cdn-security/encryption" target="_blank" rel="noopener noreferrer">documents TLS 1.2 and 1.3</a>, and Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/connect/connect-securely" target="_blank" rel="noopener noreferrer">rejects database connections without TLS</a>.</dd></div>
+          <div><dt>At rest</dt><dd>Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">documents AES-256</a> for stored data, and so does <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">Vercel</a>. Basin adds none of its own on top. That includes the password inside a data connection you save, so give Basin an account that can only read.</dd></div>
+          <div><dt>Backups</dt><dd>Neon can restore a database to an earlier moment. How far back <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/postgres/backup-restore/history-window" target="_blank" rel="noopener noreferrer">depends on the plan</a>, from hours to 30 days. Ask us for the current window before you load real figures.</dd></div>
+          <div><dt>Your own copy</dt><dd>Basin makes no second backup outside Neon. Keep the trial balances you load.</dd></div>
+        </dl>
+        <div class="ledger">
+          <div class="ledger-head"><span class="ledger-title">Companies that handle data for Basin</span><span class="ledger-tag-neutral">4, two optional</span></div>
+          <table class="map-table">
+            <thead><tr><th scope="col">Company</th><th scope="col">For</th><th scope="col">Gets</th><th scope="col">Read</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vercel</th><td data-label="For">Runs the application</td><td data-label="Gets">Everything you send to or open in Basin, in passing</td><td><a class="text-burgundy underline underline-offset-2" href="https://vercel.com/docs/security/compliance" target="_blank" rel="noopener noreferrer" aria-label="Vercel security page">Security</a></td></tr>
+              <tr><th scope="row">Neon</th><td data-label="For">Runs the database</td><td data-label="Gets">Everything stored in your workspace</td><td><a class="text-burgundy underline underline-offset-2" href="https://neon.com/docs/security/security-overview" target="_blank" rel="noopener noreferrer" aria-label="Neon security page">Security</a></td></tr>
+              <tr><th scope="row">Resend</th><td data-label="For">Sends email, when email is on</td><td data-label="Gets">Names, addresses and the text of invitations, password resets and close reminders</td><td><a class="text-burgundy underline underline-offset-2" href="https://resend.com/security" target="_blank" rel="noopener noreferrer" aria-label="Resend security page">Security</a></td></tr>
+              <tr><th scope="row">Anthropic</th><td data-label="For">AI drafts, when you switch them on</td><td data-label="Gets">Account codes, names and types, company codes and what a person types</td><td><a class="text-burgundy underline underline-offset-2" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer" aria-label="Anthropic data retention page">Retention</a></td></tr>
+            </tbody>
+          </table>
+          <p class="ledger-note">Microsoft is also involved if you use Microsoft sign-in or the Excel add-in</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">AI</p>
+      <div>
+        <h2 class="mb-8 max-w-[24ch]">Off until your Admin switches it on.</h2>
+        <div class="grid gap-x-12 gap-y-4 text-ink-soft md:grid-cols-2">
+          <p><b class="font-semibold text-ink">What it is for.</b> Suggesting matches for the accounts Basin is not sure about, and drafting a rule from a description. Each one waits for a person to accept it. No AI model calculates a figure.</p>
+          <p><b class="font-semibold text-ink">What is sent.</b> Account codes, names and types, company codes and the text someone types. Basin does not add amounts, but a figure typed into the box is sent with the rest, so leave figures out.</p>
+          <p><b class="font-semibold text-ink">Who decides.</b> Each workspace has its own switch and only an Admin can use it. The audit trail records each change.</p>
+          <p><b class="font-semibold text-ink">What Anthropic does with it.</b> It says it does not <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">train its models on API data by default</a>, and <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">deletes it within 30 days</a>, with exceptions listed on that page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaving -->
+  <section id="leaving" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Leaving</p>
+      <div>
+        <h2 class="mb-8 max-w-[24ch]">Taking your figures out, and having them deleted.</h2>
+        <div class="grid gap-x-12 gap-y-4 text-ink-soft md:grid-cols-2">
+          <p><b class="font-semibold text-ink">Export.</b> A Controller or Admin can download each month&rsquo;s trial balance as a CSV file, with your extra columns. Reports download separately. No single button exports the whole workspace, journals and audit trail included.</p>
+          <p><b class="font-semibold text-ink">Deletion.</b> You can clear an open month&rsquo;s figures yourself. Deleting a whole workspace has no button: we have to do it by hand, so ask us. Neon keeps its stored backups for <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">30 days</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Not yet -->
+  <section id="not-yet" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">Not yet</p>
+      <div>
+        <h2 class="mb-8 max-w-[24ch]">What Basin does not have.</h2>
+        <ul class="not-list">
+          <li><b>A SOC 2 report.</b> Basin has none, and no ISO 27001 certificate. Vercel and Neon have their own SOC 2 reports, which cover their services and not Basin.</li>
+          <li><b>An outside penetration test.</b> No outside firm has tested Basin. We run automated tests for access, workspace separation and month locks.</li>
+          <li><b>A second step at sign-in.</b> A Basin password has no code or app prompt behind it. Once Microsoft sign-in is on, your directory can ask for one, but Basin cannot yet switch passwords off for everyone.</li>
+          <li><b>A large company behind it.</b> Full Clear is small and Basin is new. If your policy needs a certified vendor, we do not meet it today.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="mx-auto flex max-w-[1120px] flex-col gap-7 px-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="mb-3 max-w-[20ch]">Send us your security questions.</h2>
+        <p class="max-w-[54ch] text-ink-soft">If your IT team has a questionnaire, tell us and we will answer it, including where the answer is no. Please do not put figures in the form. Back to <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="/basin">what Basin does</a>.</p>
+      </div>
+      <div class="flex flex-none flex-wrap items-center gap-3.5">
+        <a class="btn btn-primary max-sm:w-full max-sm:text-center" href="/contact?type=basin#form">Book an assessment</a>
+        <a class="btn btn-ghost max-sm:w-full max-sm:text-center" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- include:footer.html -->
+</body>
+</html>

@@ -356,6 +356,9 @@
   .mr-1 {
     margin-right: var(--spacing);
   }
+  .\!mb-0 {
+    margin-bottom: 0px !important;
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
@@ -391,6 +394,9 @@
   }
   .mb-10 {
     margin-bottom: calc(var(--spacing) * 10);
+  }
+  .mb-11 {
+    margin-bottom: calc(var(--spacing) * 11);
   }
   .mb-12 {
     margin-bottom: calc(var(--spacing) * 12);
@@ -504,6 +510,9 @@
   }
   .w-full {
     width: 100%;
+  }
+  .max-w-\[17ch\] {
+    max-width: 17ch;
   }
   .max-w-\[18ch\] {
     max-width: 18ch;
@@ -4055,6 +4064,52 @@ header .btn-primary {
 }
 .article td {
   padding-block: 14px;
+}
+.article .figures :is(th,td) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+.article .figures :is(th:first-child,.txt) {
+  text-align: left;
+}
+.article .figures :is(th,td) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.article .figures td:not(.txt) {
+  white-space: nowrap;
+}
+.article .figures tbody th {
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 14px;
+  font: 400 1em/1.5 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink-soft);
+}
+.article .figures tbody tr:last-child th {
+  border-bottom: none;
+}
+.article .figures :is(th,td):first-child {
+  padding-left: 0;
+}
+.article .figures :is(th,td):last-child {
+  padding-right: 0;
+}
+@media (max-width:640px) {
+  .article .figures table {
+    min-width: 0;
+  }
+  .article .figures :is(th,td) {
+    padding-inline: 4px;
+    font-size: .82rem;
+  }
+  .article .figures thead th {
+    font-size: .62rem;
+    letter-spacing: .02em;
+    vertical-align: bottom;
+  }
 }
 .article > footer {
   border-top: 4px double var(--color-ink);
