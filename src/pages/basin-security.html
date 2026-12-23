@@ -69,6 +69,7 @@
             <ul class="rule-list">
               <li>The trial balance file itself. It is sent to our server to be read. Its lines are kept, the file is not.</li>
               <li>Your OneStream export. Your browser reads it, and the files stay on your computer.</li>
+              <li>The file you compare in the match report. Your browser reads it and does the comparing.</li>
             </ul>
             <p class="mt-4 text-[0.94rem] text-ink-soft">What the browser works out from a OneStream export is sent: companies, accounts, members, rates, close tasks and balances. The text of your business rules and the names of your OneStream users are not.</p>
           </div>
@@ -86,6 +87,7 @@
         <dl class="close-index">
           <div><dt>By invitation</dt><dd>An Admin in your company invites each person. The link works once and expires after seven days.</dd></div>
           <div><dt>Passwords</dt><dd>At least eight characters. We store a salted scrypt hash, never the password.</dd></div>
+          <div><dt>Two-step sign-in</dt><dd>Anyone with a password can add an authenticator app and gets ten recovery codes. An Admin can require it for everyone who uses a password.</dd></div>
           <div><dt>Wrong guesses</dt><dd>The fifth wrong password from one place starts a 30-second wait. Each further one doubles it, up to 15 minutes. Attempts are also limited across accounts.</dd></div>
           <div><dt>Sessions</dt><dd>A session ends after eight hours. A new password signs out every other session.</dd></div>
           <div><dt>Leavers and movers</dt><dd>Basin reads the user&rsquo;s record on every request, so a changed role or a deactivated account takes effect on the next click.</dd></div>
@@ -114,7 +116,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-7 max-w-[66ch] text-ink-soft"><b class="font-semibold text-ink">Two limits your auditor should know.</b> A Controller can post a journal that they drafted themselves. Basin records who drafted it and who posted it, but does not stop it. An Admin can do everything, so give that role to someone outside the close.</p>
+        <p class="mt-7 max-w-[66ch] text-ink-soft"><b class="font-semibold text-ink">Two limits your auditor should know.</b> A Controller can post a journal that they drafted themselves, unless an Admin switches on &ldquo;A second person posts every journal&rdquo;. It is off until then, and both names are kept either way. An Admin can do everything, so give that role to someone outside the close.</p>
       </div>
     </div>
   </section>
@@ -128,6 +130,7 @@
       </div>
       <div class="grid gap-6 text-ondark-muted">
         <p><b class="font-semibold text-ondark">Sign-off locks the month.</b> It needs every close task done and no journal left in draft. After that, Basin refuses new trial balances, journals and rates for the month, and keeps the consolidated figures as they were signed off.</p>
+        <p><b class="font-semibold text-ondark">Rules need two people.</b> Whoever wrote, changed or submitted a consolidation rule cannot approve it or retire it.</p>
         <p><b class="font-semibold text-ondark">Reopening leaves a mark.</b> Only an Admin can reopen a month, and later months have to be reopened first. The trail shows who signed off and who reopened.</p>
         <p><b class="font-semibold text-ondark">The audit trail covers people as well as figures.</b> It records loads, journals, rates, account changes and sign-offs, and also sign-ins, role changes, settings and exports.</p>
         <p><b class="font-semibold text-ondark">Nothing in Basin edits or deletes an entry.</b> That is a rule in our code. It is not a separate lock in the database, and the trail is not signed or copied to another system.</p>
@@ -147,7 +150,7 @@
           <div><dt>In transit</dt><dd>Basin is served over HTTPS only. Vercel <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/cdn-security/encryption" target="_blank" rel="noopener noreferrer">documents TLS 1.2 and 1.3</a>, and Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/connect/connect-securely" target="_blank" rel="noopener noreferrer">rejects database connections without TLS</a>.</dd></div>
           <div><dt>At rest</dt><dd>Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">documents AES-256</a> for stored data, and so does <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">Vercel</a>. Basin adds none of its own on top. That includes the password inside a data connection you save, so give Basin an account that can only read.</dd></div>
           <div><dt>Backups</dt><dd>Neon can restore a database to an earlier moment. How far back <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/postgres/backup-restore/history-window" target="_blank" rel="noopener noreferrer">depends on the plan</a>, from hours to 30 days. Ask us for the current window before you load real figures.</dd></div>
-          <div><dt>Your own copy</dt><dd>Basin makes no second backup outside Neon. Keep the trial balances you load.</dd></div>
+          <div><dt>Your own copy</dt><dd>Basin makes no second backup outside Neon. Keep the trial balances you load, or download the workspace each month.</dd></div>
         </dl>
         <div class="ledger">
           <div class="ledger-head"><span class="ledger-title">Companies that handle data for Basin</span><span class="ledger-tag-neutral">4, two optional</span></div>
@@ -174,7 +177,7 @@
         <h2 class="mb-8 max-w-[24ch]">Off until your Admin switches it on.</h2>
         <div class="grid gap-x-12 gap-y-4 text-ink-soft md:grid-cols-2">
           <p><b class="font-semibold text-ink">What it is for.</b> Suggesting matches for the accounts Basin is not sure about, and drafting a rule from a description. Each one waits for a person to accept it. No AI model calculates a figure.</p>
-          <p><b class="font-semibold text-ink">What is sent.</b> Account codes, names and types, company codes and the text someone types. Basin does not add amounts, but a figure typed into the box is sent with the rest, so leave figures out.</p>
+          <p><b class="font-semibold text-ink">What is sent.</b> Account codes, names and types, company codes and the text someone types. Company names are taken out of account names first. Basin does not add amounts, but a figure typed into the box is sent with the rest, so leave figures out.</p>
           <p><b class="font-semibold text-ink">Who decides.</b> Each workspace has its own switch and only an Admin can use it. The audit trail records each change.</p>
           <p><b class="font-semibold text-ink">What Anthropic does with it.</b> It says it does not <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener noreferrer">train its models on API data by default</a>, and <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener noreferrer">deletes it within 30 days</a>, with exceptions listed on that page.</p>
         </div>
@@ -189,7 +192,7 @@
       <div>
         <h2 class="mb-8 max-w-[24ch]">Taking your figures out, and having them deleted.</h2>
         <div class="grid gap-x-12 gap-y-4 text-ink-soft md:grid-cols-2">
-          <p><b class="font-semibold text-ink">Export.</b> A Controller or Admin can download each month&rsquo;s trial balance as a CSV file, with your extra columns. Reports download separately. No single button exports the whole workspace, journals and audit trail included.</p>
+          <p><b class="font-semibold text-ink">Export.</b> An Admin can download the whole workspace from Settings as one zip of CSV files, with the journals and the audit trail in it. A Controller or Admin can also download each month&rsquo;s trial balance, with your extra columns.</p>
           <p><b class="font-semibold text-ink">Deletion.</b> You can clear an open month&rsquo;s figures yourself. Deleting a whole workspace has no button: we have to do it by hand, so ask us. Neon keeps its stored backups for <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">30 days</a>.</p>
         </div>
       </div>
@@ -205,7 +208,7 @@
         <ul class="not-list">
           <li><b>A SOC 2 report.</b> Basin has none, and no ISO 27001 certificate. Vercel and Neon have their own SOC 2 reports, which cover their services and not Basin.</li>
           <li><b>An outside penetration test.</b> No outside firm has tested Basin. We run automated tests for access, workspace separation and month locks.</li>
-          <li><b>A second step at sign-in.</b> A Basin password has no code or app prompt behind it. Once Microsoft sign-in is on, your directory can ask for one, but Basin cannot yet switch passwords off for everyone.</li>
+          <li><b>Single sign-on at basin.finance today.</b> Microsoft sign-in is built but not switched on yet, and Basin cannot yet switch passwords off for everyone.</li>
           <li><b>A large company behind it.</b> Full Clear is small and Basin is new. If your policy needs a certified vendor, we do not meet it today.</li>
         </ul>
       </div>
