@@ -38,7 +38,7 @@
 - `src/partials/offer-posters.html` -- the five fixed-scope posters (partials can include other partials)
 - `src/partials/navbar.html`, `head.html`, `footer.html` -- shared fragments
 - `public/style.css` -- Tailwind build output (do not edit directly)
-- `public/script.js` -- mobile nav, Services menu, contact form (partner mode via `?type=c2c`, service context via `?service=<slug>` from the offer pages, inline submit), AI page comparison switcher, dashboard sample Q&A (edit directly; not built from `src/`)
+- `public/script.js` -- mobile nav, Services menu, contact form (partner mode via `?type=c2c`, Basin enquiries via `?type=basin`, service context via `?service=<slug>` from the offer pages, inline submit), AI page comparison switcher, dashboard sample Q&A (edit directly; not built from `src/`)
 - `public/motion.js` -- motion layer: live homepage hero, the one-close line, plate animations, arrivals (edit directly; not built from `src/`)
 - `public/images/mark.svg`, `mark-dark.svg` -- logo mark (light/dark); `og.png`, `apple-touch-icon.png` -- generated brand images
 - `brand/og.html` -- source for `public/images/og.png` (1200x630 share image; regenerate with headless Chrome, command in the file)

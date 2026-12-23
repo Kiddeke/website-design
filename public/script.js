@@ -73,6 +73,7 @@
   function syncFormMode() {
     if (!typeSelect) return;
     var isPartner = typeSelect.value === 'c2c';
+    var isBasin = typeSelect.value === 'basin';
     if (budgetWrap) {
       budgetWrap.classList.toggle('hidden', isPartner);
     }
@@ -83,7 +84,7 @@
     if (subjectInput) {
       subjectInput.value = isPartner
         ? 'C2C / SOW role inquiry from fullclearsolutions.com'
-        : (service ? service[0] + ': assessment' : 'Assessment') + ' inquiry from fullclearsolutions.com';
+        : (isBasin ? 'Basin' : service ? service[0] + ': assessment' : 'Assessment') + ' inquiry from fullclearsolutions.com';
     }
     if (submitBtn) {
       submitBtn.textContent = isPartner ? 'Send a role' : 'Book an assessment';
@@ -91,7 +92,9 @@
     if (messageField) {
       messageField.placeholder = isPartner
         ? 'Share the role, OneStream version, expected start date, duration, and rate structure (C2C or fixed-scope SOW).'
-        : 'Share your current OneStream version, close calendar, and what you want to fix.';
+        : isBasin
+          ? 'Share how many companies you consolidate, the currencies, and what you close in today. Please leave the figures out: we will agree how to share a month first.'
+          : 'Share your current OneStream version, close calendar, and what you want to fix.';
     }
     if (heroEyebrow && heroTitle && heroLead) {
       if (isPartner) {
@@ -112,8 +115,9 @@
     });
   }
 
-  if (params.get('type') === 'c2c' && typeSelect) {
-    typeSelect.value = 'c2c';
+  var requestedType = params.get('type');
+  if ((requestedType === 'c2c' || requestedType === 'basin') && typeSelect) {
+    typeSelect.value = requestedType;
   } else if (service && typeSelect) {
     typeSelect.value = service[1];
   }
