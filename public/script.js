@@ -59,6 +59,17 @@
   var heroLead = document.getElementById('contact-lead');
   var headerCtas = document.querySelectorAll('header a.btn-primary');
 
+  // Service pages link here with ?service=<slug>, so the inquiry says which one it is about.
+  var services = {
+    'sounding-line': ['Build Diagnostic', 'rescue'],
+    'rulewright': ['Rule Refactoring', 'optimize'],
+    'taper': ['Application Cleanup', 'optimize'],
+    'camber': ['Readiness Check', 'optimize']
+  };
+  var params = new URLSearchParams(window.location.search);
+  var slug = params.get('service');
+  var service = Object.prototype.hasOwnProperty.call(services, slug) ? services[slug] : null;
+
   function syncFormMode() {
     if (!typeSelect) return;
     var isPartner = typeSelect.value === 'c2c';
@@ -72,7 +83,7 @@
     if (subjectInput) {
       subjectInput.value = isPartner
         ? 'C2C / SOW role inquiry from fullclearsolutions.com'
-        : 'Assessment inquiry from fullclearsolutions.com';
+        : (service ? service[0] + ': assessment' : 'Assessment') + ' inquiry from fullclearsolutions.com';
     }
     if (submitBtn) {
       submitBtn.textContent = isPartner ? 'Send a role' : 'Book an assessment';
@@ -89,7 +100,7 @@
         heroLead.textContent = 'Share the seat or SOW. Grant replies within one business day with availability, rate, and scope questions.';
         document.title = 'Send a role | Full Clear';
       } else {
-        heroEyebrow.textContent = 'Contact';
+        heroEyebrow.textContent = service ? 'About: ' + service[0] : 'Contact';
         heroTitle.innerHTML = 'Book an <em class="italic text-burgundy">assessment.</em>';
         heroLead.textContent = 'Share what you are working on. Grant replies within one business day to schedule a free 45-minute working session, and you get a written read on what to fix first.';
         document.title = 'Book an assessment | Full Clear';
@@ -101,9 +112,10 @@
     });
   }
 
-  var params = new URLSearchParams(window.location.search);
   if (params.get('type') === 'c2c' && typeSelect) {
     typeSelect.value = 'c2c';
+  } else if (service && typeSelect) {
+    typeSelect.value = service[1];
   }
   syncFormMode();
 

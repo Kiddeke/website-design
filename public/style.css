@@ -4493,7 +4493,7 @@ header .btn-primary {
   opacity: 0;
   transition: opacity .3s ease;
 }
-.poster:is(:hover,:focus-visible) .plate-pulse {
+.poster.is-active .plate-pulse {
   opacity: 1;
 }
 @media (max-width:959.98px) {
@@ -4511,8 +4511,46 @@ header .btn-primary {
   }
 }
 @media (max-width:639.98px) {
+  .posters {
+    gap: 10px;
+  }
   .poster:nth-child(n) {
     grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 116px;
+    column-gap: 14px;
+    padding: 14px 16px;
+  }
+  .poster-meta, .poster-go {
+    grid-column: 1/-1;
+  }
+  .poster-mark {
+    width: 26px;
+    height: 26px;
+  }
+  .poster h3 {
+    grid-column: 1;
+    margin-top: 8px;
+  }
+  .poster:nth-child(n) h3 {
+    font-size: 1.45rem;
+  }
+  .poster p {
+    grid-column: 1;
+    margin: 6px 0 14px;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .poster-plate {
+    grid-area: 2/2/4/3;
+    align-self: center;
+    margin: 0;
+  }
+  .poster:nth-child(n) .engraving {
+    height: 122px;
+  }
+  .poster-go {
+    padding-top: 10px;
   }
 }
 .offer-links {
@@ -4835,6 +4873,61 @@ div:focus-within > .field-label {
   .eyebrow::after {
     transform: none !important;
   }
+}
+.steps {
+  position: relative;
+  --rail: -14px ;
+}
+.steps-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rail);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-burgundy);
+  transform: scaleY(0);
+  transform-origin: top;
+  list-style: none;
+}
+.steps.is-tracked > :not(.steps-line) {
+  position: relative;
+}
+.steps.is-tracked > :not(.steps-line)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: var(--rail);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: 2px solid var(--color-burgundy);
+  border-radius: 50%;
+  background: var(--color-paper);
+  scale: 0;
+  transition: scale .35s cubic-bezier(.3,1.6,.5,1);
+}
+.steps.is-tracked > .is-passed::before {
+  scale: 1;
+}
+@media (min-width:1200px) {
+  .steps {
+    --rail: -28px ;
+  }
+}
+@media print {
+  .steps-line {
+    display: none;
+  }
+}
+main nav a:not(.btn), .hero-actions a:not(.btn), .edition-index a {
+  padding-block: 7px;
+  margin-block: -7px;
+}
+.article > header > a {
+  padding-block: 6px;
+  margin-block: -6px;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";

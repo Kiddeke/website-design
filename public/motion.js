@@ -335,12 +335,23 @@
     var move = function () {}, loops = [];
     var groups = $$('g', svg);
     var hover = 0, hoverTo = 0, px = 0;
-    var over = function () { hoverTo = 1; wake(); }, out = function () { hoverTo = 0; px = 0; };
+    var over = function () { hoverTo = 1; figure.classList.add('is-active'); wake(); };
+    var out = function () { hoverTo = 0; px = 0; figure.classList.remove('is-active'); };
     figure.addEventListener('pointerenter', over);
     figure.addEventListener('pointerleave', out);
     if (poster) {
       poster.addEventListener('focus', over);
       poster.addEventListener('blur', out);
+      // No pointer on touch screens: play for a few seconds as each poster passes mid-screen
+      if (matchMedia('(hover: none)').matches) {
+        var timer = 0;
+        new IntersectionObserver(function (entries) {
+          clearTimeout(timer);
+          if (!entries[entries.length - 1].isIntersecting || paused) return out();
+          over();
+          timer = setTimeout(out, 4000);
+        }, { rootMargin: '-42% 0px -42% 0px' }).observe(poster);
+      }
     }
     figure.addEventListener('pointermove', function (e) {
       var r = svg.getBoundingClientRect();
@@ -649,6 +660,26 @@
   watch('main div.grid.border-b:not(.bg-line), main ol > li.grid.border-b, main .border-t-2.border-ink.pt-5', 'arrive-row', 80);
   watch('.ai-scenarios article, .ai-index a, #pnl-panel tr, #close-panel tr, .basin-edition ~ section tr', 'arrive-row', 60);
   watch('.eyebrow', 'arrive-line');
+
+  // Numbered steps and dated history: a line runs down the margin and checks off each row
+  $$('.steps').forEach(function (list) {
+    var line = document.createElement(list.tagName === 'OL' ? 'li' : 'i');
+    var rows = Array.prototype.slice.call(list.children), queued = false;
+    line.className = 'steps-line';
+    line.setAttribute('aria-hidden', 'true');
+    list.appendChild(line);
+    var track = function () {
+      queued = false;
+      var r = list.getBoundingClientRect(), y = clamp(innerHeight * 0.68 - r.top, 0, r.height);
+      line.style.transform = 'scaleY(' + (y / r.height).toFixed(4) + ')';
+      rows.forEach(function (row) { row.classList.toggle('is-passed', y > row.offsetTop + 34); });
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(track); } };
+    list.classList.add('is-tracked');
+    track();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+  });
 
   // Close calendar: three days play out once
   var cal = $('.cal');

@@ -1733,7 +1733,7 @@ header .btn-primary { background-color:var(--color-ink) }
 .poster-go { margin-top:auto; padding-top:14px; border-top:1px solid var(--color-line) }
 .poster.offer-first-chair .poster-go { border-color:color-mix(in srgb,var(--offer-ink) 28%,var(--color-chair-gold)) }
 .poster .plate-pulse { opacity:0; transition:opacity .3s ease }
-.poster:is(:hover,:focus-visible) .plate-pulse { opacity:1 }
+.poster.is-active .plate-pulse { opacity:1 }
 @media (max-width:959.98px) {
   .poster, .poster:nth-child(-n+2) { grid-column:span 3 }
   .poster:last-child { grid-column:1/-1 }
@@ -1741,7 +1741,23 @@ header .btn-primary { background-color:var(--color-ink) }
   .poster:nth-child(-n+2) h3 { font-size:1.6rem }
 }
 @media (max-width:639.98px) {
-  .poster:nth-child(n) { grid-column:1/-1 }
+  /* Phones: text beside a small plate, so five services stay one short scroll */
+  .posters { gap:10px }
+  .poster:nth-child(n) {
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 116px;
+    column-gap:14px;
+    padding:14px 16px;
+  }
+  .poster-meta, .poster-go { grid-column:1/-1 }
+  .poster-mark { width:26px; height:26px }
+  .poster h3 { grid-column:1; margin-top:8px }
+  .poster:nth-child(n) h3 { font-size:1.45rem }
+  .poster p { grid-column:1; margin:6px 0 14px; font-size:.9rem; line-height:1.5 }
+  .poster-plate { grid-area:2/2/4/3; align-self:center; margin:0 }
+  .poster:nth-child(n) .engraving { height:122px }
+  .poster-go { padding-top:10px }
 }
 .offer-links { margin-top:20px; font-size:.95rem; color:var(--color-ink-soft) }
 .offer-links a { color:var(--color-burgundy); text-decoration:underline; text-underline-offset:3px }
@@ -1861,3 +1877,30 @@ div:focus-within > .field-label { color:var(--color-burgundy) }
 /* Articles: reading progress on the header rule */
 .read-line { position:absolute; left:0; bottom:-1px; width:100%; height:2px; background:var(--color-burgundy); transform:scaleX(0); transform-origin:left }
 @media print { .read-line { display:none } .eyebrow::after { transform:none !important } }
+
+/* Steps and history: margin line with a mark per row */
+.steps { position:relative; --rail:-14px }
+.steps-line { position:absolute; top:0; bottom:0; left:var(--rail); width:2px; margin-left:-1px; background:var(--color-burgundy); transform:scaleY(0); transform-origin:top; list-style:none }
+.steps.is-tracked > :not(.steps-line) { position:relative }
+.steps.is-tracked > :not(.steps-line)::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:34px;
+  left:var(--rail);
+  width:10px;
+  height:10px;
+  margin-left:-5px;
+  border:2px solid var(--color-burgundy);
+  border-radius:50%;
+  background:var(--color-paper);
+  scale:0;
+  transition:scale .35s cubic-bezier(.3,1.6,.5,1);
+}
+.steps.is-tracked > .is-passed::before { scale:1 }
+@media (min-width:1200px) { .steps { --rail:-28px } }
+@media print { .steps-line { display:none } }
+
+/* Larger hit areas for small text links; no change to layout */
+main nav a:not(.btn), .hero-actions a:not(.btn), .edition-index a { padding-block:7px; margin-block:-7px }
+.article > header > a { padding-block:6px; margin-block:-6px }

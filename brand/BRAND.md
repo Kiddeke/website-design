@@ -81,7 +81,7 @@ Rules:
 - The accent takes burgundy's role on the page (buttons, eyebrows, links, the hero underline). The lift color is for the dark band only, where it replaces the accent.
 - First Chair has no accent of its own: ink does that job, the hero sits on gold, and gold is the lift on the dark band.
 - Outside its own page, an offer's scheme appears in three places only: its poster (`src/partials/offer-posters.html`, used on the homepage and `/consulting#offers`), its swatch in the Services menu, and its row in an offer list (mark, link text, hover tint).
-- Posters: flat, shadowless, the offer's own plate on its own paper (Lead Architect on gold). The plate draws once on arrival and moves only while pointed at or focused. Two wide, then three.
+- Posters: flat, shadowless, the offer's own plate on its own paper (Lead Architect on gold). The plate draws once on arrival and moves only while pointed at or focused; on touch screens it plays for four seconds as it passes mid-screen. Two wide, then three; on phones, text beside a small plate.
 - Type, layout, the ledger card and the one dark band are standard Full Clear on every offer page.
 - Offer pages carry no prices, durations, or client results until the owner supplies real ones.
 
@@ -164,6 +164,7 @@ These make the site recognizably Full Clear. Use them; don't invent competing mo
 - **Live close study (homepage hero):** the strands draw in, breathe, and bend like strings under the pointer. Postings travel down them and land in the group close. Same curves and colors (`--color-strand-top` `#C64F32`, `--color-strand-mid` `#A11432`, `--color-strand-deep` `#57142D`) as `close-study.svg`, which stays as the static version.
 - **The one-close line (homepage only):** the hero's single line runs down the left margin with the scroll, marks each section label, and ends at "Book an assessment" in the dark band.
 - **Plates:** each engraving draws itself once, then moves the way its subject does (the plumb bob hangs, the arch takes load, the cube layers separate). A new plate needs a `data-plate` name and its own reason to move.
+- **Steps and history:** numbered steps and dated history (`.steps`) get a margin line that follows the scroll and marks each row. Add the class to any list of ruled rows whose order matters.
 - **Page pieces:** the OneStream calculation path walks from Local to Top, the contact agenda runs in proportion to its minutes, the Basin bowl fills, and articles show reading progress on the header rule. Each plays once or follows the reader.
 - **Arrivals:** section headings come into focus and ruled rows post one after another, once each. Not used inside articles.
 - **Limits:** no scroll-jacking, no parallax, no counting numbers. Color hovers stay at 150ms. Anything that loops has a visible Pause button, and everything is off under `prefers-reduced-motion`.
