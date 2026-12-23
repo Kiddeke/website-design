@@ -2,6 +2,36 @@
   "_readme": "Machine-readable index of blog posts, newest first. Used by the automated OneStream news publisher to avoid duplicate posts: before publishing, compare candidate news against every entry's title, topics, and source URLs. Keep in sync with src/pages/blog.html. See BLOG_PUBLISHING.md for the full workflow.",
   "posts": [
     {
+      "title": "Your first close after an acquisition",
+      "date": "2026-12-23",
+      "page": "blogpost25",
+      "category": "Consulting",
+      "summary": "Cut-off, chart mapping, the reserves you bought, currency, intercompany and minority interest, worked through one example that foots.",
+      "topics": [
+        "acquisition",
+        "first close",
+        "purchase accounting",
+        "chart mapping",
+        "minority interest",
+        "currency translation",
+        "intercompany",
+        "ASC 805",
+        "ASC 810",
+        "ASC 830",
+        "IFRS 3",
+        "IFRS 10",
+        "IAS 21"
+      ],
+      "sources": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs3.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs10.html",
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias21.html",
+        "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/business-combination-july-2026.pdf",
+        "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2024/handbook-consolidation.pdf",
+        "https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/foreign-currency.pdf"
+      ]
+    },
+    {
       "title": "Hg says OneStream's AI revenue reached $30M in ARR",
       "date": "2026-12-19",
       "page": "blogpost24",
