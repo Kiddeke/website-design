@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=37">
+    <link rel="stylesheet" href="/style.css?v=38">
     <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("motion")</script>
     <meta property="og:site_name" content="Full Clear">
     <meta name="twitter:card" content="summary_large_image">
@@ -50,6 +50,18 @@
         "legalName": "Full Clear Solutions",
         "url": "https://www.fullclearsolutions.com"
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Basin: every stream ends in a basin",
+      "description": "An 88 second film about Basin, consolidation and month-end close software. The companies and balances shown are made up.",
+      "thumbnailUrl": "https://www.fullclearsolutions.com/videos/basin-film-poster.webp",
+      "contentUrl": "https://www.fullclearsolutions.com/videos/basin-film.mp4",
+      "uploadDate": "2026-12-24",
+      "duration": "PT1M28S"
     }
     </script>
 </head>
@@ -136,15 +148,23 @@
     </div>
     <figure>
       <figcaption>
-        <span class="font-mono text-[0.7rem] text-ink-soft">Add a company, consolidate, check: under two minutes, no sound &middot; seeded demo data, not client data</span>
+        <span class="font-mono text-[0.7rem] text-ink-soft">The film: 88 seconds, with music &middot; made-up companies and balances, not client data</span>
         <a class="font-mono text-[0.74rem] text-burgundy no-underline transition-colors duration-150 hover:text-burgundy-deep hover:underline" href="https://basin.finance/demo" target="_blank" rel="noopener noreferrer">Explore live demo (no sign-up)&nbsp;&#8599;</a>
       </figcaption>
       <div class="focus-frame">
-        <video class="block h-auto w-full border border-line" controls playsinline preload="none" poster="/videos/basin-demo-poster.webp" width="1920" height="1080" aria-label="Basin demo, no sound: add an acquired company, consolidate the group, then compare it with an export from another system">
-          <source src="/videos/basin-demo.mp4" type="video/mp4">
-          <a href="/videos/basin-demo.mp4">Download the demo video</a>
+        <video class="block h-auto w-full border border-line" controls playsinline preload="none" poster="/videos/basin-film-poster.webp" width="1920" height="1080" aria-label="The Basin film, 88 seconds, with music and no speech" aria-describedby="film-note">
+          <source src="/videos/basin-film.mp4" type="video/mp4">
+          <a href="/videos/basin-film.mp4">Download the film</a>
         </video>
       </div>
+      <p id="film-note" class="mt-5 max-w-[74ch] text-[0.88rem] text-ink-soft">The 8.3 seconds in the film is our own speed test, on 24 December 2026: a made-up group of 1,000 companies and 201 parents, 21,632,412 figures, all 12 months, on one Mac mini. It times the calculation only, not loading files or drawing the screens.</p>
+      <details class="film-text">
+        <summary>Read the film instead</summary>
+        <p>A mountain stream runs down to a lake in a crater. Every stream ends in a basin: consolidation without the workbook. Bay, a small basin of water with a face, walks across the title.</p>
+        <p>21,632,412 figures pour in, from 1,000 companies under 201 parents. The whole year consolidates in 8.3 seconds, all 12 months. A company is added to the group, and what the companies owe each other is eliminated to zero.</p>
+        <p>Most software met AI late. Basin grew up with it. Ask it anything. AI drafts a rule in Python, and you approve it. AI never does the math.</p>
+        <p>Every figure is matched with your system, or listed. Cut it any way you like. The month closes, Bay settles into the b of the Basin logo, and the last line reads: try the live demo, basin.finance.</p>
+      </details>
     </figure>
   </section>
 
@@ -164,6 +184,26 @@
             <div class="deal-platforms"><b>27<i>.</i>1%</b><span>New platforms</span></div>
           </div>
           <figcaption class="mt-3.5 max-w-[74ch] text-[0.88rem] text-ink-soft">Share of US buyouts in 2025, by number of deals. Source: PitchBook figures in <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://windsordrake.com/market-intelligence/reports/the-sponsor-exit-2026-report" target="_blank" rel="noopener noreferrer">Windsor Drake, The Sponsor Exit: 2026 Report</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo recording -->
+  <section id="watch" class="border-b border-line py-20">
+    <div class="sheet mx-auto max-w-[1120px] px-6">
+      <p class="sheet-label">On screen</p>
+      <div>
+        <h2 class="mb-4 max-w-[24ch]">The product itself, start to finish.</h2>
+        <p class="mb-9 max-w-[60ch] text-ink-soft">A recording of the real screens: add a company, consolidate the group, then check the result against an export from another system.</p>
+        <figure>
+          <div class="focus-frame basin-frame">
+            <video class="block h-auto w-full border border-line" controls playsinline preload="none" poster="/videos/basin-demo-poster.webp" width="1920" height="1080" aria-label="Basin demo, no sound: add an acquired company, consolidate the group, then compare it with an export from another system">
+              <source src="/videos/basin-demo.mp4" type="video/mp4">
+              <a href="/videos/basin-demo.mp4">Download the demo video</a>
+            </video>
+          </div>
+          <figcaption class="ledger-note">Under two minutes, no sound. Seeded demo data, not client data</figcaption>
         </figure>
       </div>
     </div>

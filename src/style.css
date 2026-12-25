@@ -1414,6 +1414,10 @@ header .btn-primary { background-color:var(--color-ink) }
 .basin-edition figcaption { border-top:4px double; padding-block:16px }
 .basin-edition .focus-frame::before, .basin-edition .focus-frame::after, .basin-frame::before, .basin-frame::after { border-color:var(--color-basin) }
 .basin-edition + section { border-top:1px solid var(--color-line) }
+.film-text { margin-top:14px; max-width:74ch; font-size:.92rem; color:var(--color-ink-soft) }
+.film-text summary { width:fit-content; cursor:pointer; color:var(--color-burgundy) }
+.film-text summary:hover { color:var(--color-burgundy-deep) }
+.film-text p { margin-top:10px }
 .basin-lockup { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 22px }
 .basin-logo { height:46px; width:auto }
 .basin-lead h1 { font-size:clamp(3rem,6.7vw,5.05rem); margin:34px 0 38px }

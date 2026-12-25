@@ -57,6 +57,8 @@ The logo is the name in lowercase, where the opening of the b is a basin filled 
 
 On dark, the walls turn `#F4EFE9` and the level stays `#93BDD8`. The a and s are Instrument Sans outlines (SIL Open Font License 1.1); the b, i and n are drawn for Basin.
 
+**Bay** is Basin's mascot: a small basin of water in the shape of the b. On this site Bay appears only inside the Basin film and its poster on `/basin`, never as a Full Clear illustration. In the Basin app Bay keeps to empty screens, waits, errors and finished months, never reports.
+
 Never use the Basin accent for text, buttons, links, or any Full Clear UI. Inside the Basin app, the endorsement runs the other way: a quiet "Built by Full Clear ↗" link in Basin's own styling.
 
 ### 2.2 Named offers
@@ -155,7 +157,8 @@ These make the site recognizably Full Clear. Use them; don't invent competing mo
 1. **Focus brackets:** two corner brackets (top-left, bottom-right, 2.5px burgundy) framing a photo or product screenshot. Max one framed element per screen. Not used on the homepage hero.
 2. **Resolve animation:** the featured element (the Basin screenshot on `/basin`) animates `filter: blur(7px) → blur(0)`, opacity 0.55 → 1, over 1.6s ease-out, once on load. Always wrap in `@media (prefers-reduced-motion: reduce)` to disable.
 3. **Ledger statements:** content presented as close-checklist tables on a flat sheet (2px ink rule on top, double rule below, no shadow, no rounded corners) — Spectral title, hairline `--color-line` row rules, Plex Mono right-aligned figures, green "✓ Day N" statuses, mono caption bottom-right (e.g., "close cycle: 8 days → 3 days").
-4. **The total rule:** the accountant's double underline that marks a final figure. It underlines one phrase in each interior hero headline (`.total`, burgundy; not used on the homepage hero) and closes ledgers and ruled tables (3px double ink border under the last row).
+
+4. **The total rule:** the accountant's double underline that marks a final figure. It underlines one phrase in each interior hero headline (`.total`, burgundy; not used on the homepage hero) and closes ledgers and ruled tables (3px double ink border under the last row).
 5. **Print Studio layout:** the homepage reads as a printed statement, not a landing page. The hero is light: headline and actions on the left, and on the right a line engraving in which many strands (local ledgers) pass through eliminations and converge into one group close (`public/images/close-study.svg`). Below it: a tinted strip introducing Grant, sections with the label in a left margin column (`.sheet` / `.sheet-label`), the close calendar as a flat workday grid (`.cal`), and fixed-scope offers as posters in their own colors. The page's one dark ink band is the closing assessment section. No floating cards and no split text-plus-mock-UI heroes. The one sanctioned card grid is the fixed-scope posters (§2.2) on the homepage and `/consulting#offers`.
 6. **Plates:** interior heroes pair the headline with a bespoke line engraving (`src/partials/plate-*.svg`) on a dot grid, captioned "Illustrative, not client data." Plates take their colors from the tokens, so they follow each offer's scheme.
 
